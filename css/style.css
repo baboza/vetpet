@@ -1,0 +1,995 @@
+:root {
+  --bg-cream: #f6efe6;
+  --card-bg: rgba(254, 251, 246, 0.92);
+  --card-solid: #fdfaf5;
+  --surface-warm: #f4ece1;
+  --surface-hover: #ece0d1;
+  --border-warm: #dfd1c0;
+  --text-main: #3b2f28;
+  --text-muted: #78675a;
+  --accent-terracotta: #c86d44;
+  --accent-sage: #4a8754;
+  --accent-teal: #3b7a8c;
+  --accent-honey: #c98227;
+  --accent-rose: #c24953;
+  --shadow-soft: 0 8px 24px rgba(74, 53, 37, 0.11);
+  --font-main: 'Prompt', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  font-family: var(--font-main);
+  background: var(--bg-cream);
+  color: var(--text-main);
+  overflow: hidden;
+  width: 100%;
+  height: 100dvh;
+  position: fixed;
+  inset: 0;
+  overscroll-behavior: none;
+}
+
+/* =========================================================
+   FULLSCREEN 3D HOME SCENE
+   ========================================================= */
+#three-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  cursor: grab;
+  touch-action: none;
+}
+
+#three-canvas:active {
+  cursor: grabbing;
+}
+
+/* Floating 3D Speech Bubble & Feedback Layer */
+.world-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.dog-speech-bubble {
+  position: absolute;
+  left: 50%;
+  top: 19%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 253, 249, 0.95);
+  color: var(--text-main);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.84rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 2px solid #d7c3aa;
+  max-width: min(440px, 90vw);
+  text-align: center;
+}
+
+.dog-speech-bubble.sick {
+  border-color: var(--accent-rose);
+  background: #fff5f5;
+  color: #9e2a33;
+}
+
+/* Interactive 3D Bowl Tag pinned right above the 3D Feeding Station */
+.bowl-3d-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: rgba(255, 253, 248, 0.96);
+  border: 2px solid var(--accent-terracotta);
+  border-radius: 14px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(74, 53, 37, 0.16);
+  pointer-events: auto;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bowl-3d-tag:hover {
+  transform: translate(-50%, -104%) scale(1.03);
+  box-shadow: 0 10px 24px rgba(200, 109, 68, 0.25);
+}
+
+.bowl-3d-tag::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 8px 8px 0;
+  border-style: solid;
+  border-color: var(--accent-terracotta) transparent;
+}
+
+.bowl-tag-icon {
+  font-size: 1.45rem;
+  background: #fbece4;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bowl-tag-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.bowl-tag-info strong {
+  font-size: 0.76rem;
+  color: var(--text-main);
+}
+
+.bowl-tag-info span {
+  font-size: 0.66rem;
+  color: var(--accent-terracotta);
+  font-weight: 600;
+}
+
+.floating-fx {
+  position: absolute;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: rgba(255, 252, 247, 0.92);
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+  box-shadow: var(--shadow-soft);
+  pointer-events: none;
+  animation: riseAndFade 1.25s ease-out forwards;
+  white-space: nowrap;
+}
+
+@keyframes riseAndFade {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+  50% { opacity: 1; transform: translate(-50%, -32px) scale(1.03); }
+  100% { opacity: 0; transform: translate(-50%, -60px) scale(0.95); }
+}
+
+/* =========================================================
+   COMPACT TOP NAVIGATION & STATUS BAR
+   ========================================================= */
+.hud-top {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.hud-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid var(--border-warm);
+  border-radius: 18px;
+  padding: 10px 14px;
+  pointer-events: auto;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Top Left: Pet Summary & 5 Mini Health Pills */
+.pet-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 310px;
+}
+
+.pet-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pet-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #f3dfc1;
+  border: 1.5px solid #deb887;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+
+.pet-avatar:active {
+  transform: scale(0.92);
+}
+
+.pet-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.pet-meta h2 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stage-pill {
+  background: #efe4d4;
+  border: 1px solid #d5c1a7;
+  color: #69513b;
+  font-size: 0.68rem;
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+
+.pet-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meters-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.meter-pill {
+  background: var(--surface-warm);
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 72px;
+}
+
+.meter-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.meter-name {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.meter-bar-wrap {
+  width: 100%;
+  height: 5px;
+  background: #e3d6c5;
+  border-radius: 99px;
+  overflow: hidden;
+  display: block;
+}
+
+.meter-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.meter-label {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+/* Top Right: Page Switcher + Time Controls + User Account */
+.right-hud {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  pointer-events: none;
+}
+
+.top-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+
+.user-auth-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-warm);
+  border-radius: 999px;
+  padding: 4px 10px 4px 6px;
+  pointer-events: auto;
+  box-shadow: var(--shadow-soft);
+}
+
+.user-avatar-img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--accent-terracotta);
+}
+
+.user-info-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.user-info-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-main);
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloud-sync-pill {
+  font-size: 0.63rem;
+  color: var(--accent-sage);
+  font-weight: 600;
+}
+
+/* Warm Home Buttons */
+.game-btn {
+  background: var(--card-solid);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-warm);
+  padding: 7px 12px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(74, 53, 37, 0.06);
+}
+
+.game-btn:hover {
+  background: var(--surface-warm);
+}
+
+.game-btn:active {
+  transform: scale(0.96);
+}
+
+.game-btn.primary {
+  background: var(--accent-terracotta);
+  border-color: #b55b33;
+  color: #ffffff;
+}
+
+.game-btn.green {
+  background: var(--accent-sage);
+  border-color: #3d7346;
+  color: #ffffff;
+}
+
+.game-btn.amber {
+  background: var(--accent-honey);
+  border-color: #b06f1c;
+  color: #ffffff;
+}
+
+.game-btn.teal {
+  background: var(--accent-teal);
+  border-color: #2f6575;
+  color: #ffffff;
+}
+
+.game-btn.pink {
+  background: var(--accent-rose);
+  border-color: #a83841;
+  color: #ffffff;
+}
+
+/* =========================================================
+   LOW-PROFILE BOTTOM TRAY (ไม่บังสุนัขตรงกลางจอ!)
+   ========================================================= */
+.bottom-dock-wrap {
+  position: absolute;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  width: min(680px, 96vw);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+/* Compact Tray that sits neatly right above the bottom buttons without covering the dog */
+.drawer-modal {
+  width: 100%;
+  max-height: 31dvh;
+  background: rgba(254, 251, 246, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--border-warm);
+  border-radius: 20px;
+  padding: 12px 14px;
+  box-shadow: 0 -4px 24px rgba(74, 53, 37, 0.14);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  pointer-events: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.drawer-modal.open {
+  display: flex;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-warm);
+  padding-bottom: 6px;
+}
+
+.drawer-header h3 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.close-drawer {
+  background: var(--surface-warm);
+  border: 1px solid var(--border-warm);
+  color: var(--text-main);
+  width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* Compact Horizontal Action Cards inside the Tray */
+.visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 8px;
+}
+
+.visual-card {
+  background: var(--surface-warm);
+  border: 1px solid var(--border-warm);
+  border-radius: 14px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.visual-card.done {
+  border-color: var(--accent-sage);
+  background: #eef6ee;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-emoji {
+  font-size: 1.35rem;
+  background: var(--card-solid);
+  border: 1px solid var(--border-warm);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-title h4 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.card-title span {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+/* Bottom Navigation Bar */
+.action-dock {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--border-warm);
+  padding: 6px;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  pointer-events: auto;
+  width: 100%;
+  box-shadow: var(--shadow-soft);
+}
+
+.dock-item {
+  position: relative;
+  height: 58px;
+  border-radius: 14px;
+  background: var(--surface-warm);
+  border: 1.5px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: var(--text-main);
+  font-family: inherit;
+}
+
+.dock-item:hover {
+  background: var(--surface-hover);
+}
+
+.dock-item.active {
+  border-color: var(--accent-terracotta);
+  background: #fbece4;
+  color: #9e4720;
+  transform: translateY(-2px);
+}
+
+.dock-item .icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.dock-item .label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dock-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--accent-rose);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--card-solid);
+}
+
+/* =========================================================
+   CLINIC TOOLS & FORMS (Warm & Clean Style)
+   ========================================================= */
+.clinic-tools-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.tool-btn {
+  background: var(--surface-warm);
+  border: 1.5px solid var(--border-warm);
+  border-radius: 12px;
+  padding: 7px 5px;
+  color: var(--text-main);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.tool-btn.inspected {
+  border-color: var(--accent-sage);
+  background: #eaf5eb;
+}
+
+.tool-btn .t-icon {
+  font-size: 1.25rem;
+}
+
+.tool-btn .t-name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tool-btn .t-res {
+  font-size: 0.64rem;
+  color: var(--accent-teal);
+  font-weight: 600;
+}
+
+.clinic-select-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.syringe-box {
+  background: var(--surface-warm);
+  border: 1px solid var(--border-warm);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.warm-select, .warm-input {
+  width: 100%;
+  margin-top: 3px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--card-solid);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-warm);
+  font-family: inherit;
+  font-size: 0.76rem;
+}
+
+/* =========================================================
+   DEDICATED FULL-PAGE MEDICAL RECORD & LOGBOOK VIEW
+   ========================================================= */
+.record-page {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--bg-cream);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+  display: none;
+}
+
+.record-page.open {
+  display: block;
+}
+
+.record-container {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.record-topbar {
+  background: var(--card-solid);
+  border: 1.5px solid var(--border-warm);
+  border-radius: 18px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: var(--shadow-soft);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.record-section {
+  background: var(--card-solid);
+  border: 1.5px solid var(--border-warm);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.record-section h3 {
+  font-size: 0.96rem;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-warm);
+  padding-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Toast Notification */
+.toast-container {
+  position: absolute;
+  top: 76px;
+  right: 14px;
+  left: 14px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--card-solid);
+  border: 1.5px solid var(--border-warm);
+  border-left: 5px solid var(--accent-teal);
+  color: var(--text-main);
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+  max-width: min(360px, 92vw);
+}
+
+.toast.success { border-left-color: var(--accent-sage); }
+.toast.warn { border-left-color: var(--accent-honey); }
+.toast.danger { border-left-color: var(--accent-rose); }
+
+/* =========================================================
+   GOOGLE AUTH LOGIN OVERLAY (Warm Home Vet Theme)
+   ========================================================= */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(244, 236, 225, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.auth-overlay.hidden {
+  display: none;
+}
+
+.auth-card {
+  width: min(430px, 94vw);
+  background: var(--card-solid);
+  border: 2px solid var(--border-warm);
+  border-radius: 24px;
+  padding: 24px 20px;
+  box-shadow: 0 20px 50px rgba(74, 53, 37, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.auth-logo {
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  background: #f5dfc3;
+  border: 2px solid #deb887;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+}
+
+.auth-card h1 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.auth-card p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.auth-features {
+  width: 100%;
+  background: var(--surface-warm);
+  border: 1px solid var(--border-warm);
+  border-radius: 14px;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.75rem;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.google-login-btn {
+  width: 100%;
+  background: var(--accent-terracotta);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(200, 109, 68, 0.3);
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+   ========================================================= */
+@media (max-width: 768px) {
+  .hud-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    top: max(6px, env(safe-area-inset-top));
+    left: 8px;
+    right: 8px;
+  }
+
+  .pet-hud {
+    min-width: 0;
+    width: 100%;
+    padding: 8px 10px;
+  }
+
+  .right-hud {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .top-actions-row {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dog-speech-bubble {
+    top: 28%;
+    font-size: 0.76rem;
+    padding: 6px 12px;
+  }
+
+  .drawer-modal {
+    max-height: 33dvh;
+    padding: 10px 12px;
+  }
+
+  .clinic-tools-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .clinic-select-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.game-btn.active-filter {
+  background: var(--accent-terracotta);
+  border-color: #b15831;
+  color: #ffffff;
+}
+
+/* =========================================================
+   PRINT / PDF EXPORT STYLES FOR INSTRUCTOR CASE REPORT
+   ========================================================= */
+@media print {
+  html, body {
+    overflow: visible !important;
+    height: auto !important;
+    background: #ffffff !important;
+  }
+
+  #three-canvas,
+  #world-overlay,
+  .hud-top,
+  .bottom-dock-wrap,
+  #toast-container,
+  #auth-overlay,
+  #btn-print-report,
+  #btn-new-user-case,
+  #btn-close-record-page,
+  #btn-refresh-roster,
+  #log-filter-bar {
+    display: none !important;
+  }
+
+  .record-page {
+    position: static !important;
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .record-topbar {
+    position: static !important;
+    box-shadow: none !important;
+    border: 1.5px solid #c8b69e !important;
+  }
+
+  .record-section {
+    box-shadow: none !important;
+    break-inside: avoid;
+    border: 1.5px solid #c8b69e !important;
+  }
+
+  #lifecycle-timeline-log,
+  #cloud-class-roster {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
