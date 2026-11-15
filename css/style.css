@@ -1,19 +1,21 @@
 :root {
-  --bg-cream: #f6efe6;
-  --card-bg: rgba(254, 251, 246, 0.92);
-  --card-solid: #fdfaf5;
-  --surface-warm: #f4ece1;
-  --surface-hover: #ece0d1;
-  --border-warm: #dfd1c0;
-  --text-main: #3b2f28;
-  --text-muted: #78675a;
-  --accent-terracotta: #c86d44;
-  --accent-sage: #4a8754;
-  --accent-teal: #3b7a8c;
-  --accent-honey: #c98227;
-  --accent-rose: #c24953;
-  --shadow-soft: 0 8px 24px rgba(74, 53, 37, 0.11);
-  --font-main: 'Prompt', system-ui, -apple-system, sans-serif;
+  --bg-cream: #f7ecd5;
+  --card-bg: rgba(255, 249, 232, 0.95);
+  --card-solid: #fff9e8;
+  --surface-warm: #f6e7c8;
+  --surface-hover: #eed8ae;
+  --border-warm: #c68b4c;
+  --border-wood-dark: #8e5824;
+  --text-main: #4a2e16;
+  --text-muted: #7b5636;
+  --accent-terracotta: #ef6437;
+  --accent-sage: #58b831;
+  --accent-teal: #34a4c9;
+  --accent-honey: #f5a618;
+  --accent-rose: #e34c58;
+  --shadow-soft: 0 5px 0 rgba(142, 88, 36, 0.28), 0 10px 22px rgba(74, 46, 22, 0.16);
+  --font-main: 'Mali', 'Itim', 'Fredoka', system-ui, sans-serif;
+  --font-display: 'Itim', 'Fredoka', 'Mali', cursive, sans-serif;
 }
 
 * {
@@ -34,6 +36,11 @@ html, body {
   position: fixed;
   inset: 0;
   overscroll-behavior: none;
+}
+
+h1, h2, h3, h4, strong, .game-btn, .dock-item .label, .species-tab, .bowl-tag-info strong {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
 }
 
 /* =========================================================
@@ -66,70 +73,80 @@ html, body {
 .dog-speech-bubble {
   position: absolute;
   left: 50%;
-  top: 19%;
+  top: 21%;
   transform: translate(-50%, -50%);
-  background: rgba(255, 253, 249, 0.95);
+  background: #fffdf5;
   color: var(--text-main);
-  padding: 7px 16px;
+  padding: 8px 18px;
   border-radius: 999px;
+  font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.84rem;
-  box-shadow: var(--shadow-soft);
+  font-size: 0.92rem;
+  box-shadow: 0 4px 0 #c68b4c, 0 10px 20px rgba(74, 46, 22, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  border: 2px solid #d7c3aa;
-  max-width: min(440px, 90vw);
+  gap: 8px;
+  border: 3px solid #c68b4c;
+  max-width: min(460px, 92vw);
   text-align: center;
 }
 
 .dog-speech-bubble.sick {
   border-color: var(--accent-rose);
-  background: #fff5f5;
-  color: #9e2a33;
+  box-shadow: 0 4px 0 #a82c36, 0 10px 20px rgba(168, 44, 54, 0.25);
+  background: #fff2f2;
+  color: #9e212b;
 }
 
 /* Interactive 3D Bowl Tag pinned right above the 3D Feeding Station */
 .bowl-3d-tag {
   position: absolute;
   transform: translate(-50%, -100%);
-  background: rgba(255, 253, 248, 0.96);
-  border: 2px solid var(--accent-terracotta);
-  border-radius: 14px;
-  padding: 6px 12px;
+  background: linear-gradient(180deg, #fffdf4 0%, #fdeec9 100%);
+  border: 2.5px solid #c67d30;
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  padding: 5px 11px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  box-shadow: 0 8px 20px rgba(74, 53, 37, 0.16);
+  gap: 7px;
+  width: max-content;
+  max-width: min(250px, 74vw);
+  box-shadow: 0 6px 16px rgba(74, 46, 22, 0.22);
   pointer-events: auto;
   cursor: pointer;
-  font-family: inherit;
+  font-family: var(--font-display);
   text-align: left;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .bowl-3d-tag:hover {
-  transform: translate(-50%, -104%) scale(1.03);
-  box-shadow: 0 10px 24px rgba(200, 109, 68, 0.25);
+  transform: translate(-50%, -105%) scale(1.04);
+  box-shadow: 0 10px 22px rgba(200, 109, 68, 0.3);
+}
+
+.bowl-3d-tag:active {
+  transform: translate(-50%, -98%) scale(0.97);
 }
 
 .bowl-3d-tag::after {
   content: '';
   position: absolute;
-  bottom: -8px;
+  bottom: -9px;
   left: 50%;
   transform: translateX(-50%);
   border-width: 8px 8px 0;
   border-style: solid;
-  border-color: var(--accent-terracotta) transparent;
+  border-color: #c67d30 transparent;
 }
 
 .bowl-tag-icon {
-  font-size: 1.45rem;
-  background: #fbece4;
-  width: 34px;
-  height: 34px;
+  font-size: 1.3rem;
+  background: #ffdfa0;
+  border: 2px solid #d99b38;
+  width: 32px;
+  height: 32px;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -141,29 +158,37 @@ html, body {
   display: flex;
   flex-direction: column;
   line-height: 1.2;
+  min-width: 0;
 }
 
 .bowl-tag-info strong {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .bowl-tag-info span {
   font-size: 0.66rem;
-  color: var(--accent-terracotta);
-  font-weight: 600;
+  color: #b85219;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .floating-fx {
   position: absolute;
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
   font-weight: 700;
-  color: var(--text-main);
-  background: rgba(255, 252, 247, 0.92);
-  padding: 4px 12px;
+  color: #4a2e16;
+  background: #fff9df;
+  padding: 5px 15px;
   border-radius: 999px;
-  border: 1px solid var(--border-warm);
-  box-shadow: var(--shadow-soft);
+  border: 2.5px solid #d4902a;
+  box-shadow: 0 4px 0 #9c6214, 0 8px 18px rgba(0, 0, 0, 0.15);
   pointer-events: none;
   animation: riseAndFade 1.25s ease-out forwards;
   white-space: nowrap;
@@ -171,12 +196,12 @@ html, body {
 
 @keyframes riseAndFade {
   0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
-  50% { opacity: 1; transform: translate(-50%, -32px) scale(1.03); }
-  100% { opacity: 0; transform: translate(-50%, -60px) scale(0.95); }
+  50% { opacity: 1; transform: translate(-50%, -34px) scale(1.06); }
+  100% { opacity: 0; transform: translate(-50%, -62px) scale(0.95); }
 }
 
 /* =========================================================
-   COMPACT TOP NAVIGATION & STATUS BAR
+   HAY DAY WOOD & CREAM TOP DASHBOARD BAR
    ========================================================= */
 .hud-top {
   position: absolute;
@@ -193,13 +218,74 @@ html, body {
 
 .hud-card {
   background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1.5px solid var(--border-warm);
-  border-radius: 18px;
+  border: 3px solid var(--border-warm);
+  border-bottom: 5px solid var(--border-wood-dark);
+  border-radius: 22px;
   padding: 10px 14px;
   pointer-events: auto;
   box-shadow: var(--shadow-soft);
+}
+
+/* Multi-Pet Barn Selector Bar */
+.multi-pet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #eed8b1;
+  border: 2px solid #c68b4c;
+  border-radius: 14px;
+  padding: 4px 8px;
+  flex-wrap: wrap;
+}
+
+.barn-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: #5c3717;
+  font-weight: 700;
+}
+
+.species-pill-group {
+  display: inline-flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.species-tab {
+  background: #fff9e8;
+  color: var(--text-main);
+  border: 2px solid #c68b4c;
+  border-bottom-width: 3px;
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.species-tab:hover {
+  background: #ffefc2;
+}
+
+.species-tab.active-filter {
+  background: linear-gradient(180deg, #ffbe2e 0%, #f2960c 100%);
+  border-color: #a65c00;
+  color: #3d2100;
+  transform: translateY(-1px);
+}
+
+.pet-mini-badge {
+  background: rgba(255, 255, 255, 0.85);
+  color: #6b3f16;
+  padding: 0 6px;
+  border-radius: 99px;
+  font-size: 0.65rem;
+  font-weight: 700;
 }
 
 /* Top Left: Pet Summary & 5 Mini Health Pills */
@@ -207,7 +293,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  min-width: 310px;
+  min-width: 330px;
 }
 
 .pet-header {
@@ -217,18 +303,23 @@ html, body {
 }
 
 .pet-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: #f3dfc1;
-  border: 1.5px solid #deb887;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffe59e 0%, #f5c25b 100%);
+  border: 2.5px solid #b8731e;
+  border-bottom-width: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 26px;
   cursor: pointer;
   flex-shrink: 0;
   transition: transform 0.15s;
+}
+
+.pet-avatar:hover {
+  transform: scale(1.06) rotate(-4deg);
 }
 
 .pet-avatar:active {
@@ -241,32 +332,64 @@ html, body {
 }
 
 .pet-meta h2 {
-  font-size: 0.92rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: var(--text-main);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .stage-pill {
-  background: #efe4d4;
-  border: 1px solid #d5c1a7;
-  color: #69513b;
-  font-size: 0.68rem;
-  padding: 1px 8px;
+  background: #f3dfb9;
+  border: 1.5px solid #c79252;
+  color: #5c3717;
+  font-size: 0.72rem;
+  padding: 1px 9px;
   border-radius: 99px;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.stage-pill.bcs-tag {
+  background: #e3f5d5;
+  border-color: #77b853;
+  color: #295e12;
 }
 
 .pet-sub {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  margin-top: 2px;
+  font-size: 0.76rem;
+  color: var(--text-main);
+  margin-top: 4px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 5px;
+}
+
+.stat-chip {
+  background: #f7e9cd;
+  border: 1.5px solid #d5ab74;
+  border-radius: 99px;
+  padding: 1px 8px;
+  font-size: 0.73rem;
+}
+
+.stat-chip.star-chip {
+  background: #fff2bf;
+  border-color: #e0a526;
+  color: #7d4e00;
+}
+
+.stat-chip.coin-chip {
+  background: #e6f7da;
+  border-color: #77bd4f;
+  color: #265c0e;
+}
+
+.stat-chip.spent-chip {
+  background: #fde6e6;
+  border-color: #df8c8c;
+  color: #822424;
 }
 
 .meters-grid {
@@ -277,8 +400,8 @@ html, body {
 
 .meter-pill {
   background: var(--surface-warm);
-  border: 1px solid var(--border-warm);
-  border-radius: 10px;
+  border: 2px solid #d4a66a;
+  border-radius: 12px;
   padding: 5px 7px;
   display: flex;
   flex-direction: column;
@@ -294,7 +417,8 @@ html, body {
 }
 
 .meter-name {
-  font-size: 0.66rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--text-main);
   white-space: nowrap;
@@ -302,11 +426,12 @@ html, body {
 
 .meter-bar-wrap {
   width: 100%;
-  height: 5px;
-  background: #e3d6c5;
+  height: 7px;
+  background: #dfcaa7;
   border-radius: 99px;
   overflow: hidden;
   display: block;
+  border: 1px solid #be955b;
 }
 
 .meter-bar-fill {
@@ -316,7 +441,8 @@ html, body {
 }
 
 .meter-label {
-  font-size: 0.66rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
   font-weight: 800;
   color: var(--text-main);
 }
@@ -340,23 +466,22 @@ html, body {
 }
 
 .user-auth-bar {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: var(--card-bg);
-  border: 1.5px solid var(--border-warm);
+  gap: 5px;
+  background: #fffdf5;
+  border: 1.5px solid #c68b4c;
   border-radius: 999px;
-  padding: 4px 10px 4px 6px;
+  padding: 2px 6px 2px 4px;
   pointer-events: auto;
-  box-shadow: var(--shadow-soft);
 }
 
 .user-avatar-img {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1.5px solid var(--accent-terracotta);
+  border: 2px solid var(--accent-terracotta);
 }
 
 .user-info-text {
@@ -366,81 +491,94 @@ html, body {
 }
 
 .user-info-name {
-  font-size: 0.72rem;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--text-main);
-  max-width: 130px;
+  max-width: 135px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .cloud-sync-pill {
-  font-size: 0.63rem;
-  color: var(--accent-sage);
-  font-weight: 600;
+  font-size: 0.65rem;
+  color: #368018;
+  font-weight: 700;
 }
 
-/* Warm Home Buttons */
+/* =========================================================
+   CHUNKY 3D HAY DAY BUTTONS
+   ========================================================= */
 .game-btn {
-  background: var(--card-solid);
+  background: linear-gradient(180deg, #fffdf6 0%, #f5e2bd 100%);
   color: var(--text-main);
-  border: 1.5px solid var(--border-warm);
-  padding: 7px 12px;
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
+  border: 2px solid #b87e3e;
+  border-bottom: 4px solid #8a5822;
+  padding: 7px 13px;
+  border-radius: 15px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  transition: all 0.15s ease;
+  transition: transform 0.1s ease, filter 0.12s ease;
   white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(74, 53, 37, 0.06);
+  box-shadow: 0 3px 6px rgba(74, 46, 22, 0.12);
 }
 
 .game-btn:hover {
-  background: var(--surface-warm);
+  filter: brightness(1.05);
 }
 
 .game-btn:active {
-  transform: scale(0.96);
+  transform: translateY(2px);
+  border-bottom-width: 2px;
 }
 
 .game-btn.primary {
-  background: var(--accent-terracotta);
-  border-color: #b55b33;
+  background: linear-gradient(180deg, #ff814a 0%, #e6501e 100%);
+  border-color: #b5360c;
+  border-bottom-color: #822204;
   color: #ffffff;
+  text-shadow: 0 1px 2px rgba(92, 24, 2, 0.45);
 }
 
 .game-btn.green {
-  background: var(--accent-sage);
-  border-color: #3d7346;
+  background: linear-gradient(180deg, #74d941 0%, #48a81c 100%);
+  border-color: #327d10;
+  border-bottom-color: #1f5407;
   color: #ffffff;
+  text-shadow: 0 1px 2px rgba(24, 68, 5, 0.45);
 }
 
 .game-btn.amber {
-  background: var(--accent-honey);
-  border-color: #b06f1c;
-  color: #ffffff;
+  background: linear-gradient(180deg, #ffca3a 0%, #ef980b 100%);
+  border-color: #b86c00;
+  border-bottom-color: #854b00;
+  color: #452300;
 }
 
 .game-btn.teal {
-  background: var(--accent-teal);
-  border-color: #2f6575;
+  background: linear-gradient(180deg, #4cc7eb 0%, #2693b8 100%);
+  border-color: #186b87;
+  border-bottom-color: #0e4a5e;
   color: #ffffff;
+  text-shadow: 0 1px 2px rgba(10, 56, 72, 0.45);
 }
 
 .game-btn.pink {
-  background: var(--accent-rose);
-  border-color: #a83841;
+  background: linear-gradient(180deg, #f56973 0%, #d43743 100%);
+  border-color: #9e212b;
+  border-bottom-color: #6e121a;
   color: #ffffff;
 }
 
 /* =========================================================
-   LOW-PROFILE BOTTOM TRAY (ไม่บังสุนัขตรงกลางจอ!)
+   HAY DAY BOTTOM TRAY & CHOICE CARDS
    ========================================================= */
 .bottom-dock-wrap {
   position: absolute;
@@ -448,24 +586,22 @@ html, body {
   left: 50%;
   transform: translateX(-50%);
   z-index: 25;
-  width: min(680px, 96vw);
+  width: min(710px, 96vw);
   display: flex;
   flex-direction: column;
   gap: 8px;
   pointer-events: none;
 }
 
-/* Compact Tray that sits neatly right above the bottom buttons without covering the dog */
 .drawer-modal {
   width: 100%;
-  max-height: 31dvh;
-  background: rgba(254, 251, 246, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1.5px solid var(--border-warm);
-  border-radius: 20px;
-  padding: 12px 14px;
-  box-shadow: 0 -4px 24px rgba(74, 53, 37, 0.14);
+  max-height: 35dvh;
+  background: var(--card-bg);
+  border: 3px solid var(--border-warm);
+  border-bottom: 5px solid var(--border-wood-dark);
+  border-radius: 24px;
+  padding: 12px 15px;
+  box-shadow: 0 -6px 26px rgba(74, 46, 22, 0.2);
   display: none;
   flex-direction: column;
   gap: 8px;
@@ -482,28 +618,119 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--border-warm);
+  border-bottom: 2px dashed #d8b07a;
   padding-bottom: 6px;
 }
 
 .drawer-header h3 {
-  font-size: 0.88rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--text-main);
 }
 
 .close-drawer {
-  background: var(--surface-warm);
-  border: 1px solid var(--border-warm);
-  color: var(--text-main);
-  width: 26px;
-  height: 26px;
+  background: #f56973;
+  border: 2px solid #a8242f;
+  border-bottom-width: 3px;
+  color: #ffffff;
+  width: 28px;
+  height: 28px;
   border-radius: 99px;
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
   cursor: pointer;
 }
 
-/* Compact Horizontal Action Cards inside the Tray */
+/* Hay Day Food Basket Choice Cards */
+.hayday-choice-label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6b411b;
+}
+
+.hayday-food-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.hayday-pick-card {
+  background: #fffdf5;
+  border: 2.5px solid #d4a66a;
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  padding: 7px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  font-family: inherit;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.hayday-pick-card:hover {
+  background: #fff3cf;
+  transform: translateY(-2px);
+}
+
+.hayday-pick-card.active {
+  background: linear-gradient(180deg, #fff3bd 0%, #ffd96b 100%);
+  border-color: #c2780e;
+  box-shadow: 0 3px 10px rgba(217, 138, 22, 0.25);
+}
+
+.hayday-pick-card .pick-icon {
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.hayday-pick-card .pick-title {
+  font-size: 0.75rem;
+  color: var(--text-main);
+}
+
+.hayday-pick-card .pick-sub {
+  font-size: 0.65rem;
+  color: #8c5828;
+  font-weight: 700;
+}
+
+/* Hay Day Portion Size Pills */
+.hayday-portion-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.portion-pill {
+  background: #fffdf5;
+  border: 2px solid #CFA063;
+  border-bottom-width: 3px;
+  border-radius: 99px;
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.portion-pill:hover {
+  background: #fff2c7;
+}
+
+.portion-pill.active {
+  background: #67c938;
+  border-color: #2f780e;
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+
+/* Action Cards inside Trays */
 .visual-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -511,9 +738,10 @@ html, body {
 }
 
 .visual-card {
-  background: var(--surface-warm);
-  border: 1px solid var(--border-warm);
-  border-radius: 14px;
+  background: #fffdf5;
+  border: 2px solid #d4a66a;
+  border-bottom-width: 4px;
+  border-radius: 16px;
   padding: 9px 11px;
   display: flex;
   flex-direction: column;
@@ -522,8 +750,8 @@ html, body {
 }
 
 .visual-card.done {
-  border-color: var(--accent-sage);
-  background: #eef6ee;
+  border-color: #6bc246;
+  background: #eef9e8;
 }
 
 .card-top {
@@ -533,12 +761,12 @@ html, body {
 }
 
 .card-emoji {
-  font-size: 1.35rem;
-  background: var(--card-solid);
-  border: 1px solid var(--border-warm);
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  font-size: 1.45rem;
+  background: #ffecb8;
+  border: 2px solid #d99f43;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -546,92 +774,108 @@ html, body {
 }
 
 .card-title h4 {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--text-main);
 }
 
 .card-title span {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
   display: block;
 }
 
-/* Bottom Navigation Bar */
+.care-strip-banner {
+  background: #fff4d4;
+  border: 2px solid #d8a657;
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  color: var(--text-main);
+}
+
+/* Bottom Wooden Action Dock */
 .action-dock {
-  background: var(--card-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1.5px solid var(--border-warm);
+  background: linear-gradient(180deg, #d69856 0%, #b57432 100%);
+  border: 3px solid #7d4916;
+  border-bottom-width: 5px;
   padding: 6px;
-  border-radius: 20px;
+  border-radius: 24px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 6px;
   pointer-events: auto;
   width: 100%;
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 8px 22px rgba(61, 35, 10, 0.32);
 }
 
 .dock-item {
   position: relative;
-  height: 58px;
-  border-radius: 14px;
-  background: var(--surface-warm);
-  border: 1.5px solid transparent;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf5 0%, #f5e2bd 100%);
+  border: 2px solid #8c5520;
+  border-bottom-width: 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.14s ease;
   color: var(--text-main);
-  font-family: inherit;
+  font-family: var(--font-display);
 }
 
 .dock-item:hover {
-  background: var(--surface-hover);
-}
-
-.dock-item.active {
-  border-color: var(--accent-terracotta);
-  background: #fbece4;
-  color: #9e4720;
+  background: #fff5d1;
   transform: translateY(-2px);
 }
 
+.dock-item.active {
+  background: linear-gradient(180deg, #ffd447 0%, #f59e0b 100%);
+  border-color: #7c4300;
+  color: #3d1e00;
+  transform: translateY(-4px);
+}
+
 .dock-item .icon {
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   line-height: 1;
 }
 
 .dock-item .label {
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .dock-badge {
   position: absolute;
-  top: -4px;
-  right: -4px;
+  top: -5px;
+  right: -5px;
   background: var(--accent-rose);
   color: #fff;
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
   border-radius: 99px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--card-solid);
+  border: 2px solid #fffdf5;
+  animation: pulseBadge 1s infinite alternate;
+}
+
+@keyframes pulseBadge {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
 }
 
 /* =========================================================
-   CLINIC TOOLS & FORMS (Warm & Clean Style)
+   COZY FARM VET CLINIC TOOLS & QUESTION CARDS
    ========================================================= */
 .clinic-tools-bar {
   display: grid;
@@ -640,38 +884,54 @@ html, body {
 }
 
 .tool-btn {
-  background: var(--surface-warm);
-  border: 1.5px solid var(--border-warm);
-  border-radius: 12px;
+  background: #fffdf5;
+  border: 2px solid #CFA063;
+  border-bottom-width: 4px;
+  border-radius: 14px;
   padding: 7px 5px;
   color: var(--text-main);
-  font-family: inherit;
+  font-family: var(--font-display);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
+  transition: transform 0.12s ease;
+}
+
+.tool-btn:hover {
+  background: #fff3cf;
+  transform: translateY(-1px);
 }
 
 .tool-btn.inspected {
-  border-color: var(--accent-sage);
-  background: #eaf5eb;
+  border-color: #48a81c;
+  background: #e8f8e0;
 }
 
 .tool-btn .t-icon {
-  font-size: 1.25rem;
+  font-size: 1.35rem;
 }
 
 .tool-btn .t-name {
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-align: center;
 }
 
 .tool-btn .t-res {
-  font-size: 0.64rem;
-  color: var(--accent-teal);
-  font-weight: 600;
+  font-size: 0.66rem;
+  color: #b85814;
+  font-weight: 700;
+}
+
+.clinic-findings-board {
+  background: #fffdf6;
+  border: 2px dashed #c68b4c;
+  border-radius: 14px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  line-height: 1.48;
 }
 
 .clinic-select-grid {
@@ -680,30 +940,68 @@ html, body {
   gap: 8px;
 }
 
-.syringe-box {
-  background: var(--surface-warm);
-  border: 1px solid var(--border-warm);
+.hayday-question-box {
+  background: #f6e7c8;
+  border: 2px solid #d4a66a;
   border-radius: 14px;
-  padding: 10px 12px;
+  padding: 7px 9px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
+}
+
+.hayday-question-box label {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  color: #5c3717;
+  font-weight: 700;
 }
 
 .warm-select, .warm-input {
   width: 100%;
-  margin-top: 3px;
   padding: 7px 10px;
-  border-radius: 10px;
-  background: var(--card-solid);
+  border-radius: 12px;
+  background: #fffdf7;
   color: var(--text-main);
-  border: 1.5px solid var(--border-warm);
-  font-family: inherit;
-  font-size: 0.76rem;
+  border: 2px solid #c68b4c;
+  font-family: var(--font-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.dose-quick-bar {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.dose-chip {
+  flex: 1;
+  background: #fffdf5;
+  border: 1.5px solid #c68b4c;
+  border-bottom-width: 3px;
+  border-radius: 99px;
+  padding: 3px 7px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  color: var(--text-main);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dose-chip.recommended {
+  background: #fff0b3;
+  border-color: #d48806;
+  color: #6b3e00;
+  font-weight: 700;
+}
+
+.dose-chip:hover {
+  filter: brightness(1.04);
 }
 
 /* =========================================================
-   DEDICATED FULL-PAGE MEDICAL RECORD & LOGBOOK VIEW
+   DEDICATED FULL-PAGE HAY DAY SCRAPBOOK & LOGBOOK
    ========================================================= */
 .record-page {
   position: fixed;
@@ -730,8 +1028,9 @@ html, body {
 
 .record-topbar {
   background: var(--card-solid);
-  border: 1.5px solid var(--border-warm);
-  border-radius: 18px;
+  border: 3px solid var(--border-warm);
+  border-bottom: 5px solid var(--border-wood-dark);
+  border-radius: 22px;
   padding: 14px 18px;
   display: flex;
   justify-content: space-between;
@@ -746,8 +1045,9 @@ html, body {
 
 .record-section {
   background: var(--card-solid);
-  border: 1.5px solid var(--border-warm);
-  border-radius: 18px;
+  border: 3px solid var(--border-warm);
+  border-bottom: 5px solid var(--border-wood-dark);
+  border-radius: 22px;
   padding: 16px 18px;
   box-shadow: var(--shadow-soft);
   display: flex;
@@ -756,9 +1056,9 @@ html, body {
 }
 
 .record-section h3 {
-  font-size: 0.96rem;
+  font-size: 1.02rem;
   color: var(--text-main);
-  border-bottom: 1px solid var(--border-warm);
+  border-bottom: 2px dashed #d8b07a;
   padding-bottom: 8px;
   display: flex;
   justify-content: space-between;
@@ -770,7 +1070,7 @@ html, body {
 /* Toast Notification */
 .toast-container {
   position: absolute;
-  top: 76px;
+  top: 82px;
   right: 14px;
   left: 14px;
   z-index: 80;
@@ -782,16 +1082,17 @@ html, body {
 }
 
 .toast {
-  background: var(--card-solid);
-  border: 1.5px solid var(--border-warm);
-  border-left: 5px solid var(--accent-teal);
+  background: #fffdf5;
+  border: 2.5px solid var(--border-warm);
+  border-left: 7px solid var(--accent-teal);
   color: var(--text-main);
-  padding: 9px 14px;
-  border-radius: 12px;
-  font-size: 0.78rem;
+  padding: 10px 15px;
+  border-radius: 16px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
   font-weight: 600;
   box-shadow: var(--shadow-soft);
-  max-width: min(360px, 92vw);
+  max-width: min(390px, 92vw);
 }
 
 .toast.success { border-left-color: var(--accent-sage); }
@@ -799,15 +1100,15 @@ html, body {
 .toast.danger { border-left-color: var(--accent-rose); }
 
 /* =========================================================
-   GOOGLE AUTH LOGIN OVERLAY (Warm Home Vet Theme)
+   GOOGLE AUTH LOGIN OVERLAY (Hay Day Wooden Welcome Board)
    ========================================================= */
 .auth-overlay {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(244, 236, 225, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(110, 72, 32, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -819,12 +1120,13 @@ html, body {
 }
 
 .auth-card {
-  width: min(430px, 94vw);
-  background: var(--card-solid);
-  border: 2px solid var(--border-warm);
-  border-radius: 24px;
+  width: min(450px, 94vw);
+  background: #fff9e8;
+  border: 4px solid #b87430;
+  border-bottom: 7px solid #7d4916;
+  border-radius: 28px;
   padding: 24px 20px;
-  box-shadow: 0 20px 50px rgba(74, 53, 37, 0.16);
+  box-shadow: 0 20px 50px rgba(48, 28, 10, 0.35);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -832,79 +1134,201 @@ html, body {
   gap: 12px;
 }
 
+.auth-ribbon {
+  background: linear-gradient(180deg, #ffca3a 0%, #ef980b 100%);
+  border: 2px solid #a65c00;
+  color: #452300;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 4px 16px;
+  border-radius: 99px;
+}
+
 .auth-logo {
-  width: 66px;
-  height: 66px;
-  border-radius: 20px;
-  background: #f5dfc3;
-  border: 2px solid #deb887;
+  width: 74px;
+  height: 74px;
+  border-radius: 22px;
+  background: #ffe8ad;
+  border: 3px solid #d48e29;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 34px;
+  font-size: 36px;
 }
 
 .auth-card h1 {
-  font-size: 1.2rem;
+  font-size: 1.32rem;
   font-weight: 800;
   color: var(--text-main);
 }
 
 .auth-card p {
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .auth-features {
   width: 100%;
   background: var(--surface-warm);
-  border: 1px solid var(--border-warm);
-  border-radius: 14px;
+  border: 2px solid #d4a66a;
+  border-radius: 16px;
   padding: 10px 14px;
   text-align: left;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--text-main);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .google-login-btn {
   width: 100%;
-  background: var(--accent-terracotta);
+  background: linear-gradient(180deg, #74d941 0%, #48a81c 100%);
   color: #ffffff;
-  border: none;
-  border-radius: 14px;
+  border: 2px solid #2e730d;
+  border-bottom: 5px solid #1e4f06;
+  border-radius: 18px;
   padding: 12px 16px;
-  font-family: inherit;
-  font-size: 0.88rem;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
   font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  box-shadow: 0 6px 18px rgba(200, 109, 68, 0.3);
+  text-shadow: 0 1px 2px rgba(20, 60, 4, 0.45);
+  box-shadow: 0 6px 18px rgba(72, 168, 28, 0.3);
+}
+
+.google-login-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 3px;
 }
 
 /* =========================================================
-   MOBILE RESPONSIVE
+   MOBILE RESPONSIVE (Hay Day Compact Mobile Layout)
    ========================================================= */
 @media (max-width: 768px) {
   .hud-top {
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
+    gap: 5px;
     top: max(6px, env(safe-area-inset-top));
-    left: 8px;
-    right: 8px;
+    left: 6px;
+    right: 6px;
   }
 
   .pet-hud {
     min-width: 0;
     width: 100%;
-    padding: 8px 10px;
+    padding: 6px 8px;
+    gap: 5px;
+    border-radius: 16px;
+    border-width: 2.5px;
+    border-bottom-width: 4px;
+  }
+
+  .multi-pet-bar {
+    padding: 3px 5px;
+    gap: 4px;
+    border-radius: 11px;
+  }
+
+  .species-pill-group {
+    gap: 3px;
+  }
+
+  .species-tab {
+    padding: 2px 7px;
+    font-size: 0.68rem;
+    gap: 3px;
+  }
+
+  .pet-mini-badge {
+    font-size: 0.58rem;
+    padding: 0 4px;
+  }
+
+  .user-auth-bar {
+    padding: 1px 5px 1px 3px;
+    gap: 4px;
+  }
+
+  .user-avatar-img {
+    width: 21px;
+    height: 21px;
+  }
+
+  .user-info-name {
+    font-size: 0.66rem;
+    max-width: 68px;
+  }
+
+  .cloud-sync-pill {
+    display: none;
+  }
+
+  .pet-header {
+    gap: 7px;
+  }
+
+  .pet-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+    border-radius: 12px;
+  }
+
+  .pet-meta h2 {
+    font-size: 0.85rem;
+    gap: 4px;
+  }
+
+  .stage-pill {
+    font-size: 0.62rem;
+    padding: 1px 6px;
+  }
+
+  .pet-sub {
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .stat-chip {
+    font-size: 0.65rem;
+    padding: 1px 6px;
+  }
+
+  .meters-grid {
+    gap: 4px;
+  }
+
+  .meter-pill {
+    min-width: 0;
+    padding: 3px 4px;
+    gap: 2px;
+    border-radius: 9px;
+  }
+
+  .meter-top-row {
+    gap: 2px;
+  }
+
+  .meter-name {
+    font-size: 0.6rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .meter-label {
+    font-size: 0.6rem;
+  }
+
+  .meter-bar-wrap {
+    height: 5px;
   }
 
   .right-hud {
@@ -913,19 +1337,56 @@ html, body {
   }
 
   .top-actions-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
     width: 100%;
-    justify-content: space-between;
   }
 
+  .top-actions-row .game-btn {
+    padding: 5px 6px;
+    font-size: 0.72rem;
+    border-radius: 12px;
+  }
+
+  /* Move speech bubble right above the bottom dock on mobile so it never collides with the top HUD */
   .dog-speech-bubble {
-    top: 28%;
+    top: auto;
+    bottom: calc(max(8px, env(safe-area-inset-bottom)) + 68px);
+    transform: translateX(-50%);
     font-size: 0.76rem;
-    padding: 6px 12px;
+    padding: 5px 12px;
+    width: max-content;
+    max-width: 92vw;
+  }
+
+  .bowl-3d-tag {
+    padding: 4px 8px;
+    border-radius: 13px;
+    max-width: 64vw;
+  }
+
+  .bowl-tag-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 1.05rem;
+  }
+
+  .bowl-tag-info strong {
+    font-size: 0.7rem;
+  }
+
+  .bowl-tag-info span {
+    font-size: 0.6rem;
   }
 
   .drawer-modal {
-    max-height: 33dvh;
-    padding: 10px 12px;
+    max-height: 40dvh;
+    padding: 9px 11px;
+  }
+
+  .hayday-food-cards {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .clinic-tools-bar {
@@ -935,16 +1396,35 @@ html, body {
   .clinic-select-grid {
     grid-template-columns: 1fr;
   }
+
+  .action-dock {
+    padding: 4px;
+    gap: 4px;
+    border-radius: 18px;
+  }
+
+  .dock-item {
+    height: 52px;
+    border-radius: 12px;
+  }
+
+  .dock-item .icon {
+    font-size: 1.25rem;
+  }
+
+  .dock-item .label {
+    font-size: 0.65rem;
+  }
 }
 
 .game-btn.active-filter {
-  background: var(--accent-terracotta);
-  border-color: #b15831;
-  color: #ffffff;
+  background: linear-gradient(180deg, #ffca3a 0%, #ef980b 100%);
+  border-color: #a65c00;
+  color: #452300;
 }
 
 /* =========================================================
-   PRINT / PDF EXPORT STYLES FOR INSTRUCTOR CASE REPORT
+   PRINT / PDF EXPORT STYLES
    ========================================================= */
 @media print {
   html, body {
@@ -975,13 +1455,9 @@ html, body {
     background: #ffffff !important;
   }
 
-  .record-topbar {
-    position: static !important;
-    box-shadow: none !important;
-    border: 1.5px solid #c8b69e !important;
-  }
-
+  .record-topbar,
   .record-section {
+    position: static !important;
     box-shadow: none !important;
     break-inside: avoid;
     border: 1.5px solid #c8b69e !important;

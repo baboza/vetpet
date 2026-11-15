@@ -63,6 +63,7 @@ class Dog3DScene {
     this.buildEnvironment();
     this.buildFallbackDog();
     this.buildArticulatedCat();
+    this.buildArticulatedRabbit();
     this.bindPointer();
     this.animate();
 
@@ -347,6 +348,48 @@ class Dog3DScene {
 
     this.homeProps.add(this.catScratchPost);
 
+    // 7. Rabbit Hay & Carrot Feeder Basket (Visible when species === 'rabbit')
+    this.rabbitHayBasket = new THREE.Group();
+    this.rabbitHayBasket.position.set(-0.88, 0, 0.46);
+    this.rabbitHayBasket.visible = false;
+
+    const basketWood = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.24, 0.19, 0.16, 24),
+      new THREE.MeshLambertMaterial({ color: 0xb97b42 })
+    );
+    basketWood.position.y = 0.08;
+    basketWood.castShadow = true;
+    this.rabbitHayBasket.add(basketWood);
+
+    const hayMound = new THREE.Mesh(
+      new THREE.SphereGeometry(0.21, 20, 14),
+      new THREE.MeshLambertMaterial({ color: 0x7fb04b })
+    );
+    hayMound.scale.set(1.0, 0.65, 1.0);
+    hayMound.position.y = 0.16;
+    this.rabbitHayBasket.add(hayMound);
+
+    // 2 Bright Orange Carrots sticking out of the hay
+    [-0.07, 0.08].forEach((cx, i) => {
+      const carrot = new THREE.Mesh(
+        new THREE.ConeGeometry(0.036, 0.16, 14),
+        new THREE.MeshLambertMaterial({ color: 0xf26d21 })
+      );
+      carrot.rotation.z = (i === 0 ? 1 : -1) * 0.45;
+      carrot.rotation.x = Math.PI;
+      carrot.position.set(cx, 0.24, 0.02);
+      this.rabbitHayBasket.add(carrot);
+
+      const leafTop = new THREE.Mesh(
+        new THREE.SphereGeometry(0.028, 10, 8),
+        new THREE.MeshLambertMaterial({ color: 0x3b8c32 })
+      );
+      leafTop.position.set(cx * 1.4, 0.30, 0.02);
+      this.rabbitHayBasket.add(leafTop);
+    });
+
+    this.homeProps.add(this.rabbitHayBasket);
+
     this.envGroup.add(this.homeProps);
 
     // Vet Clinic Props
@@ -596,9 +639,123 @@ class Dog3DScene {
     this.scene.add(this.catRoot);
   }
 
+  buildArticulatedRabbit() {
+    this.rabbitRoot = new THREE.Group();
+    this.rabbitRoot.visible = false;
+
+    const snowMat = new THREE.MeshLambertMaterial({ color: 0xfdf8ef });
+    const caramelMat = new THREE.MeshLambertMaterial({ color: 0xe6b88a });
+    const pinkMat = new THREE.MeshLambertMaterial({ color: 0xf498a6 });
+    const darkEyeMat = new THREE.MeshLambertMaterial({ color: 0x291a16 });
+
+    // 1. Plump Round Bunny Torso
+    this.rabbitBody = new THREE.Mesh(new THREE.SphereGeometry(0.21, 24, 18), snowMat);
+    this.rabbitBody.scale.set(0.96, 0.92, 1.26);
+    this.rabbitBody.position.set(0, 0.23, -0.02);
+    this.rabbitBody.castShadow = true;
+    this.rabbitRoot.add(this.rabbitBody);
+
+    // Caramel Back Patch
+    const backPatch = new THREE.Mesh(new THREE.SphereGeometry(0.16, 18, 14), caramelMat);
+    backPatch.scale.set(0.95, 0.55, 1.05);
+    backPatch.position.set(0, 0.32, -0.03);
+    this.rabbitRoot.add(backPatch);
+
+    // 2. Rabbit Head Pivot
+    this.rabbitHeadPivot = new THREE.Group();
+    this.rabbitHeadPivot.position.set(0, 0.37, 0.21);
+
+    const headSphere = new THREE.Mesh(new THREE.SphereGeometry(0.165, 24, 20), snowMat);
+    headSphere.scale.set(1.04, 0.96, 1.04);
+    headSphere.castShadow = true;
+    this.rabbitHeadPivot.add(headSphere);
+
+    // Chubby Bunny Cheeks
+    [-0.055, 0.055].forEach((cx) => {
+      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.068, 16, 14), snowMat);
+      cheek.scale.set(1.1, 0.88, 0.95);
+      cheek.position.set(cx, -0.03, 0.12);
+      this.rabbitHeadPivot.add(cheek);
+    });
+
+    // Twitching Pink Bunny Nose
+    this.rabbitNose = new THREE.Mesh(new THREE.SphereGeometry(0.026, 14, 12), pinkMat);
+    this.rabbitNose.scale.set(1.15, 0.85, 0.85);
+    this.rabbitNose.position.set(0, -0.005, 0.175);
+    this.rabbitHeadPivot.add(this.rabbitNose);
+
+    // Glossy Dark Eyes
+    [-0.082, 0.082].forEach((ex) => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.028, 14, 12), darkEyeMat);
+      eye.position.set(ex, 0.032, 0.132);
+      this.rabbitHeadPivot.add(eye);
+    });
+
+    // Long Expressive Rabbit Ears
+    this.rabbitEars = [];
+    [-1, 1].forEach((side) => {
+      const earPivot = new THREE.Group();
+      earPivot.position.set(side * 0.068, 0.13, -0.01);
+      earPivot.rotation.z = -side * 0.14;
+      earPivot.rotation.x = -0.12;
+
+      const outerEar = new THREE.Mesh(new THREE.SphereGeometry(0.052, 16, 14), caramelMat);
+      outerEar.scale.set(0.72, 2.75, 0.42);
+      outerEar.position.y = 0.12;
+      outerEar.castShadow = true;
+      earPivot.add(outerEar);
+
+      const innerEar = new THREE.Mesh(new THREE.SphereGeometry(0.036, 14, 12), pinkMat);
+      innerEar.scale.set(0.68, 2.35, 0.35);
+      innerEar.position.set(0, 0.115, 0.014);
+      earPivot.add(innerEar);
+
+      this.rabbitHeadPivot.add(earPivot);
+      this.rabbitEars.push(earPivot);
+    });
+
+    this.rabbitRoot.add(this.rabbitHeadPivot);
+
+    // 3. 4 Bunny Feet (2 Front Paws + 2 Long Hind Hopping Feet)
+    this.rabbitLegs = [];
+    const pawCoords = [
+      [-0.08, 0.11, 0.14, false],
+      [0.08, 0.11, 0.14, false],
+      [-0.10, 0.10, -0.12, true],
+      [0.10, 0.10, -0.12, true]
+    ];
+    pawCoords.forEach(([lx, ly, lz, isHind]) => {
+      const legPivot = new THREE.Group();
+      legPivot.position.set(lx, ly, lz);
+
+      const foot = new THREE.Mesh(new THREE.SphereGeometry(0.052, 14, 12), snowMat);
+      foot.scale.set(0.95, 0.65, isHind ? 1.65 : 1.15);
+      foot.position.set(0, -0.06, isHind ? 0.03 : 0.01);
+      foot.castShadow = true;
+      legPivot.add(foot);
+
+      this.rabbitRoot.add(legPivot);
+      this.rabbitLegs.push(legPivot);
+    });
+
+    // 4. Fluffy Cotton-Ball Tail
+    this.rabbitTail = new THREE.Mesh(new THREE.SphereGeometry(0.062, 16, 14), snowMat);
+    this.rabbitTail.position.set(0, 0.22, -0.27);
+    this.rabbitTail.castShadow = true;
+    this.rabbitRoot.add(this.rabbitTail);
+
+    this.scene.add(this.rabbitRoot);
+  }
+
   setSpecies(species) {
-    this.species = species === 'cat' ? 'cat' : 'dog';
+    if (species === 'cat' || species === 'rabbit') {
+      this.species = species;
+    } else {
+      this.species = 'dog';
+    }
     const isCat = this.species === 'cat';
+    const isRabbit = this.species === 'rabbit';
+    const isDog = this.species === 'dog';
 
     if (this.catRoot) {
       this.catRoot.visible = isCat;
@@ -606,11 +763,17 @@ class Dog3DScene {
     if (this.catScratchPost) {
       this.catScratchPost.visible = isCat && this.environmentMode === 'home';
     }
+    if (this.rabbitRoot) {
+      this.rabbitRoot.visible = isRabbit;
+    }
+    if (this.rabbitHayBasket) {
+      this.rabbitHayBasket.visible = isRabbit && this.environmentMode === 'home';
+    }
     if (this.activeModelRoot) {
-      this.activeModelRoot.visible = !isCat;
+      this.activeModelRoot.visible = isDog;
     }
     if (this.dogRoot) {
-      this.dogRoot.visible = !isCat && !this.activeModelRoot;
+      this.dogRoot.visible = isDog && !this.activeModelRoot;
     }
   }
 
@@ -853,7 +1016,12 @@ class Dog3DScene {
         }
       }
 
-      const targetRoot = this.species === 'cat' ? this.catRoot : (this.activeModelRoot || this.dogRoot);
+      const targetRoot =
+        this.species === 'cat'
+          ? this.catRoot
+          : this.species === 'rabbit'
+          ? this.rabbitRoot
+          : this.activeModelRoot || this.dogRoot;
       const intersects = this.raycaster.intersectObjects(targetRoot.children, true);
       if (intersects.length > 0) {
         this.triggerHappyJump();
@@ -896,17 +1064,23 @@ class Dog3DScene {
 
   updateScreenLabels() {
     const bowlTag = document.getElementById('bowl-3d-marker');
+    const speechBubble = document.getElementById('dog-speech');
     if (!bowlTag || !this.camera) return;
 
     const recordOpen = document.getElementById('page-record')?.classList.contains('open');
     const authOpen = !document.getElementById('auth-overlay')?.classList.contains('hidden');
+    const drawerOpen = Boolean(document.querySelector('.drawer-modal.open'));
 
-    if (this.environmentMode !== 'home' || recordOpen || authOpen) {
+    if (speechBubble) {
+      speechBubble.style.display = recordOpen || authOpen || drawerOpen ? 'none' : 'flex';
+    }
+
+    if (this.environmentMode !== 'home' || recordOpen || authOpen || drawerOpen) {
       bowlTag.style.display = 'none';
       return;
     }
 
-    const pos = new THREE.Vector3(0.96, 0.36, 0.36);
+    const pos = new THREE.Vector3(0.86, 0.32, 0.36);
     pos.project(this.camera);
 
     if (pos.z > 1) {
@@ -914,11 +1088,17 @@ class Dog3DScene {
       return;
     }
 
+    bowlTag.style.display = 'flex';
     const x = (pos.x * 0.5 + 0.5) * window.innerWidth;
     const y = (-(pos.y * 0.5) + 0.5) * window.innerHeight;
-    bowlTag.style.display = 'flex';
-    bowlTag.style.left = `${x}px`;
-    bowlTag.style.top = `${y}px`;
+
+    const tagW = bowlTag.offsetWidth || 190;
+    const halfW = tagW * 0.5 + 10;
+    const clampedX = Math.max(halfW, Math.min(window.innerWidth - halfW, x));
+    const clampedY = Math.max(210, Math.min(window.innerHeight - 95, y));
+
+    bowlTag.style.left = `${clampedX}px`;
+    bowlTag.style.top = `${clampedY}px`;
   }
 
   setEnvironmentMode(mode, showIv = false) {
@@ -931,6 +1111,9 @@ class Dog3DScene {
     this.ivPoleGroup.visible = isClinic && showIv;
     if (this.catScratchPost) {
       this.catScratchPost.visible = this.species === 'cat' && !isClinic;
+    }
+    if (this.rabbitHayBasket) {
+      this.rabbitHayBasket.visible = this.species === 'rabbit' && !isClinic;
     }
 
     if (isClinic) {
@@ -992,10 +1175,10 @@ class Dog3DScene {
     const isPortrait = w < h || w <= 768;
 
     if (isPortrait) {
-      this.camera.fov = 46;
-      this.camera.position.set(2.25, 1.75, 3.35);
+      this.camera.fov = 50;
+      this.camera.position.set(1.85, 1.92, 3.65);
       if (this.controls) {
-        this.controls.target.set(0.08, 0.34, 0.12);
+        this.controls.target.set(0.02, 0.36, 0.08);
       }
     } else {
       this.camera.fov = 38;
@@ -1037,7 +1220,12 @@ class Dog3DScene {
       this.toyBall.position.x = -0.78 + Math.sin(t * 4) * 0.28;
     }
 
-    const rig = this.species === 'cat' ? this.catRoot : (this.activeModelRoot || this.dogRoot);
+    const rig =
+      this.species === 'cat'
+        ? this.catRoot
+        : this.species === 'rabbit'
+        ? this.rabbitRoot
+        : this.activeModelRoot || this.dogRoot;
     if (rig) {
       const baseY = this.environmentMode === 'clinic' ? 0.09 : 0.03;
       const homeCenterX = this.environmentMode === 'clinic' ? 0 : -0.18;
@@ -1064,6 +1252,19 @@ class Dog3DScene {
         });
       }
 
+      // Reset articulated rabbit parts (nose twitch + gentle ear sway)
+      if (this.species === 'rabbit' && this.rabbitHeadPivot && this.rabbitEars && this.rabbitLegs) {
+        this.rabbitHeadPivot.rotation.set(Math.sin(t * 2.5) * 0.04, Math.sin(t * 1.2) * 0.1, 0);
+        if (this.rabbitNose) {
+          this.rabbitNose.position.y = -0.005 + Math.sin(t * 14) * 0.006;
+        }
+        this.rabbitEars[0].rotation.set(-0.12 + Math.sin(t * 2.8) * 0.08, 0, 0.14);
+        this.rabbitEars[1].rotation.set(-0.12 + Math.cos(t * 2.8) * 0.08, 0, -0.14);
+        this.rabbitLegs.forEach((leg) => {
+          leg.rotation.set(0, 0, 0);
+        });
+      }
+
       // 1. Eating / Sniffing Bowl: Stand neatly in front of the bowl
       if ((this.eatTimer > 0 || this.animState === 'Sniff_Bowl') && this.environmentMode === 'home') {
         rig.position.set(0.14, baseY, 0.16);
@@ -1071,8 +1272,11 @@ class Dog3DScene {
         if (this.species === 'cat' && this.catHeadPivot) {
           this.catHeadPivot.rotation.x = 0.42 + Math.sin(t * 12) * 0.08;
         }
+        if (this.species === 'rabbit' && this.rabbitHeadPivot) {
+          this.rabbitHeadPivot.rotation.x = 0.36 + Math.sin(t * 14) * 0.08;
+        }
       }
-      // 2. Normal Happy Walking around the center of the rug
+      // 2. Normal Happy Walking / Hopping around the center of the rug
       else if (this.animState === 'Walk_Normal' && this.environmentMode === 'home') {
         this.wanderAngle += delta * 0.85;
         const r = 0.22;
@@ -1085,6 +1289,13 @@ class Dog3DScene {
           this.catLegs[3].rotation.x = swing;
           this.catLegs[1].rotation.x = -swing;
           this.catLegs[2].rotation.x = -swing;
+        }
+        if (this.species === 'rabbit' && this.rabbitLegs) {
+          const hop = Math.abs(Math.sin(t * 6.5));
+          rig.position.y = baseY + hop * 0.085;
+          rig.rotation.x = Math.cos(t * 6.5) * 0.12;
+          this.rabbitLegs[2].rotation.x = -hop * 0.5;
+          this.rabbitLegs[3].rotation.x = -hop * 0.5;
         }
       }
       // 3. Hindlimb Limping (Hip Dysplasia / Joint Pain)
@@ -1116,6 +1327,10 @@ class Dog3DScene {
           this.catHeadPivot.rotation.z = -0.32 + Math.sin(t * 20) * 0.12;
           this.catLegs[3].rotation.x = 1.05 + Math.sin(t * 20) * 0.25;
         }
+        if (this.species === 'rabbit' && this.rabbitHeadPivot && this.rabbitEars) {
+          this.rabbitHeadPivot.rotation.z = -0.35 + Math.sin(t * 20) * 0.14;
+          this.rabbitEars[1].rotation.z = -0.75 + Math.sin(t * 20) * 0.18;
+        }
       }
       // 5. Anal Scooting / Litter Straining
       else if (this.animState === 'Scooting') {
@@ -1143,6 +1358,13 @@ class Dog3DScene {
           this.catLegs.forEach((leg) => {
             leg.rotation.x = 1.15;
           });
+        }
+
+        if (this.species === 'rabbit' && this.rabbitHeadPivot && this.rabbitEars) {
+          // Bunny Loaf with ears flattened back gently
+          this.rabbitHeadPivot.rotation.set(0.2 + breathWave * 0.03, 0, 0);
+          this.rabbitEars[0].rotation.set(-0.85, 0, 0.22);
+          this.rabbitEars[1].rotation.set(-0.85, 0, -0.22);
         }
 
         // Smooth crouched sternal posture (legs tucked lower, chest expanding slowly with each breath)

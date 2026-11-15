@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>VetSim Home - ซิมูเลเตอร์ฝึกเลี้ยงและดูแลสุขภาพสุนัข</title>
+  <title>VetSim Home - บ้านฟาร์มรักสัตว์เลี้ยง 3D (สุนัข • แมว • กระต่าย)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Itim&family=Mali:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -14,40 +14,41 @@
 </head>
 <body>
 
-  <!-- GOOGLE AUTH LOGIN OVERLAY -->
+  <!-- GOOGLE AUTH LOGIN OVERLAY (Hay Day Wooden Welcome Board) -->
   <div class="auth-overlay" id="auth-overlay">
     <div class="auth-card">
-      <div class="auth-logo">🦮</div>
-      <h1>VetSim Home : บ้านฝึกเลี้ยงสุนัขสัตวแพทย์</h1>
+      <div class="auth-ribbon">🌻 บ้านฟาร์มรักสัตว์เลี้ยง 3D 🌻</div>
+      <div class="auth-logo">🏡🐾</div>
+      <h1>ยินดีต้อนรับสู่บ้านเลี้ยงสัตว์แสนอบอุ่น!</h1>
       <p>
-        เข้าสู่ระบบด้วยบัญชี <strong>Google</strong> เพื่อรับลูกสุนัขโกลเด้นประจำตัวนิสิต (แต่ละคนได้ประวัติความเสี่ยงไม่เหมือนกัน และบันทึกข้อมูลการเลี้ยง + ค่าใช้จ่ายลง <strong>Firebase Cloud</strong> อัตโนมัติ)
+        ล็อกอินด้วย <strong>Google</strong> เพื่อเปิดบ้านรับเลี้ยงทั้ง <strong>🐕 น้องหมา • 🐈 น้องแมว • 🐇 น้องกระต่าย</strong> ในบัญชีเดียว! เซฟความคืบหน้าและเหรียญงบประมาณขึ้น Cloud อัตโนมัติ
       </p>
 
       <div class="auth-features">
-        <div>🏡 <strong>บรรยากาศเลี้ยงในบ้าน:</strong> สังเกตท่าทางสุนัขและดูแลตามอาการจริง</div>
-        <div>📖 <strong>สมุดประจำตัวแยกหน้า:</strong> ดูแฟ้มประวัติ บัญชีงบประมาณ และ Log การเลี้ยง</div>
-        <div>☁️ <strong>ซิงก์ข้อมูลอัตโนมัติ:</strong> เล่นต่อได้ทุกอุปกรณ์ด้วย Google Account</div>
+        <div>🐾 <strong>1 บัญชีเลี้ยงได้หลายสายพันธุ์:</strong> สลับดูแลน้องหมา น้องแมว และน้องกระต่ายได้ตลอดเวลา</div>
+        <div>🥣 <strong>เล่นง่ายสไตล์เกมฟาร์ม:</strong> แตะเลือกตะกร้าอาหาร อาบน้ำแปรงขน และสังเกตอาการน้องๆ</div>
+        <div>☁️ <strong>เซฟขึ้น Cloud อัตโนมัติ:</strong> เล่นต่อได้ทุกเครื่องด้วยบัญชี Google ของคุณ</div>
       </div>
 
       <button class="google-login-btn" id="btn-google-login">
-        <svg width="20" height="20" viewBox="0 0 48 48" style="background:#fff; border-radius:50%; padding:2px;">
+        <svg width="22" height="22" viewBox="0 0 48 48" style="background:#fff; border-radius:50%; padding:2px;">
           <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
           <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
           <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
           <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
         </svg>
-        เข้าสู่ระบบด้วยบัญชี Google (Google Login)
+        เข้าบ้านด้วยบัญชี Google เลย!
       </button>
 
-      <div id="auth-error-msg" style="display:none; background:#fff8eb; border:1px solid #e0a858; color:#7c4d12; padding:9px 12px; border-radius:12px; font-size:0.74rem; text-align:left; width:100%;"></div>
+      <div id="auth-error-msg" style="display:none; background:#fff8eb; border:2px solid #e0a858; color:#7c4d12; padding:9px 12px; border-radius:14px; font-size:0.78rem; text-align:left; width:100%;"></div>
 
-      <div id="auth-fallback-box" style="display:none; flex-direction:column; gap:6px; width:100%; padding-top:8px; border-top:1px dashed var(--border-warm);">
-        <span style="font-size:0.74rem; color:var(--accent-teal); font-weight:600;">เข้าใช้งานด้วยรหัสนิสิต (เชื่อมฐานข้อมูล Firestore โดยตรง):</span>
+      <div id="auth-fallback-box" style="display:none; flex-direction:column; gap:6px; width:100%; padding-top:8px; border-top:2px dashed var(--border-warm);">
+        <span style="font-size:0.78rem; color:var(--accent-teal); font-weight:700;">หรือใส่ชื่อเล่น / รหัสผู้เล่นเพื่อเข้าบ้านทันที:</span>
         <div style="display:flex; gap:6px;">
-          <input type="text" id="input-student-id" class="warm-input" placeholder="รหัสนิสิต (เช่น 6601001)" />
-          <input type="text" id="input-student-name" class="warm-input" placeholder="ชื่อ-สกุล" />
+          <input type="text" id="input-student-id" class="warm-input" placeholder="รหัสผู้เล่น (เช่น 6601001)" />
+          <input type="text" id="input-student-name" class="warm-input" placeholder="ชื่อเล่นของคุณ" />
         </div>
-        <button class="game-btn primary" id="btn-fallback-login" style="justify-content:center; padding:9px;">เข้าสู่ระบบและเชื่อมฐานข้อมูล</button>
+        <button class="game-btn primary" id="btn-fallback-login" style="justify-content:center; padding:10px;">🚪 เปิดประตูเข้าบ้านสัตว์เลี้ยง!</button>
       </div>
     </div>
   </div>
@@ -55,19 +56,19 @@
   <!-- FULLSCREEN 3D HOME SCENE -->
   <canvas id="three-canvas"></canvas>
 
-  <!-- Floating 3D Observable Behavior Bubble & Interactive 3D Bowl Tag -->
+  <!-- Floating 3D Thought Cloud & Interactive 3D Bowl Sign -->
   <div class="world-overlay" id="world-overlay">
     <div class="dog-speech-bubble" id="dog-speech">
       <span id="speech-emoji">🐕</span>
-      <span id="speech-text">(ลูกสุนัขคลอดใหม่ ร้องหงิงๆ ซุกหาเต้านมแม่)</span>
+      <span id="speech-text">(ลูกหมาตัวน้อยเพิ่งลืมตา ร้องหงิงๆ หานมแม่อุ่นๆ กิน~)</span>
     </div>
 
-    <!-- Pinned 3D Marker right above the 3D Food & Water Bowls -->
-    <button class="bowl-3d-tag" id="bowl-3d-marker" title="คลิกที่ชามอาหารเพื่อปรับสูตรอาหารหรือป้อนนม">
+    <!-- Pinned 3D Sign right above the 3D Food & Water Bowls -->
+    <button class="bowl-3d-tag" id="bowl-3d-marker" title="แตะที่ชามข้าวเพื่อเลือกเมนูอาหารหรือป้อนนม">
       <span class="bowl-tag-icon">🥣</span>
       <div class="bowl-tag-info">
-        <strong id="ui-bowl-tag-title">ชามอาหาร: นมแม่/นมทดแทน</strong>
-        <span id="ui-bowl-tag-sub">พลังงาน 3.0x RER (110 ฿/สัปดาห์) • คลิกจัดการ</span>
+        <strong id="ui-bowl-tag-title">ชามข้าว: นมแม่อุ่นๆ</strong>
+        <span id="ui-bowl-tag-sub">มื้อ 3.0x (110 ฿/สัปดาห์) • แตะจัดมื้อ</span>
       </div>
     </button>
   </div>
@@ -75,69 +76,88 @@
   <!-- Toast Notifications -->
   <div class="toast-container" id="toast-container"></div>
 
-  <!-- ORGANIZED TOP DASHBOARD BAR -->
+  <!-- HAY DAY STYLE TOP WOOD & CREAM DASHBOARD BAR -->
   <header class="hud-top">
-    <!-- Left: Pet Identity & Financial Status -->
+    <!-- Left: Multi-Pet Switcher & Pet Status Board -->
     <div class="hud-card pet-hud">
+      <!-- Top Row: Multi-Pet Barn Tabs + Compact User Account Pill on the same line -->
+      <div class="multi-pet-bar">
+        <div class="species-pill-group">
+          <button class="species-tab active-filter" id="btn-species-dog" title="สลับไปดูแลน้องหมา Lucky">
+            🐕 หมา <span class="pet-mini-badge" id="badge-age-dog">0w</span>
+          </button>
+          <button class="species-tab" id="btn-species-cat" title="สลับไปดูแลน้องแมวส้ม Mochi">
+            🐈 แมว <span class="pet-mini-badge" id="badge-age-cat">ใหม่!</span>
+          </button>
+          <button class="species-tab" id="btn-species-rabbit" title="สลับไปดูแลน้องกระต่าย Miffy">
+            🐇 กระต่าย <span class="pet-mini-badge" id="badge-age-rabbit">ใหม่!</span>
+          </button>
+        </div>
+
+        <div class="user-auth-bar">
+          <img id="ui-user-avatar" class="user-avatar-img" referrerpolicy="no-referrer" alt="User" style="display:none;" />
+          <div class="user-info-text">
+            <span class="user-info-name" id="ui-user-name">กำลังโหลด...</span>
+            <span class="cloud-sync-pill" id="ui-cloud-status">☁️ Cloud</span>
+          </div>
+          <button class="game-btn" id="btn-logout" style="padding:2px 8px; font-size:0.68rem; border-radius:99px;">ออก</button>
+        </div>
+      </div>
+
       <div class="pet-header">
-        <div class="pet-avatar" id="btn-pet-avatar" title="คลิกเพื่อลูบหัวและคลำตรวจหุ่นสัตว์เลี้ยง">🐶</div>
+        <div class="pet-avatar" id="btn-pet-avatar" title="แตะเพื่อลูบหัวและกอดน้อง!">🐶</div>
         <div class="pet-meta">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:4px; flex-wrap:wrap;">
             <h2>
-              <span id="ui-case-hn">HN-0000</span> : <span id="ui-pet-name">Lucky (สุนัข)</span>
-              <span class="stage-pill" id="ui-stage-pill">วัยทารก (0–7 สัปดาห์)</span>
-              <span class="stage-pill" id="ui-bcs-pill">BCS 5/9</span>
+              <span id="ui-pet-name">น้องหมา Lucky</span>
+              <span class="stage-pill" id="ui-case-hn">HN-0000</span>
+              <span class="stage-pill" id="ui-stage-pill">🍼 วัยเบบี๋ (0–7 สัปดาห์)</span>
+              <span class="stage-pill bcs-tag" id="ui-bcs-pill">หุ่น 5/9 พอดีเป๊ะ</span>
             </h2>
-            <div style="display:inline-flex; gap:4px; background:var(--surface-warm); padding:2px; border-radius:99px; border:1px solid var(--border-warm);">
-              <button class="game-btn active-filter" id="btn-species-dog" style="padding:2px 9px; font-size:0.68rem; border-radius:99px;">🐕 สุนัข</button>
-              <button class="game-btn" id="btn-species-cat" style="padding:2px 9px; font-size:0.68rem; border-radius:99px;">🐈 แมว</button>
-            </div>
           </div>
           <div class="pet-sub">
-            <span>🎂 อายุ: <strong id="ui-age">0 สัปดาห์</strong></span>
-            <span>⚖️ น้ำหนัก: <strong id="ui-weight">0.42 kg</strong></span>
-            <span>🎓 คะแนน: <strong id="ui-xp" style="color:var(--accent-honey);">100 แต้ม</strong></span>
-          </div>
-          <div class="pet-sub" style="margin-top:3px; padding-top:3px; border-top:1px dashed var(--border-warm);">
-            <span>💰 งบคงเหลือ: <strong id="ui-budget" style="color:var(--accent-sage);">4,500 ฿</strong></span>
-            <span>🧾 จ่ายสะสม: <strong id="ui-spent" style="color:var(--accent-rose);">0 ฿</strong></span>
+            <span class="stat-chip">🎂 <strong id="ui-age">0 สัปดาห์</strong></span>
+            <span class="stat-chip">⚖️ <strong id="ui-weight">0.42 kg</strong></span>
+            <span class="stat-chip star-chip">⭐ <strong id="ui-xp">100 แต้ม</strong></span>
+            <span class="stat-chip coin-chip">💰 งบ <strong id="ui-budget">4,500 ฿</strong></span>
+            <span class="stat-chip spent-chip">🧺 ใช้ <strong id="ui-spent">0 ฿</strong></span>
           </div>
         </div>
       </div>
 
-      <!-- 5 Labeled Health Meters with Progress Bars -->
+      <!-- 5 Cute Hay Day Progress Meters -->
       <div class="meters-grid">
-        <div class="meter-pill" title="สุขภาพกาย (Vital Health)">
+        <div class="meter-pill" title="พลังชีวิตและสุขภาพกาย">
           <div class="meter-top-row">
             <span class="meter-name">❤️ สุขภาพ</span>
             <span class="meter-label" id="val-vital">96%</span>
           </div>
           <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-vital" style="width:96%;"></div></div>
         </div>
-        <div class="meter-pill" title="ระดับภูมิคุ้มกัน (Immunity)">
+        <div class="meter-pill" title="เกราะภูมิคุ้มกันโรค">
           <div class="meter-top-row">
-            <span class="meter-name">🛡️ ภูมิคุ้มกัน</span>
+            <span class="meter-name">🛡️ ภูมิ</span>
             <span class="meter-label" id="val-immunity">35%</span>
           </div>
           <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-immunity" style="width:35%;"></div></div>
         </div>
-        <div class="meter-pill" title="สมดุลโภชนาการ (Nutrition)">
+        <div class="meter-pill" title="ความอิ่มอร่อยและสารอาหาร">
           <div class="meter-top-row">
-            <span class="meter-name">🍖 โภชนาการ</span>
+            <span class="meter-name">🥣 อิ่มท้อง</span>
             <span class="meter-label" id="val-nutrition">90%</span>
           </div>
           <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-nutrition" style="width:90%;"></div></div>
         </div>
-        <div class="meter-pill" title="สุขภาพช่องปาก (Dental)">
+        <div class="meter-pill" title="ฟันสะอาดและเหงือกแข็งแรง">
           <div class="meter-top-row">
-            <span class="meter-name">🦷 ช่องปาก</span>
+            <span class="meter-name">🦷 ฟัน</span>
             <span class="meter-label" id="val-dental">100%</span>
           </div>
           <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-dental" style="width:100%;"></div></div>
         </div>
-        <div class="meter-pill" title="ความสุขและพฤติกรรม (Behavior)">
+        <div class="meter-pill" title="อารมณ์ดีไม่เหงา">
           <div class="meter-top-row">
-            <span class="meter-name">🧠 พฤติกรรม</span>
+            <span class="meter-name">🌻 อารมณ์</span>
             <span class="meter-label" id="val-behavior">85%</span>
           </div>
           <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-behavior" style="width:85%;"></div></div>
@@ -145,130 +165,149 @@
       </div>
     </div>
 
-    <!-- Right: Account + Record Logbook Button + Time Progression -->
+    <!-- Right: Logbook & Time Buttons -->
     <div class="right-hud">
-      <div class="user-auth-bar">
-        <div style="display:flex; align-items:center; gap:7px;">
-          <img id="ui-user-avatar" class="user-avatar-img" referrerpolicy="no-referrer" alt="User" style="display:none;" />
-          <div class="user-info-text">
-            <span class="user-info-name" id="ui-user-name">กำลังโหลดบัญชี...</span>
-            <span class="cloud-sync-pill" id="ui-cloud-status">☁️ เชื่อมต่อ Cloud</span>
-          </div>
-        </div>
-        <button class="game-btn" id="btn-logout" style="padding:3px 9px; font-size:0.68rem; border-radius:99px;">ออกระบบ</button>
-      </div>
-
       <div class="top-actions-row">
-        <button class="game-btn teal" id="btn-open-record-top">📖 สมุดประวัติ & Log</button>
-        <button class="game-btn primary" id="btn-next-week">⏩ +1 สัปดาห์</button>
-        <button class="game-btn green" id="btn-next-month">⏭️ +4 สัปดาห์</button>
+        <button class="game-btn teal" id="btn-open-record-top">📔 สมุดบันทึกบ้าน</button>
+        <button class="game-btn primary" id="btn-next-week">🌞 +1 สัปดาห์</button>
+        <button class="game-btn green" id="btn-next-month">🗓️ +1 เดือน</button>
       </div>
     </div>
   </header>
 
-  <!-- BOTTOM COMPACT TRAY & DOCK (ไม่บังตัวสุนัขตรงกลางจอ!) -->
+  <!-- BOTTOM HAY DAY TRAY & DOCK -->
   <div class="bottom-dock-wrap">
 
-    <!-- TRAY 1: NUTRITION & FEEDING (Compact Bottom Tray) -->
+    <!-- TRAY 1: HAY DAY KITCHEN & FEEDING BASKET -->
     <section class="drawer-modal" id="drawer-feed">
       <div class="drawer-header">
-        <h3>🥣 แผนอาหารและพลังงานรายสัปดาห์ (<span id="ui-weekly-food-cost" style="color:var(--accent-terracotta);">110 ฿ / สัปดาห์</span>)</h3>
+        <h3>🧺 ตะกร้าจัดมื้ออาหารให้น้อง (<span id="ui-weekly-food-cost" style="color:var(--accent-terracotta);">110 ฿ / สัปดาห์</span>)</h3>
         <button class="close-drawer">✕</button>
       </div>
 
-      <div class="clinic-select-grid">
-        <div>
-          <label style="font-size:0.73rem; color:var(--text-muted); font-weight:600;">1. ชนิดอาหารหลัก (ตามวัย):</label>
-          <select id="plan-diet" class="warm-select">
-            <option value="colostrum_milk">🍼 นมแม่ / นมทดแทนลูกสุนัข (ฐาน 110 ฿/สัปดาห์)</option>
-            <option value="puppy_growth">🥣 อาหารลูกสุนัข Growth (ฐาน 160 ฿/สัปดาห์)</option>
-            <option value="adult_maint">🥩 อาหารสุนัขโต Adult (ฐาน 200 ฿/สัปดาห์)</option>
-            <option value="senior_care">🐟 อาหารสุนัขสูงวัย Senior (ฐาน 240 ฿/สัปดาห์)</option>
-          </select>
-        </div>
-
-        <div>
-          <label style="font-size:0.73rem; color:var(--text-muted); font-weight:600;">2. สัดส่วนพลังงานต่อวัน (DER = k x RER):</label>
-          <select id="plan-der" class="warm-select">
-            <option value="3.0">🔥 3.0 x RER (วัยแรกเกิด/ทารก)</option>
-            <option value="2.5">⚡ 2.5 x RER (ลูกสุนัขกำลังโต)</option>
-            <option value="2.0">🏃 2.0 x RER (วัยรุ่น)</option>
-            <option value="1.6">⚖️ 1.6 x RER (สุนัขโตเต็มวัย)</option>
-            <option value="1.2">🐢 1.2 x RER (สุนัขสูงวัย)</option>
-            <option value="0.8">🥗 0.8 x RER (จำกัดพลังงานลดน้ำหนัก)</option>
-          </select>
-        </div>
+      <!-- Playful Hay Day Tap-to-Choose Food Cards -->
+      <div class="hayday-choice-label">🍽️ 1. แตะเลือกเมนูอาหารที่เหมาะกับวัยของน้อง:</div>
+      <div class="hayday-food-cards" id="hayday-diet-cards">
+        <button type="button" class="hayday-pick-card active" data-select-diet="colostrum_milk">
+          <span class="pick-icon">🍼</span>
+          <strong class="pick-title" id="card-diet-milk-title">นมแม่อุ่นๆ / นมทดแทน</strong>
+          <span class="pick-sub">วัยเบบี๋ 0–7 สัปดาห์ • 110 ฿</span>
+        </button>
+        <button type="button" class="hayday-pick-card" data-select-diet="puppy_growth">
+          <span class="pick-icon">🥣</span>
+          <strong class="pick-title" id="card-diet-growth-title">สูตรลูกสัตว์วัยซนโตไว</strong>
+          <span class="pick-sub">อายุ 2–12 เดือน • 160 ฿</span>
+        </button>
+        <button type="button" class="hayday-pick-card" data-select-diet="adult_maint">
+          <span class="pick-icon">🥩</span>
+          <strong class="pick-title" id="card-diet-adult-title">มื้อหลักวัยผู้ใหญ่แข็งแรง</strong>
+          <span class="pick-sub">อายุ 1–7 ปี • 200 ฿</span>
+        </button>
+        <button type="button" class="hayday-pick-card" data-select-diet="senior_care">
+          <span class="pick-icon">🐟</span>
+          <strong class="pick-title" id="card-diet-senior-title">สูตรย่อยง่ายวัยเก๋า</strong>
+          <span class="pick-sub">อายุ 7 ปีขึ้นไป • 240 ฿</span>
+        </button>
       </div>
 
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="game-btn amber" id="btn-feed-colostrum" style="flex:1;">🍼 ป้อนนมน้ำเหลืองเสริม (180 ฿)</button>
-        <button class="game-btn green" id="btn-save-diet-plan" style="flex:1;">✅ บันทึกแผนอาหารนี้</button>
+      <!-- Playful Hay Day Portion Size Pills -->
+      <div class="hayday-choice-label">⚖️ 2. แตะเลือกขนาดมื้ออาหาร (ระวังพุงป่องถ้าให้เยอะเกินวัยนะ!):</div>
+      <div class="hayday-portion-pills" id="hayday-der-pills">
+        <button type="button" class="portion-pill active" data-select-der="3.0">🍼 เบบี๋พุงจิ๋ว (3.0x)</button>
+        <button type="button" class="portion-pill" data-select-der="2.5">🐣 วัยเด็กกำลังโต (2.5x)</button>
+        <button type="button" class="portion-pill" data-select-der="2.0">⚡ วัยรุ่นพลังล้น (2.0x)</button>
+        <button type="button" class="portion-pill" data-select-der="1.6">🌟 วัยผู้ใหญ่พอดีตัว (1.6x)</button>
+        <button type="button" class="portion-pill" data-select-der="1.2">🐢 วัยเก๋าสบายพุง (1.2x)</button>
+        <button type="button" class="portion-pill" data-select-der="0.8">🥗 ไดเอทลดพุง (0.8x)</button>
+      </div>
+
+      <!-- Hidden selects kept in sync for logic compatibility -->
+      <div style="display:none;">
+        <select id="plan-diet">
+          <option value="colostrum_milk">นมแม่</option>
+          <option value="puppy_growth">วัยเด็ก</option>
+          <option value="adult_maint">วัยโต</option>
+          <option value="senior_care">วัยเก๋า</option>
+        </select>
+        <select id="plan-der">
+          <option value="3.0">3.0</option>
+          <option value="2.5">2.5</option>
+          <option value="2.0">2.0</option>
+          <option value="1.6">1.6</option>
+          <option value="1.2">1.2</option>
+          <option value="0.8">0.8</option>
+        </select>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;">
+        <button class="game-btn amber" id="btn-feed-colostrum" style="flex:1;">🍼 ป้อนนมน้ำเหลืองขวดพิเศษ (180 ฿)</button>
+        <button class="game-btn green" id="btn-save-diet-plan" style="flex:1;">🥣 เทอาหารใส่ชามตามสูตรนี้เลย!</button>
       </div>
     </section>
 
-    <!-- TRAY 2: HOME CARE, PLAY & HYGIENE -->
+    <!-- TRAY 2: HOME CARE, PLAY & GROOMING -->
     <section class="drawer-modal" id="drawer-play">
       <div class="drawer-header">
-        <h3>🧼 ดูแลสุขอนามัยในบ้าน & พาออกกำลังกาย</h3>
+        <h3>🌻 มุมเล่นสนุก & อาบน้ำแต่งตัวให้น้อง</h3>
         <button class="close-drawer">✕</button>
       </div>
 
       <div class="visual-grid">
         <div class="visual-card">
           <div class="card-top">
-            <div class="card-emoji">🏠</div>
+            <div class="card-emoji">🧶</div>
             <div class="card-title">
-              <h4>เล่นในบ้าน</h4>
-              <span>ปลอดภัยจากเชื้อนอกบ้าน</span>
+              <h4>โยนของเล่นในบ้าน</h4>
+              <span>เล่นสนุกในบ้าน ปลอดภัยไร้เชื้อโรค</span>
             </div>
           </div>
-          <button class="game-btn primary" id="btn-play-indoor">เล่นในบ้าน (ฟรี 0 ฿)</button>
+          <button class="game-btn primary" id="btn-play-indoor">เล่นในบ้าน (ฟรี! 0 ฿)</button>
         </div>
 
         <div class="visual-card">
           <div class="card-top">
-            <div class="card-emoji">🏞️</div>
+            <div class="card-emoji">🌳</div>
             <div class="card-title">
-              <h4>พาไปสวนสาธารณะ</h4>
-              <span>ฝึกเข้าสังคม (ระวังหากภูมิยังไม่ครบ)</span>
+              <h4>พาไปวิ่งเล่นทุ่งหญ้า</h4>
+              <span>อารมณ์ดีสุดๆ (ต้องฉีดวัคซีนครบก่อนนะ!)</span>
             </div>
           </div>
-          <button class="game-btn amber" id="btn-play-outdoor">พาไปสวน (50 ฿)</button>
+          <button class="game-btn amber" id="btn-play-outdoor">พาไปวิ่งเล่น (50 ฿)</button>
         </div>
 
         <div class="visual-card">
           <div class="card-top">
             <div class="card-emoji">🪥</div>
             <div class="card-title">
-              <h4>แปรงฟัน</h4>
-              <span>ลดคราบหินปูนในช่องปาก</span>
+              <h4>แปรงฟันหอมสดชื่น</h4>
+              <span>กวาดขี้ฟัน ไม่ให้หินปูนเกาะเหงือก</span>
             </div>
           </div>
-          <button class="game-btn green" id="btn-brush-teeth">แปรงฟัน (40 ฿)</button>
+          <button class="game-btn green" id="btn-brush-teeth">แปรงฟันให้น้อง (40 ฿)</button>
         </div>
 
         <div class="visual-card">
           <div class="card-top">
             <div class="card-emoji">👂</div>
             <div class="card-title">
-              <h4>เช็ดทำความสะอาดใบหู</h4>
-              <span>ลดความอับชื้นและป้องกันยีสต์</span>
+              <h4>เช็ดใบหูสะอาดปิ๊ง</h4>
+              <span>เช็ดขี้หูไล่ความชื้น ไม่ให้คันหู</span>
             </div>
           </div>
-          <button class="game-btn teal" id="btn-clean-ears">เช็ดใบหู (60 ฿)</button>
+          <button class="game-btn teal" id="btn-clean-ears">เช็ดใบหูให้น้อง (60 ฿)</button>
         </div>
       </div>
     </section>
 
-    <!-- TRAY 3: VACCINES & PARASITE PREVENTION -->
+    <!-- TRAY 3: VACCINES & PARASITE SHIELD -->
     <section class="drawer-modal" id="drawer-vaccine">
       <div class="drawer-header">
-        <h3>💉 โปรแกรมป้องกันปรสิตและฉีดวัคซีน (คิดค่าใช้จ่ายจริงทุกครั้งที่กด)</h3>
+        <h3>🛡️ เกราะป้องกันเห็บหมัด พยาธิ & วัคซีนประจำตัว</h3>
         <button class="close-drawer">✕</button>
       </div>
 
-      <div id="ui-care-status-strip" style="background:var(--surface-warm); border:1px solid var(--border-warm); border-radius:10px; padding:6px 10px; font-size:0.73rem; color:var(--text-main);">
-        📋 <strong>บันทึกการให้ยาป้องกันล่าสุด:</strong> ยังไม่มีประวัติการให้ยาป้องกันปรสิต
+      <div id="ui-care-status-strip" class="care-strip-banner">
+        📋 <strong>สมุดบันทึกการดูแลล่าสุด:</strong> ยังไม่เคยป้อนยาหรือหยดยาเลยจ้า
       </div>
 
       <div class="visual-grid">
@@ -276,44 +315,44 @@
           <div class="card-top">
             <div class="card-emoji">🪱</div>
             <div class="card-title">
-              <h4>ยาถ่ายพยาธิลำไส้</h4>
-              <span>Pyrantel / Fenbendazole</span>
+              <h4>ขนมป้อนถ่ายพยาธิพุงใส</h4>
+              <span>ไล่พยาธิในพุง (เริ่มป้อนได้ตั้งแต่อายุ 2 สัปดาห์)</span>
             </div>
           </div>
-          <button class="game-btn green" id="btn-deworm">ถ่ายพยาธิ (100 ฿)</button>
+          <button class="game-btn green" id="btn-deworm">ป้อนยาถ่ายพยาธิ (100 ฿)</button>
         </div>
 
         <div class="visual-card">
           <div class="card-top">
             <div class="card-emoji">🕷️</div>
             <div class="card-title">
-              <h4>ยาป้องกันเห็บหมัด</h4>
-              <span>คุ้มครองนาน 4 สัปดาห์</span>
+              <h4>หยดยากันเห็บหมัดตัวร้าย</h4>
+              <span>เกราะกันเห็บหมัดนาน 4 สัปดาห์ (อายุ 6 สัปดาห์+)</span>
             </div>
           </div>
-          <button class="game-btn primary" id="btn-tick">ป้องกันเห็บหมัด (320 ฿)</button>
+          <button class="game-btn primary" id="btn-tick">หยดยากันเห็บหมัด (320 ฿)</button>
         </div>
 
         <div class="visual-card">
           <div class="card-top">
             <div class="card-emoji">❤️‍🩹</div>
             <div class="card-title">
-              <h4>ยาป้องกันหนอนหัวใจ</h4>
-              <span>ให้ทุกๆ 4 สัปดาห์</span>
+              <h4>ยากันหนอนหัวใจรายเดือน</h4>
+              <span>ป้องกันยุงพาหะหนอนหัวใจทุก 4 สัปดาห์</span>
             </div>
           </div>
-          <button class="game-btn amber" id="btn-hw">ป้องกันหนอนหัวใจ (180 ฿)</button>
+          <button class="game-btn amber" id="btn-hw">ป้อนยากันหนอนหัวใจ (180 ฿)</button>
         </div>
       </div>
 
       <div class="visual-grid" id="vaccine-cards-grid" style="margin-top:4px;"></div>
     </section>
 
-    <!-- TRAY 4: VET CLINIC WORKSTATION -->
+    <!-- TRAY 4: COZY FARM VET CLINIC -->
     <section class="drawer-modal" id="drawer-clinic">
       <div class="drawer-header">
         <h3>
-          🏥 คลินิกตรวจและรักษา (แล็บรอบนี้: <span id="ui-clinic-diag-cost" style="color:var(--accent-honey);">0 ฿</span> | ยา+หัตถการ: <span id="ui-clinic-rx-cost" style="color:var(--accent-teal);">0 ฿</span>)
+          🏥 ห้องคุณหมอตรวจรักษา (ค่าตรวจรอบนี้: <span id="ui-clinic-diag-cost" style="color:var(--accent-honey);">0 ฿</span> | ค่ายา+ดูแล: <span id="ui-clinic-rx-cost" style="color:var(--accent-teal);">0 ฿</span>)
         </h3>
         <button class="close-drawer">✕</button>
       </div>
@@ -321,127 +360,131 @@
       <div class="clinic-tools-bar">
         <button class="tool-btn" id="tool-pe">
           <span class="t-icon">🩺</span>
-          <span class="t-name">1. ตรวจร่างกาย (PE)</span>
-          <span class="t-res" id="res-pe">150 ฿ • คลิกตรวจ</span>
+          <span class="t-name">1. ฟังหัวใจ & คลำพุง</span>
+          <span class="t-res" id="res-pe">150 ฿ • แตะตรวจ</span>
         </button>
         <button class="tool-btn" id="tool-blood">
           <span class="t-icon">🩸</span>
-          <span class="t-name">2. CBC & Smear</span>
-          <span class="t-res" id="res-blood">450 ฿ • ส่งแล็บ</span>
+          <span class="t-name">2. ส่องผลเลือด</span>
+          <span class="t-res" id="res-blood">450 ฿ • ส่งตรวจ</span>
         </button>
         <button class="tool-btn" id="tool-scope">
           <span class="t-icon">🔬</span>
-          <span class="t-name">3. Fecal / Cytology</span>
-          <span class="t-res" id="res-scope">380 ฿ • ส่งแล็บ</span>
+          <span class="t-name">3. ส่องตรวจอึ & ขี้หู</span>
+          <span class="t-res" id="res-scope">380 ฿ • ส่งตรวจ</span>
         </button>
         <button class="tool-btn" id="tool-xray">
           <span class="t-icon">🦴</span>
-          <span class="t-name">4. ภาพรังสี (X-Ray)</span>
+          <span class="t-name">4. ถ่ายฟิล์มเอกซเรย์</span>
           <span class="t-res" id="res-xray">900 ฿ • ถ่ายภาพ</span>
         </button>
       </div>
 
-      <div id="clinic-raw-findings" style="background:var(--card-solid); border:1px solid var(--border-warm); border-radius:10px; padding:8px 10px; font-size:0.74rem; line-height:1.45;">
-        <span style="color:var(--text-muted);">🔍 เลือกส่งตรวจเฉพาะรายการที่จำเป็นด้านบนเพื่ออ่านผลตรวจ...</span>
+      <div id="clinic-raw-findings" class="clinic-findings-board">
+        <span style="color:var(--text-muted);">🔍 ลองแตะเครื่องมือตรวจด้านบน (เริ่มจาก 🩺 ฟังหัวใจ & คลำพุง) เพื่อดูว่าน้องเป็นอะไรนะ...</span>
       </div>
 
       <div class="clinic-select-grid">
-        <div>
-          <label style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">1. วินิจฉัยโรค (Diagnosis):</label>
+        <div class="hayday-question-box">
+          <label>🤒 1. น้องไม่สบายเป็นโรคอะไรเอ่ย?</label>
           <select id="select-dx" class="warm-select">
-            <option value="">-- เลือกโรคจากผลตรวจ --</option>
-            <option value="parvovirus">Parvovirus / Feline Panleukopenia (ลำไส้อักเสบพาร์โว / หัดแมว FPV)</option>
-            <option value="distemper_distractor">Canine Distemper / Feline URI (โรคหัดสุนัข / หวัดแมว)</option>
-            <option value="ehrlichiosis">Ehrlichiosis / Hemotropic Mycoplasmosis (พยาธิเม็ดเลือด)</option>
-            <option value="toxocariasis">Toxocara canis / T. cati Infection (โรคพยาธิไส้เดือน)</option>
-            <option value="gi_foreign_body">GI Foreign Body / Hairball Obstruction (สิ่งแปลกปลอม/ก้อนขนอุดตันลำไส้)</option>
-            <option value="otitis_externa">Malassezia / Otodectes Otitis Externa (หูชั้นนอกอักเสบ/ไรในหู)</option>
-            <option value="anal_sacculitis">Anal Sacculitis / Perianal Impaction (ต่อมข้างก้นอุดตันและอักเสบ)</option>
-            <option value="hip_dysplasia">Hip Dysplasia / Osteochondrodysplasia & OA (ข้อสะโพกและข้อเสื่อม)</option>
-            <option value="heartworm">Heartworm Disease (โรคพยาธิหนอนหัวใจ D. immitis)</option>
-            <option value="periodontal_disease">Severe Periodontal / Feline Stomatitis (โรคปริทันต์และเหงือกอักเสบรุนแรง)</option>
+            <option value="">-- แตะเลือกโรคที่ตรวจเจอเลย --</option>
+            <option value="parvovirus">🦠 ลำไส้อักเสบติดเชื้อรุนแรง (พาร์โวไวรัส / หัดแมว / RHDV)</option>
+            <option value="distemper_distractor">🤧 ไข้หวัดและหัดทางเดินหายใจ (โรคตัวหลอก)</option>
+            <option value="ehrlichiosis">🩸 โรคพยาธิเม็ดเลือดจากเห็บหมัด (ซึม เหงือกซีด เลือดจาง)</option>
+            <option value="toxocariasis">🪱 พยาธิไส้เดือนเต็มพุง (พุงป่องเป็นหม้อ เหงือกซีด)</option>
+            <option value="gi_foreign_body">🧶 กลืนของเล่น/ก้อนขนอุดตันลำไส้ (โรคตัวหลอก)</option>
+            <option value="otitis_externa">👂 หูอักเสบคันยิบๆ จากเชื้อยีสต์และไรในหู</option>
+            <option value="anal_sacculitis">🍑 ต่อมข้างก้นอุดตันและอักเสบ (นั่งไถก้นดุ๊กดิ๊ก)</option>
+            <option value="hip_dysplasia">🦵 ข้อสะโพกเสื่อมและปวดข้อขาหลัง (เดินกะเผลก)</option>
+            <option value="heartworm">❤️‍🩹 โรคพยาธิหนอนหัวใจจากยุง (ไอแห้ง เหนื่อยง่าย)</option>
+            <option value="periodontal_disease">🦷 หินปูนเกาะแน่นและเหงือกอักเสบ (กลิ่นปากแรง เจ็บปาก)</option>
           </select>
         </div>
 
-        <div>
-          <label style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">2. ตัวยาหลัก (Medication):</label>
+        <div class="hayday-question-box">
+          <label>💊 2. เลือกยาวิเศษให้น้องกิน/ฉีด:</label>
           <select id="select-drug" class="warm-select">
-            <option value="">-- เลือกตัวยาที่จำเพาะ --</option>
-            <option value="maropitant_ampicillin">Ampicillin IV + Maropitant (650 ฿)</option>
-            <option value="doxycycline">Doxycycline Hyclate ชนิดกิน (380 ฿)</option>
-            <option value="pyrantel">Pyrantel Pamoate Suspension (120 ฿)</option>
-            <option value="otic_antifungal">Miconazole + Prednisolone Otic Drops (340 ฿)</option>
-            <option value="amoxiclav">Amoxicillin-Clavulanic Acid (320 ฿)</option>
-            <option value="carprofen">Carprofen Veterinary NSAID (480 ฿)</option>
-            <option value="clindamycin">Clindamycin HCl ชนิดกิน (360 ฿)</option>
-            <option value="melarsomine_doxy">Melarsomine IM + Doxycycline (1,850 ฿)</option>
-            <option value="paracetamol_toxic">Paracetamol / Ibuprofen (50 ฿)</option>
+            <option value="">-- แตะเลือกตัวยาที่ตรงกับโรค --</option>
+            <option value="maropitant_ampicillin">💉 ยาฆ่าเชื้อเข้าเส้น + ยาแก้อาเจียน (Ampicillin + Maropitant • 650 ฿)</option>
+            <option value="doxycycline">💊 ยาปราบพยาธิเม็ดเลือด (Doxycycline • 380 ฿)</option>
+            <option value="pyrantel">🪱 ยาถ่ายพยาธิไส้เดือนน้ำเชื่อม (Pyrantel • 120 ฿)</option>
+            <option value="otic_antifungal">💧 ยาหยอดหูฆ่าเชื้อยีสต์และลดบวม (Otic Drops • 340 ฿)</option>
+            <option value="amoxiclav">💊 ยาแก้อักเสบติดเชื้อต่อมข้างก้น (Amoxi-Clav • 320 ฿)</option>
+            <option value="carprofen">🦴 ยาลดปวดและลดอักเสบข้อต่อ (Carprofen • 480 ฿)</option>
+            <option value="clindamycin">🪥 ยาฆ่าเชื้อเหงือกและช่องปาก (Clindamycin • 360 ฿)</option>
+            <option value="melarsomine_doxy">❤️‍🩹 ชุดยากำจัดหนอนหัวใจตัวเต็มวัย (Melarsomine + Doxy • 1,850 ฿)</option>
+            <option value="paracetamol_toxic">☠️ ยาพาราเซตามอลของคนในตู้ยา (50 ฿ • ห้ามใช้เด็ดขาด!)</option>
           </select>
         </div>
 
-        <div>
-          <label style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">3. หัตถการร่วม (Procedure):</label>
+        <div class="hayday-question-box">
+          <label>🩹 3. วิธีดูแลฟื้นฟูควบคู่กัน:</label>
           <select id="select-procedure" class="warm-select">
-            <option value="">-- เลือกหัตถการร่วม --</option>
-            <option value="iv_fluid">💧 ให้สารน้ำทางหลอดเลือดดำ IV Fluid (1,500 ฿)</option>
-            <option value="tick_control">🕷️ กำจัดเห็บพาหะและเฝ้าระวังเลือดออก (350 ฿)</option>
-            <option value="repeat_deworm">🪱 นัดถ่ายพยาธิซ้ำในอีก 2 สัปดาห์ (100 ฿)</option>
-            <option value="ear_flush">👂 ล้างหูด้วยน้ำยาละลายขี้หู Ear Flush (300 ฿)</option>
-            <option value="anal_sac_express">🍑 บีบระบายและสวนล้างต่อมข้างก้น (350 ฿)</option>
-            <option value="weight_rehab">🏋️ ควบคุมน้ำหนักตัว (ลด BCS) และกายภาพ (450 ฿)</option>
-            <option value="dental_scaling">🦷 วางยาสลบขูดหินปูนด้วยคลื่นความถี่สูง (1,200 ฿)</option>
-            <option value="cage_rest_o2">🫁 จำกัดบริเวณเคร่งครัด (Cage Rest) และให้ออกซิเจน (1,400 ฿)</option>
+            <option value="">-- แตะเลือกการดูแลเพิ่มเติม --</option>
+            <option value="iv_fluid">💧 ให้น้ำเกลือเข้าเส้นฟื้นฟูร่างกายด่วน (1,500 ฿)</option>
+            <option value="tick_control">🕷️ กำจัดเห็บหมัดพาหะและดูแลความสะอาด (350 ฿)</option>
+            <option value="repeat_deworm">🪱 นัดป้อนยาถ่ายพยาธิซ้ำอีก 2 สัปดาห์ (100 ฿)</option>
+            <option value="ear_flush">👂 ล้างช่องหูด้วยน้ำยาละลายขี้หูหอมสะอาด (300 ฿)</option>
+            <option value="anal_sac_express">🍑 บีบระบายและล้างต่อมข้างก้นอย่างนุ่มนวล (350 ฿)</option>
+            <option value="weight_rehab">🏋️ ลดน้ำหนักปรับหุ่นและทำกายภาพบำบัดข้อ (450 ฿)</option>
+            <option value="dental_scaling">🦷 ขูดหินปูนและขัดฟันขาวสะอาดปิ๊ง (1,200 ฿)</option>
+            <option value="cage_rest_o2">🫁 พักผ่อนในตู้ออกซิเจนอุ่นๆ ห้ามวิ่งซน (1,400 ฿)</option>
           </select>
         </div>
 
-        <div>
-          <label style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">
-            4. ขนาดยา (mg) สำหรับน้ำหนัก <strong id="clinic-weight-label" style="color:var(--accent-teal);">0.42 kg</strong>:
+        <div class="hayday-question-box">
+          <label>
+            ⚖️ 4. ขนาดยา (mg) สำหรับน้ำหนักน้อง <strong id="clinic-weight-label" style="color:var(--accent-teal);">0.42 kg</strong>:
           </label>
-          <input type="number" step="0.1" id="input-dose-mg" class="warm-input" placeholder="คำนวณ mg (น้ำหนัก x mg/kg)" />
+          <div class="dose-quick-bar" id="dose-helper-pills">
+            <button type="button" class="dose-chip" data-dose-mult="0.4">🍬 โดสเบาไป</button>
+            <button type="button" class="dose-chip recommended" data-dose-mult="1.0">⭐ จัดโดสพอดีน้ำหนักเป๊ะ!</button>
+            <button type="button" class="dose-chip" data-dose-mult="2.0">💥 โดสแรงเกิน</button>
+          </div>
+          <input type="number" step="0.1" id="input-dose-mg" class="warm-input" placeholder="แตะปุ่ม ⭐ ด้านบน หรือพิมพ์จำนวน mg เองได้เลย" />
         </div>
       </div>
 
-      <button class="game-btn green" id="btn-cure-now" style="justify-content:center; padding:9px;">
-        🩺 ส่งคำวินิจฉัย สั่งการรักษา และชำระบิลคลินิก
+      <button class="game-btn green" id="btn-cure-now" style="justify-content:center; padding:11px; font-size:0.9rem;">
+        💖 รักษาน้องตามแผนนี้เลย!
       </button>
 
-      <div id="clinical-eval-box" style="display:none; padding:9px 12px; border-radius:10px; font-size:0.75rem; line-height:1.45;"></div>
+      <div id="clinical-eval-box" style="display:none; padding:10px 14px; border-radius:14px; font-size:0.8rem; line-height:1.5;"></div>
     </section>
 
-    <!-- BOTTOM 5-BUTTON DOCK -->
+    <!-- BOTTOM 5-BUTTON HAY DAY WOODEN DOCK -->
     <nav class="action-dock">
       <button class="dock-item" id="btn-open-record-dock">
-        <span class="icon">📖</span>
-        <span class="label">แฟ้มประวัติ/Log</span>
+        <span class="icon">📔</span>
+        <span class="label">สมุดบันทึก</span>
       </button>
 
       <button class="dock-item" data-drawer="drawer-feed">
-        <span class="icon">🥣</span>
-        <span class="label">อาหาร</span>
+        <span class="icon">🧺</span>
+        <span class="label">ชามข้าว/นม</span>
       </button>
 
       <button class="dock-item" data-drawer="drawer-play">
-        <span class="icon">🧼</span>
-        <span class="label">ดูแล/พาเล่น</span>
+        <span class="icon">🌻</span>
+        <span class="label">เล่น/อาบน้ำ</span>
       </button>
 
       <button class="dock-item" data-drawer="drawer-vaccine">
-        <span class="icon">💉</span>
-        <span class="label">วัคซีน/ปรสิต</span>
+        <span class="icon">🛡️</span>
+        <span class="label">วัคซีน/เห็บหมัด</span>
       </button>
 
       <button class="dock-item" data-drawer="drawer-clinic">
         <span class="icon">🏥</span>
-        <span class="label">คลินิกตรวจ</span>
+        <span class="label">หาคุณหมอ</span>
         <span class="dock-badge" id="badge-clinic" style="display:none;">!</span>
       </button>
     </nav>
   </div>
 
   <!-- =========================================================
-       DEDICATED FULL-PAGE MEDICAL RECORD & CARE LOGBOOK VIEW
-       (หน้าแยกสำหรับอ่านแฟ้มประวัติ บัญชีค่าใช้จ่าย และ Log การเลี้ยง)
+       DEDICATED FULL-PAGE HAY DAY SCRAPBOOK & PET BARN LOGBOOK
        ========================================================= -->
   <main class="record-page" id="page-record">
     <div class="record-container">
@@ -449,77 +492,86 @@
       <!-- Sticky Top Bar inside the Record Page -->
       <div class="record-topbar">
         <div>
-          <h2 style="font-size:1.1rem; color:var(--text-main);">📖 สมุดประจำตัวสุนัข บัญชีค่าใช้จ่าย และบันทึกการเลี้ยง (Medical & Care Logbook)</h2>
-          <p id="obs-desc" style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">กำลังโหลดข้อมูลเคส...</p>
+          <h2 style="font-size:1.2rem; color:var(--text-main);">📔 สมุดบันทึกบ้านสัตว์เลี้ยง & กระปุกออมสิน</h2>
+          <p id="obs-desc" style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">กำลังโหลดข้อมูลสัตว์เลี้ยง...</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="game-btn teal" id="btn-print-report">🖨️ พิมพ์ / บันทึก PDF ส่งอาจารย์</button>
-          <button class="game-btn amber" id="btn-new-user-case">🔄 เริ่มฝึกเคสใหม่ (บันทึกเคสเดิมลง Cloud)</button>
-          <button class="game-btn primary" id="btn-close-record-page" style="padding:8px 16px; font-size:0.84rem;">
-            🏠 กลับไปห้องเลี้ยงสุนัข
+          <button class="game-btn teal" id="btn-print-report">🖨️ พิมพ์สมุดบันทึก (PDF)</button>
+          <button class="game-btn amber" id="btn-new-user-case">🐣 รับเลี้ยงตัวใหม่ในสายพันธุ์นี้</button>
+          <button class="game-btn primary" id="btn-close-record-page" style="padding:8px 16px; font-size:0.88rem;">
+            🏡 กลับไปห้องเลี้ยงสัตว์
           </button>
         </div>
       </div>
 
-      <!-- Section 0: 5-Pillar Veterinary Competency Evaluation & Grade Rubric -->
-      <section class="record-section" id="section-competency-rubric">
-        <h3>
-          <span>🎓 ผลการประเมินสมรรถนะทางคลินิก 5 ด้าน (Veterinary Competency Rubric)</span>
-          <span id="ui-competency-grade-badge" style="font-size:0.84rem; background:#eef6ee; color:#2b5d34; border:1px solid #8ec096; padding:3px 12px; border-radius:99px; font-weight:800;">
-            เกรดเฉลี่ยปัจจุบัน: A (ดีเยี่ยม)
-          </span>
-        </h3>
-        <div id="competency-eval-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; font-size:0.77rem;"></div>
-      </section>
-
-      <!-- Section 1: Unique Patient Intake Profile -->
+      <!-- NEW Section: All Pets in My Home (1 User Multi-Pet Overview) -->
       <section class="record-section">
         <h3>
-          <span>🐶 1. ประวัติความเสี่ยงเฉพาะตัวของลูกสุนัข (แต่ละบัญชีได้เคสไม่เหมือนกัน)</span>
-          <span style="font-size:0.75rem; font-weight:500; color:var(--text-muted);">วิเคราะห์ความเสี่ยงทั้ง 3 ด้านเพื่อวางแผนการเลี้ยงและป้องกันโรค</span>
+          <span>🏡 สมาชิกสัตว์เลี้ยงทั้งหมดในบ้านของคุณ (คลิกสลับตัวที่ต้องการดูแลได้เลย!)</span>
+          <span style="font-size:0.78rem; color:var(--accent-sage); font-weight:700;">✨ 1 บัญชีเลี้ยงได้ครบทุกสายพันธุ์</span>
+        </h3>
+        <div class="visual-grid" id="my-pets-barn-grid"></div>
+      </section>
+
+      <!-- Section 0: 5-Pillar Care Mastery Stars -->
+      <section class="record-section" id="section-competency-rubric">
+        <h3>
+          <span>⭐ ดาวความเชี่ยวชาญการดูแลน้องๆ 5 ด้าน</span>
+          <span id="ui-competency-grade-badge" style="font-size:0.86rem; background:#eef6ee; color:#2b5d34; border:2px solid #8ec096; padding:3px 12px; border-radius:99px; font-weight:800;">
+            ระดับนักเลี้ยงสัตว์มือทอง: A
+          </span>
+        </h3>
+        <div id="competency-eval-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; font-size:0.8rem;"></div>
+      </section>
+
+      <!-- Section 1: Unique Pet Background Story -->
+      <section class="record-section">
+        <h3>
+          <span>🐾 1. เรื่องราวและจุดที่ต้องดูแลเป็นพิเศษของน้องตัวนี้</span>
+          <span style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">อ่านนิสัยและพื้นฐานสุขภาพเพื่อวางแผนดูแลไม่ให้น้องป่วย</span>
         </h3>
         <div class="visual-grid" id="patient-intake-cards"></div>
       </section>
 
-      <!-- Section 2: Financial Expense Breakdown & Preventive History -->
+      <!-- Section 2: Piggy Bank & Vaccine Stamp Card -->
       <section class="record-section">
         <h3>
-          <span>💰 2. สมุดบัญชีค่าใช้จ่ายสะสม & ประวัติวัคซีน/การป้องกันโรค</span>
-          <span id="ui-ledger-summary-badge" style="font-size:0.8rem; color:var(--accent-sage); font-weight:700;">งบคงเหลือ: 4,500 ฿</span>
+          <span>฿ 2. กระปุกออมสินค่าใช้จ่าย & สมุดแสตมป์วัคซีน</span>
+          <span id="ui-ledger-summary-badge" style="font-size:0.84rem; color:var(--accent-sage); font-weight:700;">เหรียญคงเหลือ: 4,500 ฿</span>
         </h3>
-        <div id="expense-breakdown-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:8px; font-size:0.78rem;"></div>
+        <div id="expense-breakdown-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:8px; font-size:0.8rem;"></div>
 
-        <div style="background:var(--surface-warm); border:1px solid var(--border-warm); border-radius:12px; padding:10px 14px; font-size:0.78rem; margin-top:4px;">
-          <strong>💉 ประวัติการได้รับวัคซีนและยาป้องกันของสุนัขตัวนี้:</strong>
-          <div id="preventive-history-log" style="color:var(--accent-teal); margin-top:4px; font-weight:600;">ยังไม่มีประวัติการได้รับวัคซีนหรือยาถ่ายพยาธิ</div>
-          <div style="margin-top:4px; font-size:0.73rem; color:var(--text-muted);">
-            รวมค่าใช้จ่ายคลินิกสะสม: <strong id="ui-clinic-total-spent" style="color:var(--accent-rose);">0 ฿</strong>
+        <div style="background:var(--surface-warm); border:2px solid var(--border-warm); border-radius:14px; padding:10px 14px; font-size:0.8rem; margin-top:4px;">
+          <strong>💉 แสตมป์วัคซีนและยาป้องกันที่น้องได้รับแล้ว:</strong>
+          <div id="preventive-history-log" style="color:var(--accent-teal); margin-top:4px; font-weight:700;">ยังไม่มีประวัติการได้รับวัคซีนหรือยาถ่ายพยาธิ</div>
+          <div style="margin-top:4px; font-size:0.76rem; color:var(--text-muted);">
+            รวมค่ารักษาที่คลินิกสะสม: <strong id="ui-clinic-total-spent" style="color:var(--accent-rose);">0 ฿</strong>
           </div>
         </div>
       </section>
 
-      <!-- Section 3: Full Care & Clinical Timeline Logbook -->
+      <!-- Section 3: Full Care & Clinical Timeline Diary -->
       <section class="record-section">
         <h3>
-          <span>📆 3. บันทึกการเลี้ยงดู เหตุการณ์ตามช่วงอายุ และประวัติการรักษา (Care & Clinical Log)</span>
+          <span>📆 3. ไดอารี่บันทึกเรื่องราวรายสัปดาห์ของน้อง</span>
           <div style="display:flex; gap:5px; flex-wrap:wrap;" id="log-filter-bar">
-            <button class="game-btn active-filter" data-log-filter="all" style="padding:3px 9px; font-size:0.71rem;">ทั้งหมด</button>
-            <button class="game-btn" data-log-filter="clinical" style="padding:3px 9px; font-size:0.71rem;">🏥 คลินิก/อาการป่วย</button>
-            <button class="game-btn" data-log-filter="preventive" style="padding:3px 9px; font-size:0.71rem;">💉 วัคซีน/สุขอนามัย</button>
-            <button class="game-btn" data-log-filter="finance" style="padding:3px 9px; font-size:0.71rem;">🥣 โภชนาการ/การเงิน</button>
+            <button class="game-btn active-filter" data-log-filter="all" style="padding:4px 10px; font-size:0.74rem;">📖 ทั้งหมด</button>
+            <button class="game-btn" data-log-filter="clinical" style="padding:4px 10px; font-size:0.74rem;">🏥 ตอนไม่สบาย</button>
+            <button class="game-btn" data-log-filter="preventive" style="padding:4px 10px; font-size:0.74rem;">🛡️ วัคซีน/อาบน้ำ</button>
+            <button class="game-btn" data-log-filter="finance" style="padding:4px 10px; font-size:0.74rem;">🥣 อาหาร/เหรียญ</button>
           </div>
         </h3>
-        <div id="lifecycle-timeline-log" style="max-height:320px; overflow-y:auto; font-size:0.8rem; display:flex; flex-direction:column; gap:6px;"></div>
+        <div id="lifecycle-timeline-log" style="max-height:320px; overflow-y:auto; font-size:0.82rem; display:flex; flex-direction:column; gap:6px;"></div>
       </section>
 
-      <!-- Section 4: Firebase Cloud Class Roster -->
+      <!-- Section 4: Firebase Cloud Neighbor Leaderboard -->
       <section class="record-section">
         <h3>
-          <span>☁️ 4. ข้อมูลเคสและผลการประเมินนิสิตในชั้นเรียน (Firebase Cloud `vetpet-3eae1`)</span>
-          <button class="game-btn" id="btn-refresh-roster" style="padding:4px 10px; font-size:0.74rem;">🔄 รีเฟรชตารางชั้นเรียน</button>
+          <span>🌻 4. กระดานเพื่อนบ้านนักเลี้ยงสัตว์ (Firebase Cloud `vetpet-3eae1`)</span>
+          <button class="game-btn" id="btn-refresh-roster" style="padding:4px 12px; font-size:0.76rem;">🔄 อัปเดตกระดานเพื่อนบ้าน</button>
         </h3>
         <div id="cloud-class-roster" style="max-height:240px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;">
-          <div style="color:var(--text-muted); font-size:0.76rem;">กำลังดึงข้อมูลจากฐานข้อมูล Firebase...</div>
+          <div style="color:var(--text-muted); font-size:0.78rem;">กำลังแวะดูบ้านเพื่อนๆ จาก Cloud...</div>
         </div>
       </section>
 

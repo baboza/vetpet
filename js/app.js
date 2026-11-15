@@ -8,7 +8,7 @@ class VetGameApp {
   constructor() {
     this.audioCtx = null;
     this.currentLogFilter = 'all';
-    this.savedSpeciesStates = { dog: null, cat: null };
+    this.savedSpeciesStates = { dog: null, cat: null, rabbit: null };
     this.dog3D = new Dog3DScene(
       'three-canvas',
       (x, y) => this.onPetDog3D(x, y),
@@ -23,25 +23,41 @@ class VetGameApp {
   }
 
   getVaccinesList() {
-    return this.state?.species === 'cat' ? window.VET_DATA.catVaccines : window.VET_DATA.vaccines;
+    const sp = this.state?.species || 'dog';
+    if (sp === 'cat') return window.VET_DATA.catVaccines;
+    if (sp === 'rabbit') return window.VET_DATA.rabbitVaccines;
+    return window.VET_DATA.vaccines;
+  }
+
+  cleanSinglePetState(rawState) {
+    if (!rawState) return null;
+    const copy = JSON.parse(JSON.stringify(rawState));
+    delete copy.allPetsState;
+    return copy;
   }
 
   switchSpecies(targetSpecies) {
-    const sp = targetSpecies === 'cat' ? 'cat' : 'dog';
+    const sp =
+      targetSpecies === 'cat' || targetSpecies === 'rabbit' ? targetSpecies : 'dog';
     const currentSp = this.state?.species || 'dog';
     if (sp === currentSp) return;
 
-    // Save current active species state
-    this.savedSpeciesStates[currentSp] = JSON.parse(JSON.stringify(this.state));
+    // Save current active species state into user's multi-pet barn
+    this.savedSpeciesStates[currentSp] = this.cleanSinglePetState(this.state);
 
     if (this.savedSpeciesStates[sp]) {
-      this.state = JSON.parse(JSON.stringify(this.savedSpeciesStates[sp]));
+      this.state = this.cleanSinglePetState(this.savedSpeciesStates[sp]);
     } else {
       const uidSeed = window.firebaseService?.currentUser?.uid
         ? `${window.firebaseService.currentUser.uid}_${sp}`
         : null;
       this.initNewPatientCase(uidSeed, sp);
     }
+
+    const dietSelect = document.getElementById('plan-diet');
+    const derSelect = document.getElementById('plan-der');
+    if (dietSelect && this.state.currentDiet) dietSelect.value = this.state.currentDiet;
+    if (derSelect && this.state.currentDer) derSelect.value = this.state.currentDer;
 
     this.dog3D.setSpecies(sp);
     this.dog3D.triggerHappyJump();
@@ -51,12 +67,13 @@ class VetGameApp {
     this.renderTimelineLogs();
     this.evaluateAutonomousBehavior();
     this.syncAllUI();
-    this.showToast(
-      sp === 'cat'
-        ? `🐈 สลับมาดูแลเคสแมวส้ม (${this.state.caseHn}: Mochi) เรียบร้อย!`
-        : `🐕 สลับมาดูแลเคสสุนัขโกลเด้น (${this.state.caseHn}: Lucky) เรียบร้อย!`,
-      'info'
-    );
+
+    const welcomeMap = {
+      dog: `🐕 สลับมาดูแล "น้องหมา Lucky" (${this.state.caseHn}) แล้วจ้า!`,
+      cat: `🐈 สลับมาดูแล "น้องแมวส้ม Mochi" (${this.state.caseHn}) แล้วเหมียว~`,
+      rabbit: `🐇 สลับมาดูแล "น้องกระต่าย Miffy" (${this.state.caseHn}) แล้วจ้า!`
+    };
+    this.showToast(welcomeMap[sp], 'info');
   }
 
   openBowlDrawer() {
@@ -72,8 +89,10 @@ class VetGameApp {
   }
 
   initNewPatientCase(seedStr = null, species = this.state?.species || 'dog') {
-    const isCat = species === 'cat';
-    // Deterministic hash if seedStr (e.g. Google user.uid) is passed so each user gets a distinct case
+    const sp = species === 'cat' || species === 'rabbit' ? species : 'dog';
+    const isCat = sp === 'cat';
+    const isRabbit = sp === 'rabbit';
+
     let hash = Math.floor(Math.random() * 1000000);
     if (seedStr && typeof seedStr === 'string') {
       hash = 0;
@@ -82,7 +101,11 @@ class VetGameApp {
       }
     }
 
-    const profilesSource = isCat ? window.VET_DATA.catIntakeProfiles : window.VET_DATA.intakeProfiles;
+    const profilesSource = isCat
+      ? window.VET_DATA.catIntakeProfiles
+      : isRabbit
+      ? window.VET_DATA.rabbitIntakeProfiles
+      : window.VET_DATA.intakeProfiles;
     const matArr = profilesSource.maternal;
     const genArr = profilesSource.genetics;
     const envArr = profilesSource.environment;
@@ -90,18 +113,23 @@ class VetGameApp {
     const matProfile = matArr[hash % matArr.length];
     const genProfile = genArr[Math.floor(hash / 7) % genArr.length];
     const envProfile = envArr[Math.floor(hash / 49) % envArr.length];
-    const caseHn = (isCat ? 'CAT-' : 'HN-') + (1000 + (hash % 9000));
+    const prefix = isCat ? 'CAT-' : isRabbit ? 'BUN-' : 'HN-';
+    const caseHn = prefix + (1000 + (hash % 9000));
     const initialBudget = window.VET_DATA.costs.initialBudget || 4500;
     const birthWeight = isCat
       ? matProfile.id === 'maternal_runt_of_litter'
         ? 0.08
         : 0.11
+      : isRabbit
+      ? matProfile.id === 'maternal_runt_of_litter'
+        ? 0.05
+        : 0.07
       : matProfile.id === 'maternal_runt_of_litter'
       ? 0.31
       : 0.42;
 
     this.state = {
-      species: isCat ? 'cat' : 'dog',
+      species: sp,
       caseHn,
       profile: {
         maternal: matProfile,
@@ -165,15 +193,19 @@ class VetGameApp {
       activeDiseaseId: 'healthy',
       currentAutonomousAnim: 'Idle_Happy',
       currentAutonomousCue: isCat
-        ? '(ลูกแมวคลอดใหม่ ร้องเหมียวๆ ซุกหาเต้านมแม่แมว)'
-        : '(ลูกสุนัขคลอดใหม่ ร้องหงิงๆ ซุกหาเต้านมแม่)',
+        ? '🍼 (ลูกแมวคลอดใหม่ ร้องเหมียวๆ ซุกหาเต้านมแม่แมว~)'
+        : isRabbit
+        ? '🍼 (ลูกกระต่ายตัวจิ๋วขยับจมูกดุ๊กดิ๊ก ซุกหาเต้านมแม่กระต่าย~)'
+        : '🍼 (ลูกหมาตัวน้อยเพิ่งลืมตา ร้องหงิงๆ ซุกหาเต้านมแม่อุ่นๆ~)',
       inspectedTools: { pe: false, blood: false, scope: false, xray: false },
       timelineLogs: []
     };
 
+    this.savedSpeciesStates[sp] = this.cleanSinglePetState(this.state);
     this.dog3D.setSpecies(this.state.species);
+    const spLabel = isCat ? 'ลูกแมวส้ม Mochi' : isRabbit ? 'ลูกกระต่าย Miffy' : 'ลูกหมาโกลเด้น Lucky';
     this.addTimelineLog(
-      `📋 รับเคส${isCat ? 'ลูกแมว' : 'ลูกสุนัข'}ใหม่ (${caseHn}) พร้อมงบเริ่มต้น ${initialBudget.toLocaleString()} ฿: ${matProfile.title} | ${genProfile.title} | ${envProfile.title}`,
+      `🏡 เปิดบ้านรับเลี้ยง "${spLabel}" (${caseHn}) พร้อมเหรียญงบเริ่มต้น ${initialBudget.toLocaleString()} ฿!`,
       'info'
     );
     this.renderPatientIntakeCards();
@@ -182,10 +214,19 @@ class VetGameApp {
 
   loadFromCloudState(cloudState) {
     if (!cloudState) return;
+    if (cloudState.allPetsState && typeof cloudState.allPetsState === 'object') {
+      ['dog', 'cat', 'rabbit'].forEach((k) => {
+        if (cloudState.allPetsState[k]) {
+          this.savedSpeciesStates[k] = this.cleanSinglePetState(cloudState.allPetsState[k]);
+        }
+      });
+    }
+
+    const activeSp = cloudState.species || 'dog';
     this.state = {
       ...this.state,
       ...cloudState,
-      species: cloudState.species || 'dog',
+      species: activeSp,
       vaccineGivenWeek: {
         ...(this.state.vaccineGivenWeek || {}),
         ...(cloudState.vaccineGivenWeek || {})
@@ -219,6 +260,7 @@ class VetGameApp {
         ...(cloudState.inspectedTools || {})
       }
     };
+    this.savedSpeciesStates[activeSp] = this.cleanSinglePetState(this.state);
 
     this.dog3D.setSpecies(this.state.species || 'dog');
 
@@ -235,6 +277,13 @@ class VetGameApp {
   }
 
   syncCloudState() {
+    const activeSp = this.state?.species || 'dog';
+    this.savedSpeciesStates[activeSp] = this.cleanSinglePetState(this.state);
+    this.state.allPetsState = {
+      dog: this.savedSpeciesStates.dog,
+      cat: this.savedSpeciesStates.cat,
+      rabbit: this.savedSpeciesStates.rabbit
+    };
     if (window.firebaseService) {
       window.firebaseService.saveStudentState(this.state);
     }
@@ -295,11 +344,14 @@ class VetGameApp {
 
     // 2. Newborn needing colostrum
     const isCat = this.state.species === 'cat';
+    const isRabbit = this.state.species === 'rabbit';
     if (w === 0 && !this.state.colostrumFed) {
       this.state.currentAutonomousAnim = 'Idle_Lethargic';
       this.state.currentAutonomousCue = isCat
-        ? '🍼 (ลูกแมวแรกเกิดตัวสั่น ซุกหาเต้านมแม่เพื่อกินนมน้ำเหลือง)'
-        : '🍼 (ลูกสุนัขแรกเกิดตัวสั่น ซุกหาเต้านมแม่เพื่อกินนมน้ำเหลือง)';
+        ? '🍼 (ลูกแมวแรกเกิดตัวสั่น ซุกหาเต้านมแม่เพื่อกินนมน้ำเหลือง~)'
+        : isRabbit
+        ? '🍼 (ลูกกระต่ายตัวจิ๋วซุกหาเต้านมแม่กระต่าย รีบป้อนนมน้ำเหลืองเร็ว~)'
+        : '🍼 (ลูกหมาแรกเกิดตัวสั่น ซุกหาเต้านมแม่เพื่อกินนมน้ำเหลือง~)';
       return;
     }
 
@@ -312,39 +364,41 @@ class VetGameApp {
       const [riskKey] = highestSubclinical[0];
       if (riskKey === 'otitis_externa') {
         this.state.currentAutonomousAnim = 'Scratch_Ear';
-        this.state.currentAutonomousCue = '👂 (เริ่มเอียงหัวสะบัดและยกขาหลังเกาหูเป็นพักๆ เหมือนคันในช่องหู)';
+        this.state.currentAutonomousCue = '👂 (เอ๊ะ! น้องเริ่มเอียงหัวสะบัดและยกขาหลังเกาหูยิกๆ เหมือนคันในช่องหูเลย)';
         return;
       }
       if (riskKey === 'anal_sacculitis') {
         this.state.currentAutonomousAnim = 'Scooting';
-        this.state.currentAutonomousCue = '🍑 (เริ่มนั่งหย่อนก้นไถกับพื้นเบาๆ และหันไปเลียก้นหลังขับถ่าย)';
+        this.state.currentAutonomousCue = '🍑 (เอ๊ะ! น้องเริ่มนั่งหย่อนก้นไถกับพื้นดุ๊กดิ๊กแล้วหันไปเลียก้นบ่อยจัง)';
         return;
       }
       if (riskKey === 'hip_dysplasia') {
         this.state.currentAutonomousAnim = 'Walk_Limping';
-        this.state.currentAutonomousCue = '🦵 (เวลาลุกเดินเริ่มลงน้ำหนักขาหลังไม่เต็มที่ ก้าวขาสั้นลง)';
+        this.state.currentAutonomousCue = '🦵 (เอ๊ะ! เวลาลุกเดินน้องลงน้ำหนักขาหลังไม่ค่อยเต็มที่เหมือนเจ็บข้อขา)';
         return;
       }
       if (riskKey === 'toxocariasis') {
         this.state.currentAutonomousAnim = 'Idle_Lethargic';
         this.state.currentAutonomousCue = isCat
-          ? '🐱 (เริ่มซึมลง พุงดูป่องขึ้นเล็กน้อย ขนไม่ค่อยเงางาม)'
-          : '🐶 (เริ่มซึมลง พุงดูป่องขึ้นเล็กน้อย ขนไม่ค่อยเงางาม)';
+          ? '🐱 (เริ่มซึมลง พุงดูป่องขึ้นนิดๆ ขนไม่ค่อยเงางาม สงสัยมีพยาธิในพุงแน่เลย)'
+          : isRabbit
+          ? '🐰 (เริ่มหมอบซึม พุงดูป่องๆ ขนไม่ค่อยฟูเหมือนมีพยาธิในพุง)'
+          : '🐶 (เริ่มซึมลง พุงดูป่องขึ้นนิดๆ ขนไม่ค่อยเงางาม สงสัยมีพยาธิในพุงแน่เลย)';
         return;
       }
       if (riskKey === 'ehrlichiosis' || riskKey === 'parvovirus') {
         this.state.currentAutonomousAnim = 'Idle_Lethargic';
-        this.state.currentAutonomousCue = '🤒 (ดูเหนื่อยง่าย นอนหมอบซึมบนเบาะ ไม่ค่อยกระตือรือร้น)';
+        this.state.currentAutonomousCue = '🤒 (น้องดูเหนื่อยง่าย นอนหมอบซึมบนเบาะ ไม่ค่อยร่าเริงเลย)';
         return;
       }
       if (riskKey === 'heartworm') {
         this.state.currentAutonomousAnim = 'Idle_Lethargic';
-        this.state.currentAutonomousCue = '😷 (เริ่มไอแห้งๆ เวลาตื่นนอนหรือหลังเดินออกกำลังกาย ดูเหนื่อยง่ายกว่าปกติ)';
+        this.state.currentAutonomousCue = '😷 (น้องเริ่มไอแห้งๆ เวลาตื่นนอนหรือหลังวิ่งเล่น ดูเหนื่อยง่ายผิดปกติ)';
         return;
       }
       if (riskKey === 'periodontal_disease') {
         this.state.currentAutonomousAnim = 'Sniff_Bowl';
-        this.state.currentAutonomousCue = '🦷 (เริ่มมีกลิ่นปากแรง เคี้ยวอาหารช้าลงและใช้ขาหน้าเขี่ยปาก)';
+        this.state.currentAutonomousCue = '🦷 (น้องเริ่มมีกลิ่นปาก เคี้ยวข้าวช้าลงและเอาขาหน้าเขี่ยปากตัวเอง)';
         return;
       }
     }
@@ -353,13 +407,13 @@ class VetGameApp {
     const stage = this.getLifeStage();
     if (this.state.currentDiet !== stage.idealDiet || this.state.nutrition < 65) {
       this.state.currentAutonomousAnim = 'Sniff_Bowl';
-      this.state.currentAutonomousCue = '🥣 (เดินวนไปดมชามอาหารแล้วถอยออก ดูเหมือนอาหารไม่เหมาะกับวัย)';
+      this.state.currentAutonomousCue = '🥣 (เดินไปดมชามข้าวแล้วถอยออก ดูเหมือนสูตรอาหารยังไม่เหมาะกับวัยของน้องนะ)';
       return;
     }
 
     if (this.state.behavior < 55) {
       this.state.currentAutonomousAnim = 'Idle_Lethargic';
-      this.state.currentAutonomousCue = '😔 (นอนหมอบหูลู่ ดูเบื่อหน่ายและเครียดเพราะขาดกิจกรรม/การเข้าสังคม)';
+      this.state.currentAutonomousCue = '😔 (นอนหมอบหูลู่ ดูเหงาๆ เบื่อๆ แวะโยนของเล่นหรือพาน้องไปวิ่งเล่นหน่อยน้า~)';
       return;
     }
 
@@ -368,16 +422,20 @@ class VetGameApp {
     if (rand < 0.42) {
       this.state.currentAutonomousAnim = 'Walk_Normal';
       this.state.currentAutonomousCue = isCat
-        ? '🐈 (เดินย่องสำรวจรอบเบาะนอนและเสาลับเล็บอย่างคล่องแคล่ว ลงน้ำหนักขาทั้ง 4 ข้างปกติ)'
-        : '🐕 (เดินสำรวจรอบเบาะนอนอย่างร่าเริง ลงน้ำหนักขาทั้ง 4 ข้างปกติ)';
+        ? '🐈 (เดินย่องสำรวจรอบเบาะนอนและเสาลับเล็บอย่างอารมณ์ดี เหมียว~)'
+        : isRabbit
+        ? '🐇 (กระโดดดุ๊กดิ๊กสำรวจรอบเบาะนอนและตะกร้าหญ้าแห้งอย่างร่าเริง!)'
+        : '🐕 (เดินดุ๊กดิ๊กสำรวจรอบเบาะนอนอย่างร่าเริง แข็งแรงสุดๆ!)';
     } else if (rand < 0.65) {
       this.state.currentAutonomousAnim = 'Sniff_Bowl';
-      this.state.currentAutonomousCue = '🐾 (เดินไปดมสำรวจแถวชามอาหารและน้ำ)';
+      this.state.currentAutonomousCue = '🐾 (แวะเดินไปดมสำรวจแถวชามข้าวและถ้วยน้ำอย่างอารมณ์ดี~)';
     } else {
       this.state.currentAutonomousAnim = 'Idle_Happy';
       this.state.currentAutonomousCue = isCat
-        ? '🐈 (ยืนชูหางแกว่งปลายหางเบาๆ ตาเขียวมรกตสดใส สุขภาพทั่วไปปกติดี)'
-        : '🐕 (ยืนแกว่งหาง ตาใส ตื่นตัว สุขภาพทั่วไปปกติดี)';
+        ? '🐈 (ยืนชูหางแกว่งปลายหางดุ๊กดิ๊ก ตาเขียวมรกตสดใสปิ๊ง!)'
+        : isRabbit
+        ? '🐇 (กระดิกจมูกดุ๊กดิ๊ก หูตั้งรับลม อารมณ์ดีสุขภาพแข็งแรง!)'
+        : '🐕 (ยืนแกว่งหางดุ๊กดิ๊ก ตาแป๋วแหวว อารมณ์ดีสุขภาพแข็งแรง!)';
     }
   }
 
@@ -750,11 +808,87 @@ class VetGameApp {
       .join('');
   }
 
+  renderMyPetsBarn() {
+    const grid = document.getElementById('my-pets-barn-grid');
+    const activeSp = this.state?.species || 'dog';
+    this.savedSpeciesStates[activeSp] = this.cleanSinglePetState(this.state);
+
+    const speciesMeta = [
+      { key: 'dog', icon: '🐕', name: 'น้องหมา Lucky', sub: 'โกลเด้น รีทริฟเวอร์' },
+      { key: 'cat', icon: '🐈', name: 'น้องแมว Mochi', sub: 'แมวส้มลายสลิด' },
+      { key: 'rabbit', icon: '🐇', name: 'น้องกระต่าย Miffy', sub: 'กระต่ายน้อยหูยาว' }
+    ];
+
+    // Update top bar mini badges
+    speciesMeta.forEach((m) => {
+      const badgeEl = document.getElementById(`badge-age-${m.key}`);
+      const st = this.savedSpeciesStates[m.key];
+      if (badgeEl) {
+        if (st) {
+          badgeEl.textContent = st.activeDiseaseId !== 'healthy' ? '🤒 ป่วย!' : `${st.ageWeeks}w`;
+        } else {
+          badgeEl.textContent = 'รับเลี้ยง!';
+        }
+      }
+    });
+
+    if (!grid) return;
+
+    grid.innerHTML = speciesMeta
+      .map((m) => {
+        const st = this.savedSpeciesStates[m.key];
+        const isCurrent = activeSp === m.key;
+        if (!st) {
+          return `
+            <div class="visual-card" style="border-style:dashed;">
+              <div class="card-top">
+                <div class="card-emoji">${m.icon}</div>
+                <div class="card-title">
+                  <h4>${m.name}</h4>
+                  <span>${m.sub} • รอคุณเปิดบ้านรับเลี้ยง!</span>
+                </div>
+              </div>
+              <button class="game-btn amber" data-barn-switch="${m.key}">🏡 เปิดบ้านรับเลี้ยง ${m.name}</button>
+            </div>
+          `;
+        }
+        return `
+          <div class="visual-card ${isCurrent ? 'done' : ''}">
+            <div class="card-top">
+              <div class="card-emoji">${m.icon}</div>
+              <div class="card-title">
+                <h4>${m.name} <span style="font-size:0.7rem; color:#8c5828;">(${st.caseHn})</span></h4>
+                <span>อายุ ${st.ageWeeks} สัปดาห์ • หนัก ${st.weightKg} kg • ⭐ ${st.score} แต้ม</span>
+              </div>
+            </div>
+            <div style="font-size:0.72rem; color:#5c3717;">
+              ❤️ พลังชีวิต ${st.vitalHealth}% | 💰 งบ ${st.budget.toLocaleString()} ฿
+            </div>
+            ${
+              isCurrent
+                ? `<button class="game-btn green" disabled style="opacity:0.85;">✨ กำลังดูแลอยู่ในห้อง</button>`
+                : `<button class="game-btn primary" data-barn-switch="${m.key}">🐾 สลับไปดูแล ${m.name}</button>`
+            }
+          </div>
+        `;
+      })
+      .join('');
+
+    grid.querySelectorAll('button[data-barn-switch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-barn-switch');
+        this.switchSpecies(target);
+        this.openRecordPage(false);
+      });
+    });
+  }
+
   openRecordPage(open) {
     const page = document.getElementById('page-record');
     if (!page) return;
     if (open) {
       this.closeAllDrawers();
+      this.renderMyPetsBarn();
       page.classList.add('open');
       this.playSfx('pop');
       if (window.firebaseService) {
@@ -777,6 +911,9 @@ class VetGameApp {
     });
     document.getElementById('btn-species-cat')?.addEventListener('click', () => {
       this.switchSpecies('cat');
+    });
+    document.getElementById('btn-species-rabbit')?.addEventListener('click', () => {
+      this.switchSpecies('rabbit');
     });
 
     document.getElementById('bowl-3d-marker')?.addEventListener('click', () => {
@@ -831,8 +968,13 @@ class VetGameApp {
       if (window.firebaseService) {
         window.firebaseService.refreshClassLeaderboard();
       }
-      const spLabel = currentSpecies === 'cat' ? 'ลูกแมวตัวใหม่' : 'ลูกสุนัขตัวใหม่';
-      this.showToast(`📋 บันทึกประวัติเคสเดิมขึ้น Cloud และเริ่มฝึกเคส${spLabel} (${this.state.caseHn}) เรียบร้อย!`, 'success');
+      const spLabel =
+        currentSpecies === 'cat'
+          ? 'ลูกแมวตัวใหม่'
+          : currentSpecies === 'rabbit'
+          ? 'ลูกกระต่ายตัวใหม่'
+          : 'ลูกหมาตัวใหม่';
+      this.showToast(`🎉 บันทึกประวัติตัวเดิมขึ้น Cloud และเปิดบ้านรับเลี้ยง${spLabel} (${this.state.caseHn}) เรียบร้อย!`, 'success');
     });
 
     document.getElementById('btn-next-week').addEventListener('click', () => this.advanceWeeks(1));
@@ -867,36 +1009,82 @@ class VetGameApp {
       });
     });
 
-    // Drawer 2: Live preview of weekly food cost & saving plan
+    // Drawer 1: Hay Day Tap-to-Select Food Basket Cards & Portion Pills
     const updateFoodCostPreview = () => {
       const d = document.getElementById('plan-diet').value;
       const r = document.getElementById('plan-der').value;
       const cost = this.getWeeklyFoodCost(d, r);
       const el = document.getElementById('ui-weekly-food-cost');
       if (el) el.textContent = `${cost.toLocaleString()} ฿ / สัปดาห์`;
+
+      document.querySelectorAll('#hayday-diet-cards .hayday-pick-card').forEach((card) => {
+        card.classList.toggle('active', card.getAttribute('data-select-diet') === d);
+      });
+      document.querySelectorAll('#hayday-der-pills .portion-pill').forEach((pill) => {
+        pill.classList.toggle('active', pill.getAttribute('data-select-der') === r);
+      });
     };
+
+    document.querySelectorAll('#hayday-diet-cards .hayday-pick-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const val = card.getAttribute('data-select-diet');
+        const sel = document.getElementById('plan-diet');
+        if (sel && val) {
+          sel.value = val;
+          this.playSfx('pop');
+          updateFoodCostPreview();
+        }
+      });
+    });
+
+    document.querySelectorAll('#hayday-der-pills .portion-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const val = pill.getAttribute('data-select-der');
+        const sel = document.getElementById('plan-der');
+        if (sel && val) {
+          sel.value = val;
+          this.playSfx('pop');
+          updateFoodCostPreview();
+        }
+      });
+    });
+
     document.getElementById('plan-diet').addEventListener('change', updateFoodCostPreview);
     document.getElementById('plan-der').addEventListener('change', updateFoodCostPreview);
 
     document.getElementById('btn-feed-colostrum').addEventListener('click', () => this.actionFeedColostrum());
     document.getElementById('btn-save-diet-plan').addEventListener('click', () => this.saveDietPlan());
 
-    // Drawer 3: Behavior & Hygiene
+    // Drawer 2: Behavior & Hygiene
     document.getElementById('btn-play-indoor').addEventListener('click', () => this.actionPlayIndoor());
     document.getElementById('btn-play-outdoor').addEventListener('click', () => this.actionPlayOutdoor());
     document.getElementById('btn-brush-teeth').addEventListener('click', () => this.actionBrushTeeth());
     document.getElementById('btn-clean-ears').addEventListener('click', () => this.actionCleanEars());
 
-    // Drawer 4: Parasite Control
+    // Drawer 3: Parasite Control
     document.getElementById('btn-deworm').addEventListener('click', () => this.actionDeworm());
     document.getElementById('btn-tick').addEventListener('click', () => this.actionTick());
     document.getElementById('btn-hw').addEventListener('click', () => this.actionHeartworm());
 
-    // Drawer 5: Clinic Diagnostic Tools & Live Rx Cost Preview
+    // Drawer 4: Clinic Diagnostic Tools, Quick Dose Chips & Live Rx Cost Preview
     document.getElementById('tool-pe').addEventListener('click', () => this.inspectTool('pe'));
     document.getElementById('tool-blood').addEventListener('click', () => this.inspectTool('blood'));
     document.getElementById('tool-scope').addEventListener('click', () => this.inspectTool('scope'));
     document.getElementById('tool-xray').addEventListener('click', () => this.inspectTool('xray'));
+
+    document.querySelectorAll('#dose-helper-pills .dose-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const mult = parseFloat(chip.getAttribute('data-dose-mult')) || 1.0;
+        const dis = this.getDisease();
+        const targetPerKg = dis?.solution?.targetMgPerKg || 10;
+        const calcMg = +(this.state.weightKg * targetPerKg * mult).toFixed(1);
+        const inputEl = document.getElementById('input-dose-mg');
+        if (inputEl) {
+          inputEl.value = calcMg;
+          this.playSfx('pop');
+        }
+      });
+    });
 
     const updateClinicRxEstimate = () => this.syncClinicCostsUI();
     document.getElementById('select-drug').addEventListener('change', updateClinicRxEstimate);
@@ -1121,6 +1309,11 @@ class VetGameApp {
       else if (w <= 26) this.state.weightKg = +((0.90 + (w - 8) * 0.095) * bcsMod).toFixed(2);
       else if (w <= 52) this.state.weightKg = +((2.61 + (w - 26) * 0.06) * bcsMod).toFixed(2);
       else this.state.weightKg = +(4.2 * bcsMod).toFixed(2);
+    } else if (this.state.species === 'rabbit') {
+      if (w <= 8) this.state.weightKg = +((0.06 + w * 0.055) * bcsMod).toFixed(2);
+      else if (w <= 26) this.state.weightKg = +((0.50 + (w - 8) * 0.065) * bcsMod).toFixed(2);
+      else if (w <= 52) this.state.weightKg = +((1.67 + (w - 26) * 0.022) * bcsMod).toFixed(2);
+      else this.state.weightKg = +(2.25 * bcsMod).toFixed(2);
     } else {
       if (w <= 8) this.state.weightKg = +((0.40 + w * 0.34) * bcsMod).toFixed(2);
       else if (w <= 26) this.state.weightKg = +((3.12 + (w - 8) * 0.58) * bcsMod).toFixed(2);
@@ -1813,29 +2006,48 @@ class VetGameApp {
     const w = this.state.ageWeeks;
     const stage = this.getLifeStage();
     const weeklyFoodCost = this.getWeeklyFoodCost();
-    const isCat = this.state.species === 'cat';
+    const sp = this.state.species || 'dog';
+    const isCat = sp === 'cat';
+    const isRabbit = sp === 'rabbit';
 
-    this.dog3D.setSpecies(this.state.species || 'dog');
+    this.dog3D.setSpecies(sp);
 
     const petAvatarBtn = document.getElementById('btn-pet-avatar');
-    if (petAvatarBtn) petAvatarBtn.textContent = isCat ? '🐱' : '🐶';
+    if (petAvatarBtn) petAvatarBtn.textContent = isCat ? '🐱' : isRabbit ? '🐰' : '🐶';
 
     const speechEmoji = document.getElementById('speech-emoji');
-    if (speechEmoji) speechEmoji.textContent = isCat ? '🐈' : '🐕';
+    if (speechEmoji) speechEmoji.textContent = isCat ? '🐈' : isRabbit ? '🐇' : '🐕';
 
     const petNameEl = document.getElementById('ui-pet-name');
-    if (petNameEl) petNameEl.textContent = isCat ? 'Mochi (แมวส้ม)' : 'Lucky (สุนัข)';
+    if (petNameEl) {
+      petNameEl.textContent = isCat
+        ? 'น้องแมวส้ม Mochi'
+        : isRabbit
+        ? 'น้องกระต่าย Miffy'
+        : 'น้องหมา Lucky';
+    }
 
     const btnDog = document.getElementById('btn-species-dog');
     const btnCat = document.getElementById('btn-species-cat');
-    if (btnDog) btnDog.classList.toggle('active-filter', !isCat);
-    if (btnCat) btnCat.classList.toggle('active-filter', isCat);
+    const btnRabbit = document.getElementById('btn-species-rabbit');
+    if (btnDog) btnDog.classList.toggle('active-filter', sp === 'dog');
+    if (btnCat) btnCat.classList.toggle('active-filter', sp === 'cat');
+    if (btnRabbit) btnRabbit.classList.toggle('active-filter', sp === 'rabbit');
 
     document.getElementById('ui-case-hn').textContent = this.state.caseHn;
     document.getElementById('ui-age').textContent = `${w} สัปดาห์`;
     document.getElementById('ui-weight').textContent = `${this.state.weightKg} kg`;
     document.getElementById('ui-xp').textContent = `${this.state.score} แต้ม`;
-    document.getElementById('ui-bcs-pill').textContent = `BCS ${this.state.bcs}/9`;
+
+    const bcsMood =
+      this.state.bcs <= 3
+        ? 'ผอมบาง'
+        : this.state.bcs <= 5
+        ? 'พอดีเป๊ะ'
+        : this.state.bcs <= 7
+        ? 'เริ่มตุ้ยนุ้ย'
+        : 'พุงกลมอ้วนปุ๊ก';
+    document.getElementById('ui-bcs-pill').textContent = `หุ่น ${this.state.bcs}/9 ${bcsMood}`;
     document.getElementById('clinic-weight-label').textContent = `${this.state.weightKg} kg`;
 
     const stagePillEl = document.getElementById('ui-stage-pill');
@@ -1847,7 +2059,7 @@ class VetGameApp {
     if (careStripEl) {
       const fmtWk = (wk) => (wk === undefined || wk < 0 ? 'ยังไม่เคย' : `สัปดาห์ที่ ${wk}`);
       careStripEl.innerHTML =
-        `📋 <strong>บันทึกการป้องกันล่าสุด:</strong> ถ่ายพยาธิ: <code>${fmtWk(this.state.lastDewormWeek)}</code> • ` +
+        `📋 <strong>สมุดบันทึกการดูแลล่าสุด:</strong> ถ่ายพยาธิ: <code>${fmtWk(this.state.lastDewormWeek)}</code> • ` +
         `เห็บหมัด: <code>${fmtWk(this.state.lastTickPrevWeek)}</code> • ` +
         `หนอนหัวใจ: <code>${fmtWk(this.state.lastHeartwormPrevWeek)}</code> • ` +
         `เช็ดหู: <code>${fmtWk(this.state.lastEarCleanWeek)}</code> • ` +
@@ -1859,7 +2071,7 @@ class VetGameApp {
     const spentEl = document.getElementById('ui-spent');
     if (budgetEl) {
       budgetEl.textContent = `${this.state.budget.toLocaleString()} ฿`;
-      budgetEl.style.color = this.state.budget >= 1000 ? '#4a8754' : this.state.budget >= 0 ? '#c98227' : '#c24953';
+      budgetEl.style.color = this.state.budget >= 1000 ? '#265c0e' : this.state.budget >= 0 ? '#9c5800' : '#b8252f';
     }
     if (spentEl) {
       spentEl.textContent = `${this.state.totalSpent.toLocaleString()} ฿`;
@@ -1878,28 +2090,53 @@ class VetGameApp {
 
     const dietLabels = isCat
       ? {
-          colostrum_milk: 'นมแม่แมว/นมทดแทน KMR',
-          puppy_growth: 'อาหารลูกแมว (Kitten Growth)',
-          adult_maint: 'อาหารแมวโต (Adult Feline)',
-          senior_care: 'อาหารแมวสูงวัย (Senior Care)'
+          colostrum_milk: 'นมแม่แมว / นมทดแทนลูกแมว',
+          puppy_growth: 'อาหารลูกแมววัยซน (Kitten)',
+          adult_maint: 'อาหารแมวโตบำรุงขน (Adult Cat)',
+          senior_care: 'อาหารแมววัยเก๋าย่อยง่าย'
+        }
+      : isRabbit
+      ? {
+          colostrum_milk: 'นมแม่กระต่าย / นมทดแทน',
+          puppy_growth: 'หญ้าอัลฟัลฟ่าลูกกระต่ายโตไว',
+          adult_maint: 'หญ้าทิโมธี & อัดเม็ดกระต่ายโต',
+          senior_care: 'หญ้าทิโมธีสับนุ่มกระต่ายวัยเก๋า'
         }
       : {
-          colostrum_milk: 'นมแม่/นมทดแทน',
-          puppy_growth: 'อาหารลูกสุนัข (Growth)',
-          adult_maint: 'อาหารสุนัขโต (Adult)',
-          senior_care: 'อาหารสุนัขสูงวัย (Senior)'
+          colostrum_milk: 'นมแม่อุ่นๆ / นมทดแทน',
+          puppy_growth: 'ข้าวลูกหมาวัยซน (Puppy)',
+          adult_maint: 'มื้อหลักสุนัขโตแข็งแรง (Adult)',
+          senior_care: 'สูตรย่อยง่ายสุนัขวัยเก๋า'
         };
-    const dietTitle = dietLabels[this.state.currentDiet] || 'นมแม่/นมทดแทน';
+
+    // Update Hay Day Food Basket Card Titles dynamically per species
+    const milkCardTitle = document.getElementById('card-diet-milk-title');
+    const growthCardTitle = document.getElementById('card-diet-growth-title');
+    const adultCardTitle = document.getElementById('card-diet-adult-title');
+    const seniorCardTitle = document.getElementById('card-diet-senior-title');
+    if (milkCardTitle) milkCardTitle.textContent = dietLabels.colostrum_milk;
+    if (growthCardTitle) growthCardTitle.textContent = dietLabels.puppy_growth;
+    if (adultCardTitle) adultCardTitle.textContent = dietLabels.adult_maint;
+    if (seniorCardTitle) seniorCardTitle.textContent = dietLabels.senior_care;
+
+    document.querySelectorAll('#hayday-diet-cards .hayday-pick-card').forEach((card) => {
+      card.classList.toggle('active', card.getAttribute('data-select-diet') === this.state.currentDiet);
+    });
+    document.querySelectorAll('#hayday-der-pills .portion-pill').forEach((pill) => {
+      pill.classList.toggle('active', pill.getAttribute('data-select-der') === String(this.state.currentDer));
+    });
+
+    const dietTitle = dietLabels[this.state.currentDiet] || dietLabels.colostrum_milk;
     document.getElementById('obs-desc').textContent =
-      `[${this.state.caseHn}] อาหาร: ${dietTitle} (${this.state.currentDer}x RER = ${weeklyFoodCost} ฿/สัปดาห์) | จ่ายสะสม: ${this.state.totalSpent.toLocaleString()} ฿`;
+      `[${this.state.caseHn}] เมนูตอนนี้: ${dietTitle} (มื้อขนาด ${this.state.currentDer}x = ${weeklyFoodCost} ฿/สัปดาห์) | ใช้เหรียญสะสม: ${this.state.totalSpent.toLocaleString()} ฿`;
 
     const bowlTagTitle = document.getElementById('ui-bowl-tag-title');
     const bowlTagSub = document.getElementById('ui-bowl-tag-sub');
     if (bowlTagTitle) {
-      bowlTagTitle.textContent = `ชามอาหาร: ${dietTitle}`;
+      bowlTagTitle.textContent = `${dietTitle}`;
     }
     if (bowlTagSub) {
-      bowlTagSub.textContent = `พลังงาน ${this.state.currentDer}x RER (${weeklyFoodCost} ฿/สัปดาห์) • คลิกจัดการ`;
+      bowlTagSub.textContent = `มื้อ ${this.state.currentDer}x (${weeklyFoodCost} ฿/สัปดาห์) • แตะจัดมื้อ`;
     }
     this.dog3D.setBowlDietVisual(this.state.currentDiet);
 
@@ -1909,6 +2146,7 @@ class VetGameApp {
         ? this.state.preventiveHistoryText.join(' • ')
         : 'ยังไม่มีประวัติการได้รับวัคซีนหรือยาถ่ายพยาธิ';
 
+    this.renderMyPetsBarn();
     this.renderCompetencyRubric();
     this.renderExpenseLedger();
     this.syncClinicCostsUI();

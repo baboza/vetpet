@@ -167,7 +167,7 @@ window.VET_DATA = {
   lifeStages: [
     {
       id: 'neonatal',
-      name: 'Neonatal & Pediatric (0–7 สัปดาห์)',
+      name: '🍼 วัยเบบี๋แรกเกิด (0–7 สัปดาห์)',
       minWeek: 0,
       maxWeek: 7,
       scale3D: 0.52,
@@ -177,7 +177,7 @@ window.VET_DATA = {
     },
     {
       id: 'juvenile',
-      name: 'Juvenile Puppy (2–6 เดือน)',
+      name: '🐣 วัยเด็กซนกำลังโต (2–6 เดือน)',
       minWeek: 8,
       maxWeek: 24,
       scale3D: 0.72,
@@ -187,7 +187,7 @@ window.VET_DATA = {
     },
     {
       id: 'adolescent',
-      name: 'Adolescent (6–12 เดือน)',
+      name: '⚡ วัยรุ่นพลังล้น (6–12 เดือน)',
       minWeek: 25,
       maxWeek: 51,
       scale3D: 0.88,
@@ -197,7 +197,7 @@ window.VET_DATA = {
     },
     {
       id: 'adult',
-      name: 'Adult (1–7 ปี)',
+      name: '🌟 วัยผู้ใหญ่เต็มตัว (1–7 ปี)',
       minWeek: 52,
       maxWeek: 363,
       scale3D: 1.0,
@@ -207,7 +207,7 @@ window.VET_DATA = {
     },
     {
       id: 'senior',
-      name: 'Senior (7+ ปี)',
+      name: '🏡 วัยเก๋าสูงวัย (7+ ปี)',
       minWeek: 364,
       maxWeek: 999,
       scale3D: 1.0,
@@ -366,6 +366,158 @@ window.VET_DATA = {
       immunityBoost: 30,
       tooEarlyMsg: 'ยังไม่ถึงกำหนดกระตุ้นประจำปี (ฉีดเมื่อแมวอายุครบ 1 ปี หรือ 52 สัปดาห์ และห่างจากเข็มลูกแมวอย่างน้อย 6 เดือน)',
       wrongOrderMsg: 'ต้องฉีดโปรแกรมวัคซีนลูกแมวให้ครบ 3 เข็มก่อน!'
+    }
+  ],
+
+  rabbitIntakeProfiles: {
+    maternal: [
+      {
+        id: 'maternal_unvaccinated_worms',
+        title: 'แม่กระต่ายจากตลาดนัด ไม่เคยถ่ายพยาธิและมีเชื้อบิด/พยาธิในคอก',
+        detail: 'ลูกกระต่ายเสี่ยงติดปรสิตทางเดินอาหารจากคอกแม่สูง และได้กินนมแม่วันละครั้งไม่ค่อยอิ่ม ต้องรีบเสริมนมน้ำเหลืองและดูแลความสะอาดอย่างใกล้ชิด',
+        initialImmunity: 25,
+        colostrumMaxImmunity: 58,
+        toxocaraRiskMult: 2.2,
+        parvoRiskMult: 1.6
+      },
+      {
+        id: 'maternal_runt_of_litter',
+        title: 'แม่กระต่ายสุขภาพดี แต่ลูกกระต่ายเป็นตัวจิ๋วสุดในรังคลอด (Runt Kit)',
+        detail: 'ตัวเล็กจิ๋วน้ำหนักแรกเกิดเพียง 55 กรัม แย่งพี่น้องมุดกินนมแม่ไม่ทัน ต้องรีบช่วยป้อนนมน้ำเหลืองเสริมตั้งแต่สัปดาห์แรก',
+        initialImmunity: 20,
+        colostrumMaxImmunity: 88,
+        toxocaraRiskMult: 1.2,
+        parvoRiskMult: 1.3
+      },
+      {
+        id: 'maternal_high_mda_breeder',
+        title: 'แม่กระต่ายพันธุ์ Holland Lop จากฟาร์มประกวด ได้รับการดูแลครบ',
+        detail: 'ได้รับภูมิคุ้มกันเริ่มต้นดีหากกินนมน้ำเหลืองทันเวลา แต่ต้องระวังไรขน/หมัดที่ติดมาจากฟางรองรังคลอด',
+        initialImmunity: 45,
+        colostrumMaxImmunity: 92,
+        toxocaraRiskMult: 1.4,
+        ehrlichiaRiskMult: 1.8
+      }
+    ],
+    genetics: [
+      {
+        id: 'gen_hip_dysplasia',
+        title: 'พันธุกรรมกระดูกขาหลังบอบบางและเสี่ยงฝ่าเท้าอักเสบ/ข้อเสื่อม (Sore Hocks & OA)',
+        detail: 'หากให้อาหารพลังงานสูงจนอ้วนเกินไป (BCS > 5) น้ำหนักตัวจะกดทับข้อขาหลังและฝ่าเท้า ทำให้กระโดดกะเผลกและไม่อยากขยับตัว',
+        hipRiskMult: 2.8,
+        otitisRiskMult: 1.0,
+        analSacRiskMult: 1.0
+      },
+      {
+        id: 'gen_atopic_ears',
+        title: 'สายพันธุ์หูตก (Lop-Eared) ช่องหูพับทบและสะสมขี้หู/ไรในหูง่ายมาก',
+        detail: 'ใบหูยาวพับปิดรูหูทำให้ระบายอากาศไม่ดี เสี่ยงต่อไรในหู (Psoroptes cuniculi) และช่องหูอักเสบหากไม่หมั่นเช็ดทำความสะอาดใบหู',
+        hipRiskMult: 1.1,
+        otitisRiskMult: 2.8,
+        analSacRiskMult: 1.3
+      },
+      {
+        id: 'gen_gi_analsac',
+        title: 'ลำไส้บอบบาง ไวต่อแป้งและเสี่ยงอึพวงองุ่นเลอะก้น (Cecotrope Dysbiosis)',
+        detail: 'หากได้รับอาหารไม่ตรงวัยหรือขาดไฟเบอร์จากหญ้าแห้ง จะทำให้ถ่ายเหลวเลอะรอบก้นและต่อมกลิ่นข้างก้นอุดตันอักเสบง่าย',
+        hipRiskMult: 1.1,
+        otitisRiskMult: 1.2,
+        analSacRiskMult: 2.8
+      }
+    ],
+    environment: [
+      {
+        id: 'env_tick_mosquito',
+        title: 'กรงเลี้ยงใกล้สวนหลังบ้าน มียุงและแมลงพาหะชุกชุม',
+        detail: 'เสี่ยงต่อการถูกยุงและเห็บหมัดกัด ต้องหยดยาป้องกันปรสิตภายนอกตามกำหนดทุกเดือนอย่างสม่ำเสมอ',
+        ehrlichiaRiskMult: 2.5,
+        heartwormRiskMult: 2.5,
+        parvoRiskMult: 1.2
+      },
+      {
+        id: 'env_high_parvo_urban',
+        title: 'เลี้ยงรวมใกล้พื้นที่ที่มีเชื้อไวรัส RHDV / เชื้อลำไส้อักเสบระบาด',
+        detail: 'ห้ามพาออกไปวิ่งสนามหญ้าสาธารณะก่อนฉีดวัคซีนและสร้างภูมิคุ้มกันครบ 16 สัปดาห์โดยเด็ดขาด',
+        ehrlichiaRiskMult: 1.3,
+        heartwormRiskMult: 1.3,
+        parvoRiskMult: 3.0
+      },
+      {
+        id: 'env_wet_garden_parasite',
+        title: 'มุมเลี้ยงอับชื้นและหญ้าแห้งชื้นง่ายในฤดูฝน',
+        detail: 'ความชื้นสะสมทำให้ไข่พยาธิและเชื้อยีสต์ในช่องหูเจริญเติบโตเร็ว ต้องหมั่นเช็ดหูและถ่ายพยาธิให้ตรงเวลา',
+        toxocaraRiskMult: 2.2,
+        otitisRiskMult: 1.8,
+        ehrlichiaRiskMult: 1.5
+      }
+    ]
+  },
+
+  rabbitVaccines: [
+    {
+      id: 'core_1',
+      name: 'วัคซีนรวมกระต่าย RHDV-1/2 เข็มที่ 1 (ป้องกันโรคเลือดออกในกระต่าย)',
+      desc: 'สร้างภูมิคุ้มกันโรคไวรัสตับอักเสบและเลือดออกในกระต่ายเข็มแรก',
+      cost: 350,
+      minValidWeek: 6,
+      idealMaxWeek: 10,
+      prereq: null,
+      minIntervalWeeks: 0,
+      immunityBoost: 25,
+      tooEarlyMsg: 'ฉีดเร็วเกินไป! ลูกกระต่ายอายุน้อยกว่า 6 สัปดาห์ ระบบภูมิคุ้มกันยังไม่พร้อมรับวัคซีนเข็มแรก (เสีย 350 ฿ ฟรี!)',
+      wrongOrderMsg: ''
+    },
+    {
+      id: 'core_2_lepto_1',
+      name: 'วัคซีนกระตุ้น RHDV2 + Myxomatosis เข็มที่ 2',
+      desc: 'กระตุ้นภูมิคุ้มกันไวรัส RHDV สายพันธุ์ที่ 2 และโรคฝีดาษกระต่าย',
+      cost: 420,
+      minValidWeek: 10,
+      idealMaxWeek: 14,
+      prereq: 'core_1',
+      minIntervalWeeks: 2,
+      immunityBoost: 30,
+      tooEarlyMsg: 'ฉีดเร็วเกินไป! ต้องฉีดที่อายุอย่างน้อย 10 สัปดาห์ และห่างจากเข็มแรกอย่างน้อย 2–4 สัปดาห์ (เสีย 420 ฿ ฟรี!)',
+      wrongOrderMsg: 'ต้องฉีดวัคซีนกระต่ายเข็มที่ 1 ก่อนนะ!'
+    },
+    {
+      id: 'rabies_1',
+      name: 'วัคซีนป้องกันพิษสุนัขบ้า (สำหรับสัตว์เลี้ยงที่พานอกบ้าน)',
+      desc: 'ป้องกันเชื้อพิษสุนัขบ้าจากสัตว์พาหะเมื่ออายุ 12 สัปดาห์ขึ้นไป',
+      cost: 150,
+      minValidWeek: 12,
+      idealMaxWeek: 20,
+      prereq: null,
+      minIntervalWeeks: 0,
+      immunityBoost: 15,
+      tooEarlyMsg: 'ยังฉีดไม่ได้นะ! ต้องรอน้องกระต่ายอายุครบ 12 สัปดาห์ขึ้นไปก่อน (เสีย 150 ฿ ฟรี!)',
+      wrongOrderMsg: ''
+    },
+    {
+      id: 'core_3_lepto_2',
+      name: 'วัคซีนกระตุ้นภูมิคุ้มกันครบคอร์สลูกกระต่าย (เข็มที่ 3 - 16 สัปดาห์)',
+      desc: 'เข็มปิดคอร์สลูกกระต่ายเพื่อให้พร้อมออกไปวิ่งเล่นสนามหญ้าได้อย่างปลอดภัย',
+      cost: 420,
+      minValidWeek: 15,
+      idealMaxWeek: 20,
+      prereq: 'core_2_lepto_1',
+      minIntervalWeeks: 2,
+      immunityBoost: 35,
+      tooEarlyMsg: 'ต้องรอน้องกระต่ายอายุครบ 15–16 สัปดาห์ และเว้นระยะจากเข็มที่ 2 อย่างน้อย 2 สัปดาห์ก่อนนะ! (เสีย 420 ฿ ฟรี!)',
+      wrongOrderMsg: 'ต้องฉีดเข็มที่ 2 ก่อนจึงจะฉีดเข็มปิดคอร์สได้!'
+    },
+    {
+      id: 'annual_booster',
+      name: 'วัคซีนกระตุ้นประจำปีกระต่าย (Annual Bunny Booster)',
+      desc: 'กระตุ้นภูมิคุ้มกันประจำปีเมื่ออายุครบ 1 ปีบริบูรณ์ (52 สัปดาห์)',
+      cost: 520,
+      minValidWeek: 50,
+      idealMaxWeek: 60,
+      prereq: 'core_3_lepto_2',
+      minIntervalWeeks: 26,
+      immunityBoost: 30,
+      tooEarlyMsg: 'ยังไม่ถึงรอบกระตุ้นประจำปีนะ! ต้องรออายุครบ 1 ปี (52 สัปดาห์) ก่อน',
+      wrongOrderMsg: 'ต้องฉีดโปรแกรมลูกกระต่ายให้ครบ 3 เข็มก่อน!'
     }
   ],
 
