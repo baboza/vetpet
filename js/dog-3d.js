@@ -1070,12 +1070,13 @@ class Dog3DScene {
     const recordOpen = document.getElementById('page-record')?.classList.contains('open');
     const authOpen = !document.getElementById('auth-overlay')?.classList.contains('hidden');
     const drawerOpen = Boolean(document.querySelector('.drawer-modal.open'));
+    const detailsOpen = document.getElementById('pet-details-drawer')?.classList.contains('open');
 
     if (speechBubble) {
       speechBubble.style.display = recordOpen || authOpen || drawerOpen ? 'none' : 'flex';
     }
 
-    if (this.environmentMode !== 'home' || recordOpen || authOpen || drawerOpen) {
+    if (this.environmentMode !== 'home' || recordOpen || authOpen || drawerOpen || detailsOpen) {
       bowlTag.style.display = 'none';
       return;
     }

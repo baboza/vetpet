@@ -916,6 +916,16 @@ class VetGameApp {
       this.switchSpecies('rabbit');
     });
 
+    const toggleDetailsBtn = document.getElementById('btn-toggle-pet-details');
+    const detailsDrawer = document.getElementById('pet-details-drawer');
+    if (toggleDetailsBtn && detailsDrawer) {
+      toggleDetailsBtn.addEventListener('click', () => {
+        const isOpen = detailsDrawer.classList.toggle('open');
+        toggleDetailsBtn.textContent = isOpen ? '📊 ซ่อนหลอด ▴' : '📊 หลอดพลัง ▾';
+        this.playSfx('pop');
+      });
+    }
+
     document.getElementById('bowl-3d-marker')?.addEventListener('click', () => {
       this.openBowlDrawer();
     });
@@ -1096,6 +1106,12 @@ class VetGameApp {
   closeAllDrawers() {
     document.querySelectorAll('.drawer-modal').forEach((d) => d.classList.remove('open'));
     document.querySelectorAll('.dock-item').forEach((b) => b.classList.remove('active'));
+    const detailsDrawer = document.getElementById('pet-details-drawer');
+    const toggleDetailsBtn = document.getElementById('btn-toggle-pet-details');
+    if (detailsDrawer && detailsDrawer.classList.contains('open')) {
+      detailsDrawer.classList.remove('open');
+      if (toggleDetailsBtn) toggleDetailsBtn.textContent = '📊 หลอดพลัง ▾';
+    }
   }
 
   actionBrushTeeth() {

@@ -80,7 +80,7 @@
   <header class="hud-top">
     <!-- Left: Multi-Pet Switcher & Pet Status Board -->
     <div class="hud-card pet-hud">
-      <!-- Top Row: Multi-Pet Barn Tabs + Compact User Account Pill on the same line -->
+      <!-- Row 1: Multi-Pet Barn Tabs + Big Coins & Stars Summary -->
       <div class="multi-pet-bar">
         <div class="species-pill-group">
           <button class="species-tab active-filter" id="btn-species-dog" title="สลับไปดูแลน้องหมา Lucky">
@@ -94,73 +94,85 @@
           </button>
         </div>
 
-        <div class="user-auth-bar">
-          <img id="ui-user-avatar" class="user-avatar-img" referrerpolicy="no-referrer" alt="User" style="display:none;" />
-          <div class="user-info-text">
-            <span class="user-info-name" id="ui-user-name">กำลังโหลด...</span>
-            <span class="cloud-sync-pill" id="ui-cloud-status">☁️ Cloud</span>
-          </div>
-          <button class="game-btn" id="btn-logout" style="padding:2px 8px; font-size:0.68rem; border-radius:99px;">ออก</button>
+        <div class="wallet-quick-bar">
+          <span class="stat-chip coin-chip">💰 <strong id="ui-budget">4,500 ฿</strong></span>
+          <span class="stat-chip star-chip">⭐ <strong id="ui-xp">100 แต้ม</strong></span>
         </div>
       </div>
 
+      <!-- Row 2: Main Pet Identity + Big Toggle Button for Health Bars -->
       <div class="pet-header">
         <div class="pet-avatar" id="btn-pet-avatar" title="แตะเพื่อลูบหัวและกอดน้อง!">🐶</div>
         <div class="pet-meta">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:4px; flex-wrap:wrap;">
-            <h2>
-              <span id="ui-pet-name">น้องหมา Lucky</span>
-              <span class="stage-pill" id="ui-case-hn">HN-0000</span>
-              <span class="stage-pill" id="ui-stage-pill">🍼 วัยเบบี๋ (0–7 สัปดาห์)</span>
-              <span class="stage-pill bcs-tag" id="ui-bcs-pill">หุ่น 5/9 พอดีเป๊ะ</span>
-            </h2>
+          <div class="pet-title-row">
+            <h2 id="ui-pet-name">น้องหมา Lucky</h2>
+            <span class="stage-pill bcs-tag" id="ui-bcs-pill">หุ่น 5/9 พอดีเป๊ะ</span>
           </div>
           <div class="pet-sub">
             <span class="stat-chip">🎂 <strong id="ui-age">0 สัปดาห์</strong></span>
             <span class="stat-chip">⚖️ <strong id="ui-weight">0.42 kg</strong></span>
-            <span class="stat-chip star-chip">⭐ <strong id="ui-xp">100 แต้ม</strong></span>
-            <span class="stat-chip coin-chip">💰 งบ <strong id="ui-budget">4,500 ฿</strong></span>
-            <span class="stat-chip spent-chip">🧺 ใช้ <strong id="ui-spent">0 ฿</strong></span>
           </div>
         </div>
+        <button type="button" class="game-btn amber pet-details-toggle-btn" id="btn-toggle-pet-details">
+          📊 หลอดพลัง ▾
+        </button>
       </div>
 
-      <!-- 5 Cute Hay Day Progress Meters -->
-      <div class="meters-grid">
-        <div class="meter-pill" title="พลังชีวิตและสุขภาพกาย">
-          <div class="meter-top-row">
-            <span class="meter-name">❤️ สุขภาพ</span>
-            <span class="meter-label" id="val-vital">96%</span>
+      <!-- Collapsible Full-Size Health Meters & Secondary Info (No tiny truncated text!) -->
+      <div class="pet-details-drawer" id="pet-details-drawer">
+        <div class="meters-grid">
+          <div class="meter-pill" title="พลังชีวิตและสุขภาพกาย">
+            <div class="meter-top-row">
+              <span class="meter-name">❤️ สุขภาพกาย</span>
+              <span class="meter-label" id="val-vital">96%</span>
+            </div>
+            <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-vital" style="width:96%;"></div></div>
           </div>
-          <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-vital" style="width:96%;"></div></div>
+          <div class="meter-pill" title="เกราะภูมิคุ้มกันโรค">
+            <div class="meter-top-row">
+              <span class="meter-name">🛡️ ภูมิคุ้มกัน</span>
+              <span class="meter-label" id="val-immunity">35%</span>
+            </div>
+            <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-immunity" style="width:35%;"></div></div>
+          </div>
+          <div class="meter-pill" title="ความอิ่มอร่อยและสารอาหาร">
+            <div class="meter-top-row">
+              <span class="meter-name">🥣 ความอิ่มท้อง</span>
+              <span class="meter-label" id="val-nutrition">90%</span>
+            </div>
+            <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-nutrition" style="width:90%;"></div></div>
+          </div>
+          <div class="meter-pill" title="ฟันสะอาดและเหงือกแข็งแรง">
+            <div class="meter-top-row">
+              <span class="meter-name">🦷 สุขภาพฟัน</span>
+              <span class="meter-label" id="val-dental">100%</span>
+            </div>
+            <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-dental" style="width:100%;"></div></div>
+          </div>
+          <div class="meter-pill meter-pill-wide" title="อารมณ์ดีไม่เหงา">
+            <div class="meter-top-row">
+              <span class="meter-name">🌻 อารมณ์ร่าเริง</span>
+              <span class="meter-label" id="val-behavior">85%</span>
+            </div>
+            <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-behavior" style="width:85%;"></div></div>
+          </div>
         </div>
-        <div class="meter-pill" title="เกราะภูมิคุ้มกันโรค">
-          <div class="meter-top-row">
-            <span class="meter-name">🛡️ ภูมิ</span>
-            <span class="meter-label" id="val-immunity">35%</span>
+
+        <div class="secondary-meta-row">
+          <div class="secondary-pills-wrap">
+            <span class="stage-pill" id="ui-stage-pill">🍼 วัยเบบี๋ (0–7 สัปดาห์)</span>
+            <span class="stage-pill" id="ui-case-hn">HN-0000</span>
+            <span class="stat-chip spent-chip">🧺 ใช้สะสม <strong id="ui-spent">0 ฿</strong></span>
           </div>
-          <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-immunity" style="width:35%;"></div></div>
-        </div>
-        <div class="meter-pill" title="ความอิ่มอร่อยและสารอาหาร">
-          <div class="meter-top-row">
-            <span class="meter-name">🥣 อิ่มท้อง</span>
-            <span class="meter-label" id="val-nutrition">90%</span>
+
+          <div class="user-auth-bar">
+            <img id="ui-user-avatar" class="user-avatar-img" referrerpolicy="no-referrer" alt="User" style="display:none;" />
+            <div class="user-info-text">
+              <span class="user-info-name" id="ui-user-name">กำลังโหลด...</span>
+              <span class="cloud-sync-pill" id="ui-cloud-status">☁️ Cloud</span>
+            </div>
+            <button class="game-btn" id="btn-logout" style="padding:3px 10px; font-size:0.78rem; border-radius:99px;">ออก</button>
           </div>
-          <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-nutrition" style="width:90%;"></div></div>
-        </div>
-        <div class="meter-pill" title="ฟันสะอาดและเหงือกแข็งแรง">
-          <div class="meter-top-row">
-            <span class="meter-name">🦷 ฟัน</span>
-            <span class="meter-label" id="val-dental">100%</span>
-          </div>
-          <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-dental" style="width:100%;"></div></div>
-        </div>
-        <div class="meter-pill" title="อารมณ์ดีไม่เหงา">
-          <div class="meter-top-row">
-            <span class="meter-name">🌻 อารมณ์</span>
-            <span class="meter-label" id="val-behavior">85%</span>
-          </div>
-          <div class="meter-bar-wrap"><div class="meter-bar-fill" id="bar-behavior" style="width:85%;"></div></div>
         </div>
       </div>
     </div>
@@ -169,8 +181,8 @@
     <div class="right-hud">
       <div class="top-actions-row">
         <button class="game-btn teal" id="btn-open-record-top">📔 สมุดบันทึกบ้าน</button>
-        <button class="game-btn primary" id="btn-next-week">🌞 +1 สัปดาห์</button>
-        <button class="game-btn green" id="btn-next-month">🗓️ +1 เดือน</button>
+        <button class="game-btn primary" id="btn-next-week">🌞 ข้าม +1 สัปดาห์</button>
+        <button class="game-btn green" id="btn-next-month">🗓️ ข้าม +1 เดือน</button>
       </div>
     </div>
   </header>
