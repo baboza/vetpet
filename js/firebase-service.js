@@ -22,11 +22,21 @@ import {
   limit,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+  getDatabase,
+  ref as rtdbRef,
+  set as rtdbSet,
+  update as rtdbUpdate,
+  onValue as rtdbOnValue,
+  onDisconnect as rtdbOnDisconnect,
+  remove as rtdbRemove
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 // User-provided Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyAvHyrsJQcHZ2FnQE57iucxTkJrIcRmBQc",
   authDomain: "vetpet-3eae1.firebaseapp.com",
+  databaseURL: "https://vetpet-3eae1-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "vetpet-3eae1",
   storageBucket: "vetpet-3eae1.firebasestorage.app",
   messagingSenderId: "835089118656",
@@ -46,12 +56,23 @@ const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 const db = getFirestore(app);
+let rtdb = null;
+try {
+  rtdb = getDatabase(app);
+} catch (e) {
+  console.warn('RTDB not initialized:', e);
+}
 
 class FirebaseVetService {
   constructor() {
     this.currentUser = null;
     this.isSaving = false;
     this.saveDebounceTimer = null;
+    this.lastLeaderboardFetchAt = 0;
+    this.cachedParkVisitors = null;
+    this.lastParkFetchAt = 0;
+    this.parkUnsub = null;
+    this.lastPosPushAt = 0;
     this.initAuthListener();
   }
 
@@ -263,7 +284,7 @@ class FirebaseVetService {
     if (this.saveDebounceTimer) clearTimeout(this.saveDebounceTimer);
     this.saveDebounceTimer = setTimeout(() => {
       this.saveStudentStateNow(state);
-    }, 600);
+    }, 2500);
   }
 
   async saveStudentStateNow(state) {
@@ -323,13 +344,175 @@ class FirebaseVetService {
     }
   }
 
-  async refreshClassLeaderboard() {
+  joinParkRealtime(petPayload, onPlayersUpdate) {
+    if (!rtdb || !this.currentUser) return false;
+    try {
+      const uid = this.currentUser.uid;
+      const myRef = rtdbRef(rtdb, `park_players/${uid}`);
+      rtdbSet(myRef, {
+        uid,
+        ownerName: this.currentUser.displayName || 'เพื่อนร่วมชั้น',
+        petName: petPayload.petName || 'น้องหมา Lucky',
+        species: petPayload.species || 'dog',
+        breedId: petPayload.breedId || 'golden',
+        breedName: petPayload.breedName || 'โกลเด้น',
+        ageWeeks: petPayload.ageWeeks ?? 0,
+        activeDiseaseId: petPayload.activeDiseaseId || 'healthy',
+        x: 0,
+        z: 0,
+        updatedAt: Date.now()
+      }).catch((e) => console.warn('RTDB park join warning:', e));
+
+      try {
+        rtdbOnDisconnect(myRef).remove();
+      } catch (e) {}
+
+      if (this.parkUnsub) {
+        this.parkUnsub();
+        this.parkUnsub = null;
+      }
+
+      const allRef = rtdbRef(rtdb, 'park_players');
+      this.parkUnsub = rtdbOnValue(
+        allRef,
+        (snap) => {
+          const val = snap.val() || {};
+          const now = Date.now();
+          const others = Object.values(val).filter(
+            (p) => p && p.uid && p.uid !== uid && now - (p.updatedAt || 0) < 600000
+          );
+          if (onPlayersUpdate) onPlayersUpdate(others);
+        },
+        (err) => {
+          console.warn('RTDB park listen error:', err);
+        }
+      );
+      return true;
+    } catch (e) {
+      console.warn('RTDB unavailable:', e);
+      return false;
+    }
+  }
+
+  updateParkPosition(x, z) {
+    if (!rtdb || !this.currentUser) return;
+    const now = Date.now();
+    if (now - this.lastPosPushAt < 500) return;
+    this.lastPosPushAt = now;
+    try {
+      const myRef = rtdbRef(rtdb, `park_players/${this.currentUser.uid}`);
+      rtdbUpdate(myRef, {
+        x: +x.toFixed(2),
+        z: +z.toFixed(2),
+        updatedAt: now
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  leaveParkRealtime() {
+    if (this.parkUnsub) {
+      this.parkUnsub();
+      this.parkUnsub = null;
+    }
+    if (rtdb && this.currentUser) {
+      try {
+        rtdbRemove(rtdbRef(rtdb, `park_players/${this.currentUser.uid}`)).catch(() => {});
+      } catch (e) {}
+    }
+  }
+
+  async fetchSpeciesRankings(speciesKey = 'dog') {
+    const now = Date.now();
+    if (!this.cachedRankingDocs || now - (this.lastRankingFetchAt || 0) > 300000) {
+      try {
+        const snap = await getDocs(query(collection(db, 'vet_students'), limit(40)));
+        this.cachedRankingDocs = [];
+        snap.forEach((d) => this.cachedRankingDocs.push(d.data()));
+        this.lastRankingFetchAt = Date.now();
+      } catch (e) {
+        this.cachedRankingDocs = [];
+      }
+    }
+
+    const entries = [];
+    (this.cachedRankingDocs || []).forEach((docData) => {
+      const gs = docData.gameState || {};
+      const petsMap = { ...(gs.allPetsState || {}) };
+      if (gs.species) petsMap[gs.species] = gs;
+      const pet = petsMap[speciesKey];
+      if (pet) {
+        entries.push({
+          ownerName: docData.displayName || 'นิสิต',
+          petName: pet.petName || 'น้องสัตว์เลี้ยง',
+          breedName: pet.breed?.shortName || speciesKey,
+          ageWeeks: pet.ageWeeks ?? 0,
+          score: pet.score ?? docData.score ?? 0
+        });
+      }
+    });
+
+    entries.sort((a, b) => (b.score - a.score) || (b.ageWeeks - a.ageWeeks));
+    return entries.slice(0, 10);
+  }
+
+  async fetchParkNeighbors(force = false) {
+    const now = Date.now();
+    // 5-minute cache to keep Firestore reads low for ~100 concurrent students
+    if (!force && this.cachedParkVisitors && now - this.lastParkFetchAt < 300000) {
+      return this.cachedParkVisitors;
+    }
+
+    const fallbackNeighbors = [
+      { uid: 'npc_1', ownerName: 'พี่หมอเมย์', petName: 'ถุงทอง', species: 'dog', breedId: 'corgi', breedName: 'คอร์กี้', ageWeeks: 28, activeDiseaseId: 'healthy' },
+      { uid: 'npc_2', ownerName: 'นิสิตต้นข้าว', petName: 'สโนว์', species: 'dog', breedId: 'husky', breedName: 'ฮัสกี้', ageWeeks: 64, activeDiseaseId: 'otitis_externa' },
+      { uid: 'npc_3', ownerName: 'นิสิตใบเฟิร์น', petName: 'ส้มจี๊ด', species: 'cat', breedId: null, breedName: 'แมวส้ม', ageWeeks: 40, activeDiseaseId: 'healthy' },
+      { uid: 'npc_4', ownerName: 'นิสิตภีม', petName: 'ปุยฝ้าย', species: 'rabbit', breedId: null, breedName: 'กระต่าย', ageWeeks: 18, activeDiseaseId: 'healthy' }
+    ];
+
+    try {
+      const q = query(collection(db, 'vet_students'), limit(24));
+      const snap = await getDocs(q);
+      const list = [];
+      snap.forEach((docSnap) => {
+        const d = docSnap.data();
+        if (!d || (this.currentUser && d.uid === this.currentUser.uid)) return;
+        const gs = d.gameState || {};
+        const sp = gs.species || 'dog';
+        const breedObj = gs.breed || null;
+        list.push({
+          uid: d.uid,
+          ownerName: d.displayName || 'เพื่อนร่วมชั้น',
+          petName: gs.petName || (sp === 'cat' ? 'น้องแมว Mochi' : sp === 'rabbit' ? 'น้องกระต่าย Miffy' : 'น้องหมา Lucky'),
+          species: sp,
+          breedId: breedObj?.id || 'golden',
+          breedName: breedObj?.shortName || (sp === 'cat' ? 'แมวส้ม' : sp === 'rabbit' ? 'กระต่าย' : 'โกลเด้น'),
+          ageWeeks: gs.ageWeeks ?? d.ageWeeks ?? 0,
+          activeDiseaseId: gs.activeDiseaseId || d.activeDiseaseId || 'healthy'
+        });
+      });
+
+      this.cachedParkVisitors = list.length > 0 ? list : fallbackNeighbors;
+      this.lastParkFetchAt = Date.now();
+      return this.cachedParkVisitors;
+    } catch (e) {
+      return fallbackNeighbors;
+    }
+  }
+
+  async refreshClassLeaderboard(force = false) {
     const container = document.getElementById('cloud-class-roster');
     if (!container) return;
+
+    const now = Date.now();
+    // 5-minute cache for ~100 concurrent students in class
+    if (!force && this.lastLeaderboardFetchAt && now - this.lastLeaderboardFetchAt < 300000) {
+      return;
+    }
 
     try {
       const q = query(collection(db, 'vet_students'), limit(20));
       const snap = await getDocs(q);
+      this.lastLeaderboardFetchAt = Date.now();
       const rows = [];
       snap.forEach((docSnap) => {
         rows.push(docSnap.data());
@@ -400,9 +583,16 @@ window.addEventListener('DOMContentLoaded', () => {
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => window.firebaseService.logout());
   }
+  const logoutRecordBtn = document.getElementById('btn-logout-record');
+  if (logoutRecordBtn) {
+    logoutRecordBtn.addEventListener('click', () => {
+      document.getElementById('page-record')?.classList.remove('open');
+      window.firebaseService.logout();
+    });
+  }
 
   const refreshRosterBtn = document.getElementById('btn-refresh-roster');
   if (refreshRosterBtn) {
-    refreshRosterBtn.addEventListener('click', () => window.firebaseService.refreshClassLeaderboard());
+    refreshRosterBtn.addEventListener('click', () => window.firebaseService.refreshClassLeaderboard(true));
   }
 });

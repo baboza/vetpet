@@ -51,6 +51,79 @@ window.VET_DATA = {
     }
   },
 
+  dogBreeds: [
+    {
+      id: 'golden',
+      name: 'Golden Retriever (โกลเด้น รีทริฟเวอร์)',
+      shortName: 'โกลเด้น',
+      emoji: '🦮',
+      coatDesc: 'ขนสีทองอำพัน ปลอกคอแดง',
+      breedDiseases: [
+        'Canine Hip Dysplasia (ข้อสะโพกเสื่อมและข้ออักเสบ)',
+        'Malassezia Otitis Externa (ช่องหูอักเสบจากใบหูพับอับชื้น)',
+        'Hemangiosarcoma & Obesity (ความเสี่ยงเนื้องอกและอ้วนง่ายในวัยชรา)'
+      ],
+      careTip: 'คุมหุ่นไม่ให้เกิน BCS 5/9 และหมั่นเช็ดใบหูพับทุก 2–3 สัปดาห์',
+      riskMults: { hipRiskMult: 2.2, otitisRiskMult: 1.6 }
+    },
+    {
+      id: 'shiba',
+      name: 'Shiba Inu (ชิบะ อินุ)',
+      shortName: 'ชิบะ อินุ',
+      emoji: '🦊',
+      coatDesc: 'ขนสีส้มแดงแก้มขาว ปลอกคอเขียว',
+      breedDiseases: [
+        'Canine Atopic Dermatitis (โรคผิวหนังภูมิแพ้และคันหู)',
+        'Patellar Luxation (ภาวะกระดูกสะบ้าเคลื่อนในขาหลัง)',
+        'Glaucoma (ความเสี่ยงโรคต้อหินในวัยสูงอายุ)'
+      ],
+      careTip: 'เฝ้าระวังอาการคันหู/ผิวหนังแพ้ง่าย และหลีกเลี่ยงการกระโดดสูงเกินไป',
+      riskMults: { otitisRiskMult: 2.0, analSacRiskMult: 1.4 }
+    },
+    {
+      id: 'husky',
+      name: 'Siberian Husky (ไซบีเรียน ฮัสกี้)',
+      shortName: 'ฮัสกี้',
+      emoji: '🐺',
+      coatDesc: 'ขนสีเทา-ขาว ตาสีฟ้า ปลอกคอน้ำเงิน',
+      breedDiseases: [
+        'Juvenile Cataracts & Corneal Dystrophy (ต้อกระจกและกระจกตาเสื่อม)',
+        'Zinc-Responsive Dermatosis (โรคผิวหนังอักเสบจากการดูดซึมสังกะสีบกพร่อง)',
+        'Heat Exhaustion & Tick-Borne Risk (ไวต่ออากาศร้อนและเห็บในขนสองชั้น)'
+      ],
+      careTip: 'ป้องกันเห็บหมัดสม่ำเสมอเพราะขนหนาสองชั้น และดูแลโภชนาการให้ตรงช่วงวัย',
+      riskMults: { ehrlichiaRiskMult: 1.6, hipRiskMult: 1.4 }
+    },
+    {
+      id: 'corgi',
+      name: 'Pembroke Welsh Corgi (คอร์กี้)',
+      shortName: 'คอร์กี้',
+      emoji: '🐕',
+      coatDesc: 'ขนสีคาราเมล-ขาว ขาสั้นตัววยาว ปลอกคอเหลือง',
+      breedDiseases: [
+        'Intervertebral Disc Disease - IVDD (โรคหมอนรองกระดูกสันหลังทับเส้นประสาท)',
+        'Severe Obesity & Hip Dysplasia (อ้วนง่ายมากและข้อสะโพกรับน้ำหนักสูง)',
+        'Degenerative Myelopathy (ภาวะไขสันหลังเสื่อมในวัยชรา)'
+      ],
+      careTip: 'ห้ามปล่อยให้อ้วน (BCS > 5) เด็ดขาด! เพราะลำตัวยาวขาสั้นเสี่ยงปวดหลังและข้อสะโพกสูงมาก',
+      riskMults: { hipRiskMult: 2.6, analSacRiskMult: 1.5 }
+    },
+    {
+      id: 'beagle',
+      name: 'Beagle (บีเกิ้ล)',
+      shortName: 'บีเกิ้ล',
+      emoji: '🐶',
+      coatDesc: 'ขนสามสีน้ำตาล-ขาว ปลอกคอส้ม',
+      breedDiseases: [
+        'Chronic Otitis Externa (หูชั้นนอกอักเสบเรื้อรังจากใบหูยาวปิดช่องหู)',
+        'Anal Sacculitis & Impaction (ต่อมข้างก้นอุดตันและอักเสบง่าย)',
+        'Idiopathic Epilepsy & Hypothyroidism (โรคลมชักและภาวะไทรอยด์ต่ำ)'
+      ],
+      careTip: 'ต้องเช็ดทำความสะอาดหูสม่ำเสมอและคุมอาหารไม่ให้กินจุจนถ่ายนิ่มหรืออ้วน',
+      riskMults: { otitisRiskMult: 2.6, analSacRiskMult: 2.2 }
+    }
+  ],
+
   intakeProfiles: {
     maternal: [
       {
@@ -217,6 +290,65 @@ window.VET_DATA = {
     }
   ],
 
+  catBreeds: [
+    {
+      id: 'scottish_fold',
+      name: 'Scottish Fold (สกอตติช โฟลด์)',
+      shortName: 'สกอตติช โฟลด์',
+      emoji: '🐱',
+      coatDesc: 'ขนสีเทาฟ้า-ขาว หูพับกลม ตาสีอำพัน',
+      breedDiseases: [
+        'Osteochondrodysplasia & Feline OA (กระดูกอ่อนและข้อเสื่อมจากยีนหูพับ)',
+        'Hypertrophic Cardiomyopathy - HCM (โรคกล้ามเนื้อหัวใจหนาตัว)',
+        'Otitis Externa & Ear Mites (ช่องหูพับอับชื้นและไรในหู)'
+      ],
+      careTip: 'คุมหุ่นไม่ให้เกิน BCS 5/9 เพื่อลดแรงกดข้อต่อ และหมั่นเช็ดหูพับสม่ำเสมอ',
+      riskMults: { hipRiskMult: 2.5, otitisRiskMult: 2.2 }
+    },
+    {
+      id: 'persian',
+      name: 'Persian (เปอร์เซีย)',
+      shortName: 'เปอร์เซีย',
+      emoji: '🐈',
+      coatDesc: 'ขนฟูสีขาวครีม หน้าสั้นป้อม ตาสีฟ้า',
+      breedDiseases: [
+        'Polycystic Kidney Disease - PKD (โรคถุงน้ำในไตทางพันธุกรรม)',
+        'Brachycephalic Airway & Epiphora (ท่อน้ำตาอุดตันและทางเดินหายใจแคบ)',
+        'Severe Periodontal Disease & Hairballs (หินปูนง่ายและก้อนขนอุดตัน)'
+      ],
+      careTip: 'แปรงฟันและดูแลความสะอาดช่องปาก/ใบหน้าสม่ำเสมอ อย่าปล่อยให้ขาดน้ำ',
+      riskMults: { analSacRiskMult: 1.6, otitisRiskMult: 1.5 }
+    },
+    {
+      id: 'siamese',
+      name: 'Siamese (วิเชียรมาศ)',
+      shortName: 'วิเชียรมาศ',
+      emoji: '🐈‍⬛',
+      coatDesc: 'ขนสีครีมแต้มน้ำตาลเข้ม ตาสีฟ้าสดใส ตัวเพรียว',
+      breedDiseases: [
+        'Feline Asthma & Chronic Bronchitis (โรคหอบหืดและหลอดลมอักเสบ)',
+        'Progressive Retinal Atrophy - PRA (จอประสาทตาเสื่อมทางพันธุกรรม)',
+        'Periodontal Disease & Gingivitis (เหงือกอักเสบและโรคปริทันต์)'
+      ],
+      careTip: 'ดูแลสุขภาพช่องปากด้วยการแปรงฟันเป็นประจำ และหลีกเลี่ยงฝุ่นควัน',
+      riskMults: { otitisRiskMult: 1.3, analSacRiskMult: 1.5 }
+    },
+    {
+      id: 'maine_coon',
+      name: 'Maine Coon (เมนคูน)',
+      shortName: 'เมนคูน',
+      emoji: '🦁',
+      coatDesc: 'แมวยักษ์ขนส้มน้ำตาล ตัวใหญ่ยาว หูตั้งสูง',
+      breedDiseases: [
+        'Hypertrophic Cardiomyopathy - HCM (โรคกล้ามเนื้อหัวใจหนาตัว พบบ่อยในเมนคูน)',
+        'Feline Hip Dysplasia (ข้อสะโพกเสื่อมจากโครงสร้างตัวใหญ่)',
+        'Spinal Muscular Atrophy - SMA (กล้ามเนื้อขาหลังอ่อนแรงทางพันธุกรรม)'
+      ],
+      careTip: 'คุมพลังงานอาหารให้พอดีกับวัย ไม่ปล่อยให้อ้วนเพื่อป้องกันข้อสะโพกเสื่อม',
+      riskMults: { hipRiskMult: 2.3, heartwormRiskMult: 1.5 }
+    }
+  ],
+
   catIntakeProfiles: {
     maternal: [
       {
@@ -366,6 +498,528 @@ window.VET_DATA = {
       immunityBoost: 30,
       tooEarlyMsg: 'ยังไม่ถึงกำหนดกระตุ้นประจำปี (ฉีดเมื่อแมวอายุครบ 1 ปี หรือ 52 สัปดาห์ และห่างจากเข็มลูกแมวอย่างน้อย 6 เดือน)',
       wrongOrderMsg: 'ต้องฉีดโปรแกรมวัคซีนลูกแมวให้ครบ 3 เข็มก่อน!'
+    }
+  ],
+
+  guineaPigBreeds: [
+    {
+      id: 'american',
+      name: 'American Guinea Pig (หนูตะเภาอเมริกัน)',
+      shortName: 'อเมริกัน',
+      emoji: '🐹',
+      coatDesc: 'ขนสั้นเรียบสีคาราเมล-ขาว ตัวกลมป้อมน่ารัก',
+      breedDiseases: [
+        'Hypovitaminosis C / Scurvy (โรคขาดวิตามิน C — หนูตะเภาสังเคราะห์เองไม่ได้!)',
+        'Dental Malocclusion (ฟันหน้าและฟันกรามงอกยาวผิดรูป)',
+        'Urolithiasis (นิ่วแคลเซียมในทางเดินปัสสาวะ)'
+      ],
+      careTip: 'ต้องเสริมวิตามิน C จากผักสด/อาหารเม็ดทุกวัน และให้หญ้าทิโมธีลับฟันตลอดเวลา',
+      riskMults: { analSacRiskMult: 1.8, hipRiskMult: 1.8 }
+    },
+    {
+      id: 'abyssinian',
+      name: 'Abyssinian Guinea Pig (หนูตะเภาอะบิสซิเนียน)',
+      shortName: 'อะบิสซิเนียน',
+      emoji: '🐹',
+      coatDesc: 'ขนฟูเป็นขวัญรอบตัว สีน้ำตาลช็อกโกแลต-ครีม',
+      breedDiseases: [
+        'Hypovitaminosis C / Scurvy (ขาดวิตามิน C ทำให้ข้อบวม เลือดออกตามไรฟัน)',
+        'Pododermatitis / Bumblefoot (แผลฝ่าเท้าอักเสบจากพื้นกรงแข็ง)',
+        'GI Stasis & Ovarian Cysts (ลำไส้อืดและถุงน้ำรังไข่ในเพศเมีย)'
+      ],
+      careTip: 'ปูพื้นรองกรงนุ่มสะอาด เสริมวิตามิน C ทุกวัน และให้หญ้าแห้งไฟเบอร์สูง',
+      riskMults: { hipRiskMult: 2.0, otitisRiskMult: 1.6 }
+    },
+    {
+      id: 'peruvian',
+      name: 'Peruvian Guinea Pig (หนูตะเภาเปรูเวียน)',
+      shortName: 'เปรูเวียน',
+      emoji: '🐹',
+      coatDesc: 'ขนยาวสลวยสีขาวครีม-ทอง ดูฟูหรูหรา',
+      breedDiseases: [
+        'Mites & Dermatophytosis - Trixacarus caviae (ไรขี้เรื้อนและเชื้อราในขนยาว)',
+        'Hypovitaminosis C / Scurvy (ขาดวิตามิน C และภูมิคุ้มกันตก)',
+        'Heat Stress & Dental Disease (ไวต่ออากาศร้อนและฟันกรามยาว)'
+      ],
+      careTip: 'ดูแลความสะอาดขนยาวไม่ให้ชื้นอับ คุมอุณหภูมิห้องเย็นสบาย และเสริมวิตามิน C',
+      riskMults: { otitisRiskMult: 2.2, toxocaraRiskMult: 1.6 }
+    }
+  ],
+
+  guineaPigIntakeProfiles: {
+    maternal: [
+      {
+        id: 'maternal_unvaccinated_worms',
+        title: 'ลูกหนูตะเภาจากกรงรวม (เสี่ยงไรขี้เรื้อนและขาดวิตามิน C)',
+        detail: 'มีความเสี่ยงติดไรผิวหนัง Trixacarus และได้รับวิตามิน C ไม่เพียงพอตั้งแต่แรกเกิด ต้องรีบเสริมวิตามิน C และตรวจผิวหนัง',
+        initialImmunity: 30,
+        colostrumMaxImmunity: 82,
+        toxocaraRiskMult: 1.8,
+        parvoRiskMult: 1.4
+      },
+      {
+        id: 'maternal_runt_of_litter',
+        title: 'ลูกหนูตะเภาตัวเล็กสุดในครอก (ต้องการวิตามิน C และหญ้าอัลฟัลฟ่า)',
+        detail: 'น้ำหนักแรกเกิดน้อย ต้องรีบเสริมวิตามิน C และหญ้าโปรตีนสูงเพื่อป้องกันโรค Scurvy',
+        initialImmunity: 25,
+        colostrumMaxImmunity: 88,
+        toxocaraRiskMult: 1.2,
+        parvoRiskMult: 1.3
+      }
+    ],
+    genetics: [
+      {
+        id: 'gen_hip_dysplasia',
+        title: 'ข้อต่อและฝ่าเท้าบอบบาง เสี่ยง Bumblefoot และ Scurvy',
+        detail: 'หากขาดวิตามิน C หรืออ้วนเกินไปจะเกิดอาการเจ็บขา เดินกะเผลก และฝ่าเท้าอักเสบได้ง่าย',
+        hipRiskMult: 2.2,
+        otitisRiskMult: 1.2,
+        analSacRiskMult: 1.4
+      },
+      {
+        id: 'gen_atopic_ears',
+        title: 'ผิวหนังและช่องหูไวต่อไรขี้เรื้อนและความชื้น',
+        detail: 'หากรองกรงอับชื้นจะเกิดอาการคัน เกาหู และเชื้อราผิวหนังได้ง่าย',
+        hipRiskMult: 1.0,
+        otitisRiskMult: 2.2,
+        analSacRiskMult: 1.2
+      }
+    ],
+    environment: [
+      {
+        id: 'env_wet_garden_parasite',
+        title: 'กรงเลี้ยงใกล้สวนชื้น (เสี่ยงเชื้อราและไรผิวหนัง)',
+        detail: 'ความชื้นสูงทำให้หญ้าแห้งขึ้นราและเกิดไรขี้เรื้อนได้ง่าย ต้องเปลี่ยนรองกรงสม่ำเสมอ',
+        toxocaraRiskMult: 1.8,
+        otitisRiskMult: 2.0,
+        ehrlichiaRiskMult: 1.2
+      },
+      {
+        id: 'env_tick_mosquito',
+        title: 'คอกเลี้ยงกึ่งเปิดใกล้สนามหญ้า',
+        detail: 'มีโอกาสสัมผัสปรสิตภายนอกและเห็บหมัดจากสนามหญ้า ต้องหยดยาป้องกันสม่ำเสมอ',
+        ehrlichiaRiskMult: 1.6,
+        heartwormRiskMult: 1.4,
+        parvoRiskMult: 1.2
+      }
+    ]
+  },
+
+  guineaPigVaccines: [
+    {
+      id: 'core_1',
+      name: 'ตรวจสุขภาพลูกหนูตะเภา & เสริมวิตามิน C เข้มข้น รอบที่ 1',
+      desc: 'ตรวจฟันหน้า/ฟันกรามและเสริมวิตามิน C ป้องกันโรค Scurvy',
+      cost: 240,
+      minValidWeek: 4,
+      idealMaxWeek: 10,
+      prereq: null,
+      minIntervalWeeks: 0,
+      immunityBoost: 30,
+      tooEarlyMsg: 'ยังไม่ถึงเกณฑ์ตรวจรอบแรก (เริ่มที่อายุ 4 สัปดาห์ขึ้นไป)',
+      wrongOrderMsg: ''
+    },
+    {
+      id: 'core_2_lepto_1',
+      name: 'หยดยาป้องกันไรขี้เรื้อน (Selamectin) & ตรวจอึ รอบที่ 2',
+      desc: 'ป้องกันไรผิวหนัง Trixacarus caviae และตรวจปรสิตทางเดินอาหาร',
+      cost: 280,
+      minValidWeek: 10,
+      idealMaxWeek: 16,
+      prereq: 'core_1',
+      minIntervalWeeks: 2,
+      immunityBoost: 35,
+      tooEarlyMsg: 'ต้องรออายุอย่างน้อย 10 สัปดาห์ และห่างจากรอบแรกอย่างน้อย 2 สัปดาห์',
+      wrongOrderMsg: 'ต้องทำโปรแกรมรอบที่ 1 ก่อน!'
+    },
+    {
+      id: 'core_3_lepto_2',
+      name: 'ตรวจฟันกราม (Oral Exam) & สุขภาพฝ่าเท้า รอบที่ 3',
+      desc: 'ตรวจคัดกรองฟันงอกยาวและฝ่าเท้าอักเสบครบคอร์สลูกหนูตะเภา',
+      cost: 300,
+      minValidWeek: 15,
+      idealMaxWeek: 22,
+      prereq: 'core_2_lepto_1',
+      minIntervalWeeks: 2,
+      immunityBoost: 35,
+      tooEarlyMsg: 'ต้องรออายุอย่างน้อย 15–16 สัปดาห์ และห่างจากรอบที่ 2 อย่างน้อย 2 สัปดาห์',
+      wrongOrderMsg: 'ต้องทำโปรแกรมรอบที่ 2 ก่อน!'
+    },
+    {
+      id: 'annual_booster',
+      name: 'ตรวจสุขภาพประจำปี & เอกซเรย์คัดกรองนิ่ว (ครบ 1 ปี)',
+      desc: 'ตรวจฟันกรามและเอกซเรย์คัดกรองนิ่วในกระเพาะปัสสาวะประจำปี',
+      cost: 420,
+      minValidWeek: 50,
+      idealMaxWeek: 60,
+      prereq: 'core_3_lepto_2',
+      minIntervalWeeks: 26,
+      immunityBoost: 30,
+      tooEarlyMsg: 'ยังไม่ถึงกำหนดตรวจประจำปี (อายุครบ 50–52 สัปดาห์)',
+      wrongOrderMsg: 'ต้องทำโปรแกรมลูกหนูตะเภาให้ครบ 3 รอบก่อน!'
+    }
+  ],
+
+  birdBreeds: [
+    {
+      id: 'cockatiel',
+      name: 'Cockatiel (นกค็อกคาเทล)',
+      shortName: 'ค็อกคาเทล',
+      emoji: '🦜',
+      coatDesc: 'ขนสีเหลือง-เทา หงอนตั้งน่ารัก แก้มกลมสีส้ม',
+      breedDiseases: [
+        'Psittacosis - Chlamydia psittaci (โรคไข้นกแก้ว ติดต่อสู่คนได้ / Zoonosis)',
+        'Hepatic Lipidosis (ภาวะไขมันพอกตับจากการกินเมล็ดทานตะวันมากเกินไป)',
+        'Egg Binding & Hypocalcemia (ภาวะไข่ค้างและขาดแคลเซียมในนกเพศเมีย)'
+      ],
+      careTip: 'ให้กินอาหารเม็ดสำเร็จรูป (Pellets) คู่ผักผลไม้แทนเมล็ดทานตะวันล้วน และเสริมแคลเซียม',
+      riskMults: { hipRiskMult: 1.8, analSacRiskMult: 1.6 }
+    },
+    {
+      id: 'sun_conure',
+      name: 'Sun Conure (นกซันคอนัวร์)',
+      shortName: 'ซันคอนัวร์',
+      emoji: '🦜',
+      coatDesc: 'ขนสีเหลืองส้มสดใส ปลายปีกสีเขียวมรกต',
+      breedDiseases: [
+        'Feather Plucking Syndrome (พฤติกรรมถอนขนตัวเองจากความเครียดและขาดการเล่น)',
+        'Aspergillosis (การติดเชื้อราในถุงลมและระบบทางเดินหายใจ)',
+        'Proventricular Dilatation Disease - PDD (โรคกระเพาะขยายตัวและระบบประสาท)'
+      ],
+      careTip: 'หมั่นเล่นและพูดคุยคลายเหงาบ่อยๆ หลีกเลี่ยงอาหาร/กรงอับชื้นที่มีสปอร์เชื้อรา',
+      riskMults: { otitisRiskMult: 2.0, heartwormRiskMult: 1.6 }
+    },
+    {
+      id: 'budgie',
+      name: 'Budgerigar (นกหงส์หยก)',
+      shortName: 'หงส์หยก',
+      emoji: '🐦',
+      coatDesc: 'ตัวเล็กจิ๋วสีฟ้าสด-ขาว ร่าเริงร้องเพลงเก่ง',
+      breedDiseases: [
+        'Scaly Face Mites - Knemidocoptes (ไรขี้เรื้อนขึ้นจะงอยปากและแข้ง)',
+        'Avian Gastric Yeast - AGY (โรคเชื้อราเมกะแบคทีเรียในกระเพาะบด)',
+        'Lipoma & Obesity (ก้อนไขมันใต้ผิวหนังและอ้วนง่ายจากธัญพืชล้วน)'
+      ],
+      careTip: 'คุมปริมาณอาหารไม่ให้อ้วน สังเกตคราบขุยรอบจะงอยปาก และทำความสะอาดคอนเกาะสม่ำเสมอ',
+      riskMults: { toxocaraRiskMult: 1.8, hipRiskMult: 1.6 }
+    }
+  ],
+
+  birdIntakeProfiles: {
+    maternal: [
+      {
+        id: 'maternal_unvaccinated_worms',
+        title: 'ลูกป้อนจากกรงรวมหลายสายพันธุ์ (เสี่ยงเชื้อราและปรสิต)',
+        detail: 'มีประวัติเลี้ยงรวมในกรงหนาแน่น ต้องตรวจอึหาเชื้อรา AGY/พยาธิ และรักษาความสะอาดอุปกรณ์ป้อนอาหาร',
+        initialImmunity: 30,
+        colostrumMaxImmunity: 80,
+        toxocaraRiskMult: 2.0,
+        parvoRiskMult: 1.4
+      },
+      {
+        id: 'maternal_runt_of_litter',
+        title: 'ลูกป้อนตัวเล็กสุดในรัง (ต้องการอาหารลูกป้อนอุ่นๆ)',
+        detail: 'น้ำหนักแรกฟักน้อย ต้องรีบป้อนอาหารลูกป้อนสูตรนก (Hand-feeding Formula) ที่อุณหภูมิเหมาะสมและคุมความอบอุ่น',
+        initialImmunity: 25,
+        colostrumMaxImmunity: 88,
+        toxocaraRiskMult: 1.2,
+        parvoRiskMult: 1.3
+      }
+    ],
+    genetics: [
+      {
+        id: 'gen_hip_dysplasia',
+        title: 'ไวต่อภาวะไขมันพอกตับและอ้วนง่าย (Lipidosis Risk)',
+        detail: 'หากได้รับอาหารพลังงานสูงเกินไปจะสะสมไขมันที่ตับและหน้าอกอย่างรวดเร็ว',
+        hipRiskMult: 2.2,
+        otitisRiskMult: 1.0,
+        analSacRiskMult: 1.2
+      },
+      {
+        id: 'gen_atopic_ears',
+        title: 'ระบบทางเดินหายใจและขนไวต่อความชื้น/ความเครียด',
+        detail: 'หากกรงอับชื้นหรือขาดการเล่นจะเกิดภาวะถอนขนหรือติดเชื้อราในถุงลมได้ง่าย',
+        hipRiskMult: 1.0,
+        otitisRiskMult: 2.2,
+        analSacRiskMult: 1.2
+      }
+    ],
+    environment: [
+      {
+        id: 'env_wet_garden_parasite',
+        title: 'กรงริมระเบียงอากาศชื้น (เสี่ยงเชื้อรา Aspergillosis และไร)',
+        detail: 'ความชื้นทำให้เมล็ดธัญพืชขึ้นราและเกิดไรขี้เรื้อนได้ง่าย ต้องเปลี่ยนอาหารสดใหม่ทุกวัน',
+        toxocaraRiskMult: 1.8,
+        otitisRiskMult: 2.0,
+        ehrlichiaRiskMult: 1.2
+      },
+      {
+        id: 'env_tick_mosquito',
+        title: 'กรงใกล้สวนต้นไม้ มียุงและนกป่าแวะเวียน',
+        detail: 'เสี่ยงรับเชื้อปรสิตและไวรัสจากนกป่า ต้องป้องกันยุงและกักโรคอย่างเหมาะสม',
+        ehrlichiaRiskMult: 1.6,
+        heartwormRiskMult: 1.6,
+        parvoRiskMult: 1.3
+      }
+    ]
+  },
+
+  birdVaccines: [
+    {
+      id: 'core_1',
+      name: 'ตรวจสุขภาพลูกป้อน & คัดกรองเชื้อ Chlamydia / PBFD รอบที่ 1',
+      desc: 'ตรวจคัดกรองโรคติดต่อสำคัญในสัตว์ปีกและตรวจกระเพาะพัก (Crop Swab)',
+      cost: 350,
+      minValidWeek: 4,
+      idealMaxWeek: 10,
+      prereq: null,
+      minIntervalWeeks: 0,
+      immunityBoost: 30,
+      tooEarlyMsg: 'ยังไม่ถึงเกณฑ์ตรวจคัดกรองรอบแรก (เริ่มที่อายุ 4 สัปดาห์ขึ้นไป)',
+      wrongOrderMsg: ''
+    },
+    {
+      id: 'core_2_lepto_1',
+      name: 'ตรวจอึหาเชื้อรา AGY & หยดยาป้องกันไรขี้เรื้อน รอบที่ 2',
+      desc: 'ตรวจ Fecal Gram Stain และป้องกันไร Knemidocoptes รอบจะงอยปาก',
+      cost: 320,
+      minValidWeek: 10,
+      idealMaxWeek: 16,
+      prereq: 'core_1',
+      minIntervalWeeks: 2,
+      immunityBoost: 35,
+      tooEarlyMsg: 'ต้องรออายุอย่างน้อย 10 สัปดาห์ และห่างจากรอบแรกอย่างน้อย 2 สัปดาห์',
+      wrongOrderMsg: 'ต้องทำโปรแกรมรอบที่ 1 ก่อน!'
+    },
+    {
+      id: 'core_3_lepto_2',
+      name: 'ตรวจสุขภาพปีก/ระบบทางเดินหายใจ & เสริมวิตามิน A รอบที่ 3',
+      desc: 'ประเมินถุงลมและเสริมวิตามิน A ก่อนฝึกบินอิสระในสวนสาธารณะ',
+      cost: 350,
+      minValidWeek: 15,
+      idealMaxWeek: 22,
+      prereq: 'core_2_lepto_1',
+      minIntervalWeeks: 2,
+      immunityBoost: 35,
+      tooEarlyMsg: 'ต้องรออายุอย่างน้อย 15–16 สัปดาห์ และห่างจากรอบที่ 2 อย่างน้อย 2 สัปดาห์',
+      wrongOrderMsg: 'ต้องทำโปรแกรมรอบที่ 2 ก่อน!'
+    },
+    {
+      id: 'annual_booster',
+      name: 'ตรวจเลือดเช็กค่าตับ/แคลเซียมประจำปี (ครบ 1 ปี)',
+      desc: 'ตรวจสุขภาพนกประจำปี คัดกรองภาวะไขมันพอกตับและระดับแคลเซียม',
+      cost: 480,
+      minValidWeek: 50,
+      idealMaxWeek: 60,
+      prereq: 'core_3_lepto_2',
+      minIntervalWeeks: 26,
+      immunityBoost: 30,
+      tooEarlyMsg: 'ยังไม่ถึงกำหนดตรวจประจำปี (อายุครบ 50–52 สัปดาห์)',
+      wrongOrderMsg: 'ต้องทำโปรแกรมลูกนกให้ครบ 3 รอบก่อน!'
+    }
+  ],
+
+  turtleBreeds: [
+    {
+      id: 'sulcata',
+      name: 'Sulcata Tortoise (เต่าซูลคาต้า)',
+      shortName: 'ซูลคาต้า',
+      emoji: '🐢',
+      coatDesc: 'กระดองสีทรายทอง ขนาดใหญ่ แข็งแรง',
+      breedDiseases: [
+        'Metabolic Bone Disease & Pyramiding (กระดองนิ่ม/กระดองพีระมิดจากการขาดแสง UVB และแคลเซียม)',
+        'Bladder Stones / Urolithiasis (นิ่วกรดยูริกในกระเพาะปัสสาวะจากขาดน้ำหรือโปรตีนสูง)',
+        'Upper Respiratory Tract Disease - URTD (โรคติดเชื้อทางเดินหายใจส่วนบน)'
+      ],
+      careTip: 'จัดแสง UVB สม่ำเสมอ แช่น้ำอุ่นช่วยขับถ่าย และให้พืชใบเขียวไฟเบอร์สูงแทนอาหารโปรตีนสูง',
+      riskMults: { hipRiskMult: 2.2, analSacRiskMult: 1.8 }
+    },
+    {
+      id: 'red_eared_slider',
+      name: 'Red-Eared Slider (เต่าญี่ปุ่นแก้มแดง)',
+      shortName: 'เต่าญี่ปุ่น',
+      emoji: '🐢',
+      coatDesc: 'กระดองเขียวมะกอก ชอบว่ายน้ำ แก้มแดงสดใส',
+      breedDiseases: [
+        'Shell Rot / Ulcerative Shell Disease (กระดองเน่าติดเชื้อแบคทีเรีย/เชื้อราจากน้ำสกปรก)',
+        'Hypovitaminosis A (ตาบวมปิดและเยื่อบุตาอักเสบจากการขาดวิตามิน A)',
+        'Aural Abscess (ฝีที่ช่องหูจากเชื้อแบคทีเรียในน้ำ)'
+      ],
+      careTip: 'รักษาความสะอาดน้ำ จัดแท่นบกอาบแดด/UVB ให้กระดองแห้ง และเสริมวิตามิน A',
+      riskMults: { otitisRiskMult: 2.4, toxocaraRiskMult: 1.6 }
+    },
+    {
+      id: 'leopard',
+      name: 'Leopard Tortoise (เต่าดาวเสือ)',
+      shortName: 'เต่าดาวเสือ',
+      emoji: '🐢',
+      coatDesc: 'กระดองโดมสูงสีครีมลายน้ำตาลเข้ม สวยโดดเด่น',
+      breedDiseases: [
+        'Metabolic Bone Disease - MBD (กระดูกอ่อนและกระดองผิดรูปจากการขาดแคลเซียม/D3)',
+        'Pneumonia / Respiratory Infection (ปอดบวมจากความชื้นสูงและอากาศเย็น)',
+        'Reptile GI Parasites (พยาธิทางเดินอาหารและโปรโตซัว)'
+      ],
+      careTip: 'ควบคุมความชื้นไม่ให้แฉะเกินไป พาตากแดดอ่อนๆ และตรวจอึถ่ายพยาธิสม่ำเสมอ',
+      riskMults: { toxocaraRiskMult: 2.0, hipRiskMult: 1.8 }
+    }
+  ],
+
+  turtleIntakeProfiles: {
+    maternal: [
+      {
+        id: 'maternal_unvaccinated_worms',
+        title: 'ลูกเต่าฟักใหม่จากฟาร์มเปิด (พบไข่พยาธิในพื้นดินรองรัง)',
+        detail: 'มีความเสี่ยงติดพยาธิทางเดินอาหารในสัตว์เลื้อยคลานตั้งแต่วัยเล็ก ต้องตรวจอึและดูแลความสะอาดอย่างใกล้ชิด',
+        initialImmunity: 35,
+        colostrumMaxImmunity: 75,
+        toxocaraRiskMult: 2.0,
+        parvoRiskMult: 1.2
+      },
+      {
+        id: 'maternal_runt_of_litter',
+        title: 'ลูกเต่าฟักช้ากว่าเพื่อน กระดองยังนิ่ม (Hatchling)',
+        detail: 'น้ำหนักแรกฟักน้อย กระดองยังบอบบาง ต้องรีบเสริมแคลเซียม แสง UVB และแช่น้ำอุ่นกระตุ้นการกิน',
+        initialImmunity: 30,
+        colostrumMaxImmunity: 85,
+        toxocaraRiskMult: 1.2,
+        parvoRiskMult: 1.2
+      }
+    ],
+    genetics: [
+      {
+        id: 'gen_hip_dysplasia',
+        title: 'ความต้องการแคลเซียมและแสง UVB สูง (เสี่ยง MBD / Pyramiding)',
+        detail: 'หากให้อาหารพลังงาน/โปรตีนสูงเกินไปโดยขาดแคลเซียม จะเกิดกระดองพีระมิดและขาอ่อนแรง',
+        hipRiskMult: 2.5,
+        otitisRiskMult: 1.0,
+        analSacRiskMult: 1.0
+      },
+      {
+        id: 'gen_atopic_ears',
+        title: 'ผิวหนังและช่องหูไวต่อความชื้น (เสี่ยงฝีหูและกระดองเน่า)',
+        detail: 'หากสภาพแวดล้อมอับชื้นหรือน้ำไม่สะอาดจะเกิดการติดเชื้อที่ช่องหูและกระดองได้ง่าย',
+        hipRiskMult: 1.0,
+        otitisRiskMult: 2.5,
+        analSacRiskMult: 1.2
+      }
+    ],
+    environment: [
+      {
+        id: 'env_wet_garden_parasite',
+        title: 'บ่อเลี้ยงกึ่งธรรมชาติใกล้สวนชื้น',
+        detail: 'มีโอกาสสัมผัสไข่พยาธิและเชื้อแบคทีเรียในน้ำขัง ต้องรักษาความสะอาดและจัดจุดอาบแดด',
+        toxocaraRiskMult: 2.0,
+        otitisRiskMult: 1.8,
+        ehrlichiaRiskMult: 1.2
+      },
+      {
+        id: 'env_tick_mosquito',
+        title: 'คอกเลี้ยงกลางแจ้งใกล้สนามหญ้าและบ่อน้ำ',
+        detail: 'ได้รับแสงแดดธรรมชาติได้ดี แต่ต้องระวังปรสิตภายนอกและยุงพาหะ',
+        ehrlichiaRiskMult: 1.8,
+        heartwormRiskMult: 1.5,
+        parvoRiskMult: 1.1
+      }
+    ]
+  },
+
+  turtleVaccines: [
+    {
+      id: 'core_1',
+      name: 'ตรวจสุขภาพลูกเต่า & เสริมแคลเซียม/UVB เข็มที่ 1',
+      desc: 'ตรวจความแข็งแรงกระดอง เสริมวิตามิน D3 และแคลเซียมป้องกัน MBD',
+      cost: 280,
+      minValidWeek: 4,
+      idealMaxWeek: 10,
+      prereq: null,
+      minIntervalWeeks: 0,
+      immunityBoost: 30,
+      tooEarlyMsg: 'ยังไม่ถึงเกณฑ์ตรวจเสริมแคลเซียมรอบแรก (เริ่มที่อายุ 4 สัปดาห์ขึ้นไป)',
+      wrongOrderMsg: ''
+    },
+    {
+      id: 'core_2_lepto_1',
+      name: 'ตรวจอึหาปรสิตสัตว์เลื้อยคลาน & เสริมวิตามิน A รอบที่ 2',
+      desc: 'ตรวจ Fecal Exam และเสริมวิตามิน A ป้องกันโรคตาบวมปิด',
+      cost: 320,
+      minValidWeek: 10,
+      idealMaxWeek: 16,
+      prereq: 'core_1',
+      minIntervalWeeks: 2,
+      immunityBoost: 35,
+      tooEarlyMsg: 'ต้องรออายุอย่างน้อย 10 สัปดาห์ และห่างจากรอบแรกอย่างน้อย 2 สัปดาห์',
+      wrongOrderMsg: 'ต้องทำโปรแกรมรอบที่ 1 ก่อน!'
+    },
+    {
+      id: 'core_3_lepto_2',
+      name: 'ตรวจกระดอง & ระบบทางเดินหายใจครบคอร์สลูกเต่า (16 สัปดาห์)',
+      desc: 'ประเมินความหนาแน่นกระดองและระบบหายใจก่อนปล่อยเดินสวนสาธารณะ',
+      cost: 350,
+      minValidWeek: 15,
+      idealMaxWeek: 22,
+      prereq: 'core_2_lepto_1',
+      minIntervalWeeks: 2,
+      immunityBoost: 35,
+      tooEarlyMsg: 'ต้องรออายุอย่างน้อย 15–16 สัปดาห์ และห่างจากรอบที่ 2 อย่างน้อย 2 สัปดาห์',
+      wrongOrderMsg: 'ต้องทำโปรแกรมรอบที่ 2 ก่อน!'
+    },
+    {
+      id: 'annual_booster',
+      name: 'ตรวจสุขภาพเต่าประจำปี & เอกซเรย์ตรวจนิ่ว (ครบ 1 ปี)',
+      desc: 'ตรวจเลือดและเอกซเรย์คัดกรองนิ่วในกระเพาะปัสสาวะประจำปี',
+      cost: 480,
+      minValidWeek: 50,
+      idealMaxWeek: 60,
+      prereq: 'core_3_lepto_2',
+      minIntervalWeeks: 26,
+      immunityBoost: 30,
+      tooEarlyMsg: 'ยังไม่ถึงกำหนดตรวจประจำปี (อายุครบ 50–52 สัปดาห์)',
+      wrongOrderMsg: 'ต้องทำโปรแกรมลูกเต่าให้ครบ 3 รอบก่อน!'
+    }
+  ],
+
+  rabbitBreeds: [
+    {
+      id: 'holland_lop',
+      name: 'Holland Lop (ฮอลแลนด์ ลอป)',
+      shortName: 'ฮอลแลนด์ ลอป',
+      emoji: '🐰',
+      coatDesc: 'กระต่ายหูตกสีคาราเมล-ขาว หน้ากลมป้อม',
+      breedDiseases: [
+        'Otitis Externa & Ear Mites - Psoroptes cuniculi (หูตกอับชื้น เสี่ยงหูอักเสบและไรในหูสูง)',
+        'Dental Malocclusion (ฟันสบผิดปกติและฟันงอกยาวจากหน้าสั้น)',
+        'GI Stasis & Cecotrope Dysbiosis (ลำไส้อืดและอึพวงองุ่นติดก้น)'
+      ],
+      careTip: 'เช็ดทำความสะอาดใบหูตกเป็นประจำ และให้หญ้าแห้งไฟเบอร์สูงตลอดวัน',
+      riskMults: { otitisRiskMult: 2.6, analSacRiskMult: 1.6 }
+    },
+    {
+      id: 'netherland_dwarf',
+      name: 'Netherland Dwarf (เนเธอร์แลนด์ ดวอฟ)',
+      shortName: 'เนเธอร์แลนด์ ดวอฟ',
+      emoji: '🐇',
+      coatDesc: 'กระต่ายแคระตัวจิ๋วสีขาวหิมะ หูสั้นตั้งน่ารัก',
+      breedDiseases: [
+        'Severe Dental Malocclusion (ฟันหน้าและฟันกรามยาวผิดรูป พบบ่อยที่สุดในพันธุ์แคระ)',
+        'GI Stasis & Bloat (ทางเดินอาหารบอบบาง ไวต่อแป้งและน้ำตาล)',
+        'Respiratory Pasteurellosis - Snuffles (โรคหวัดและทางเดินหายใจติดเชื้อ)'
+      ],
+      careTip: 'เน้นหญ้าแห้งช่วยลับฟัน หลีกเลี่ยงอาหารแป้งเยอะ และดูแลความสะอาดกรง',
+      riskMults: { analSacRiskMult: 2.0, otitisRiskMult: 1.3 }
+    },
+    {
+      id: 'flemish_giant',
+      name: 'Flemish Giant (เฟลมมิช ไจแอนท์)',
+      shortName: 'เฟลมมิช ไจแอนท์',
+      emoji: '🐇',
+      coatDesc: 'กระต่ายยักษ์สีเทาเงิน ตัวใหญ่สง่า หูยาวตั้งสูง',
+      breedDiseases: [
+        'Pododermatitis - Sore Hocks (แผลกดทับฝ่าเท้าอักเสบจากน้ำหนักตัวมาก)',
+        'Osteoarthritis & Hindlimb Weakness (ข้อขาหลังเสื่อมและอ่อนแรง)',
+        'Obesity & Cardiovascular Stress (อ้วนง่ายหากได้รับพลังงานอาหารเกินวัย)'
+      ],
+      careTip: 'คุมหุ่นไม่ให้เกิน BCS 5/9 และปูพื้นรองนอนนุ่มๆ ป้องกันแผลฝ่าเท้า',
+      riskMults: { hipRiskMult: 2.6, heartwormRiskMult: 1.4 }
     }
   ],
 
