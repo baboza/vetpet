@@ -2208,10 +2208,7 @@ class Dog3DScene {
 
     const maxShow = Math.min(visitors.length, 40);
     const loader = window.THREE && THREE.GLTFLoader ? new THREE.GLTFLoader() : null;
-    const isHttp = window.location.protocol.startsWith('http');
-    const dogGlbUrl = isHttp
-      ? this.presetModels.golden_animated.phpUrl
-      : this.presetModels.golden_animated.rawUrl;
+    const dogGlbUrl = 'assets/models/golden_animated.glb';
 
     visitors.slice(0, maxShow).forEach((v, idx) => {
       const ring = idx < 10 ? 3.8 : idx < 24 ? 7.2 : 11.0;
@@ -2379,10 +2376,7 @@ class Dog3DScene {
 
     if (newPlayers.length > 0) {
       const loader = window.THREE && THREE.GLTFLoader ? new THREE.GLTFLoader() : null;
-      const isHttp = window.location.protocol.startsWith('http');
-      const dogGlbUrl = isHttp
-        ? this.presetModels.golden_animated.phpUrl
-        : this.presetModels.golden_animated.rawUrl;
+      const dogGlbUrl = 'assets/models/golden_animated.glb';
 
       newPlayers.forEach((v) => {
         const px = typeof v.x === 'number' ? v.x : (Math.random() - 0.5) * 4;

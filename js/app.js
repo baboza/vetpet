@@ -2119,15 +2119,13 @@ class VetGameApp {
     this._seenEmotes = this._seenEmotes || {};
     const joinedRtdb = window.firebaseService?.joinParkRealtime(myPayload, (livePlayers) => {
       receivedRealtime = true;
-      if (livePlayers.length > 0) {
-        this.dog3D.syncRealtimeParkNeighbors(livePlayers);
-        livePlayers.forEach((p) => {
-          if (p.emote && p.emoteAt && this._seenEmotes[p.uid] !== p.emoteAt) {
-            this._seenEmotes[p.uid] = p.emoteAt;
-            this.spawnFloatingFX(`${p.emote} ${p.petName || 'เพื่อน'} ${p.emote}`);
-          }
-        });
-      }
+      this.dog3D.syncRealtimeParkNeighbors(livePlayers);
+      livePlayers.forEach((p) => {
+        if (p.emote && p.emoteAt && this._seenEmotes[p.uid] !== p.emoteAt) {
+          this._seenEmotes[p.uid] = p.emoteAt;
+          this.spawnFloatingFX(`${p.emote} ${p.petName || 'เพื่อน'} ${p.emote}`);
+        }
+      });
     });
 
     // Only query Firestore fallback if RTDB didn't connect or has no other live players after 1.2s
