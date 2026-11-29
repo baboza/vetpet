@@ -2181,6 +2181,7 @@ class Dog3DScene {
       this.parkNeighborsGroup.remove(this.parkNeighborsGroup.children[0]);
     }
     this.parkNeighborMixers = [];
+    this.parkNeighborMap = {};
     this.parkHasStaticFallback = visitors.length > 0;
 
     // Spawn 3 collectible poop piles in the park for Responsible Owner mini-game
