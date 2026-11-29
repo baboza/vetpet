@@ -352,6 +352,12 @@ class FirebaseVetService {
     try {
       const uid = this.currentUser.uid;
       const myRef = rtdbRef(rtdb, `park_players/${uid}`);
+      const spawnAngle = Math.random() * Math.PI * 2;
+      const spawnX = +(Math.cos(spawnAngle) * 1.4).toFixed(2);
+      const spawnZ = +(Math.sin(spawnAngle) * 1.4).toFixed(2);
+      if (window.vetGame?.dog3D?.parkPetPos) {
+        window.vetGame.dog3D.parkPetPos.set(spawnX, 0, spawnZ);
+      }
       rtdbSet(myRef, {
         uid,
         ownerName: this.currentUser.displayName || 'เพื่อนร่วมชั้น',
@@ -361,8 +367,8 @@ class FirebaseVetService {
         breedName: petPayload.breedName || 'โกลเด้น',
         ageWeeks: petPayload.ageWeeks ?? 0,
         activeDiseaseId: petPayload.activeDiseaseId || 'healthy',
-        x: 0,
-        z: 0,
+        x: spawnX,
+        z: spawnZ,
         updatedAt: Date.now()
       }).catch((e) => console.warn('RTDB park join warning:', e));
 

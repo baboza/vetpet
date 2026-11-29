@@ -616,6 +616,7 @@ class Dog3DScene {
     this.parkPlaygroundsGroup.add(baskingRock);
 
     this.parkNeighborsGroup = new THREE.Group();
+    this.parkHasStaticFallback = false;
     this.parkProps.add(this.parkNeighborsGroup);
     this.parkPoopsGroup = new THREE.Group();
     this.parkProps.add(this.parkPoopsGroup);
@@ -2180,6 +2181,7 @@ class Dog3DScene {
       this.parkNeighborsGroup.remove(this.parkNeighborsGroup.children[0]);
     }
     this.parkNeighborMixers = [];
+    this.parkHasStaticFallback = visitors.length > 0;
 
     // Spawn 3 collectible poop piles in the park for Responsible Owner mini-game
     if (this.parkPoopsGroup) {
@@ -2331,6 +2333,16 @@ class Dog3DScene {
   syncRealtimeParkNeighbors(players = []) {
     if (!this.parkNeighborsGroup) return;
     if (!this.parkNeighborMap) this.parkNeighborMap = {};
+
+    // Clear static Firestore fallback pets as soon as live RTDB players arrive
+    if (this.parkHasStaticFallback && players.length > 0) {
+      while (this.parkNeighborsGroup.children.length > 0) {
+        this.parkNeighborsGroup.remove(this.parkNeighborsGroup.children[0]);
+      }
+      this.parkNeighborMap = {};
+      this.parkNeighborMixers = [];
+      this.parkHasStaticFallback = false;
+    }
 
     const incomingUids = new Set(players.map((p) => p.uid));
 
