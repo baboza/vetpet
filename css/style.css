@@ -2166,4 +2166,66 @@ body.ui-overlay-busy .bowl-3d-tag {
   .park-emote-btn:active {
     transform: scale(0.88);
   }
+
+  /* 9. Balanced Mobile Typography & Comfortable Touch Targets */
+  @media (max-width: 640px) {
+    .hud-card.pet-hud {
+      padding: 8px 10px;
+      gap: 6px;
+    }
+
+    .species-tab {
+      padding: 5px 4px;
+      font-size: 0.84rem;
+    }
+
+    .pet-mini-badge {
+      font-size: 0.7rem;
+      padding: 1px 5px;
+    }
+
+    .stat-chip,
+    .stage-pill {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+    }
+
+    .pet-avatar {
+      width: 42px;
+      height: 42px;
+      font-size: 1.4rem;
+    }
+
+    .pet-meta h2 {
+      font-size: 0.98rem;
+    }
+
+    .pet-details-toggle-btn {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+    }
+
+    .top-actions-row .game-btn {
+      padding: 8px 12px;
+      font-size: 0.86rem;
+    }
+
+    .dock-item .icon {
+      font-size: 1.38rem;
+    }
+
+    .dock-item .label {
+      font-size: 0.74rem;
+    }
+
+    .park-emote-btn {
+      width: 42px;
+      height: 42px;
+      font-size: 1.25rem;
+    }
+
+    body.in-park-mode #park-hud-panel {
+      top: 158px !important;
+    }
+  }
 }
