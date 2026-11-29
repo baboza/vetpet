@@ -386,9 +386,8 @@ class FirebaseVetService {
         allRef,
         (snap) => {
           const val = snap.val() || {};
-          const now = Date.now();
           const others = Object.values(val).filter(
-            (p) => p && p.uid && p.uid !== uid && now - (p.updatedAt || 0) < 600000
+            (p) => p && p.uid && p.uid !== uid
           );
           if (onPlayersUpdate) onPlayersUpdate(others);
         },
