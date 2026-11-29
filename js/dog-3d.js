@@ -2359,7 +2359,7 @@ class Dog3DScene {
     const newPlayers = [];
     players.forEach((p) => {
       const existing = this.parkNeighborMap[p.uid];
-      if (existing) {
+      if (existing && existing.species === p.species && existing.breedId === p.breedId) {
         existing.targetX = typeof p.x === 'number' ? p.x : existing.targetX;
         existing.targetZ = typeof p.z === 'number' ? p.z : existing.targetZ;
         existing.holder.userData.neighborInfo = {
@@ -2368,6 +2368,10 @@ class Dog3DScene {
           parkZ: existing.targetZ
         };
       } else {
+        if (existing?.holder) {
+          this.parkNeighborsGroup.remove(existing.holder);
+          delete this.parkNeighborMap[p.uid];
+        }
         newPlayers.push(p);
       }
     });
@@ -2387,7 +2391,7 @@ class Dog3DScene {
         holder.userData.neighborInfo = { ...v, parkX: px, parkZ: pz };
         this.parkNeighborsGroup.add(holder);
 
-        const entry = { holder, targetX: px, targetZ: pz, mixer: null, walkAct: null, idleAct: null, isWalking: false };
+        const entry = { holder, species: v.species, breedId: v.breedId, targetX: px, targetZ: pz, mixer: null, walkAct: null, idleAct: null, isWalking: false };
         this.parkNeighborMap[v.uid] = entry;
 
         const ageWeeks = v.ageWeeks || 0;

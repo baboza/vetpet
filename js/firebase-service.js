@@ -417,6 +417,22 @@ class FirebaseVetService {
     } catch (e) {}
   }
 
+  updateParkPetProfile(petPayload) {
+    if (!rtdb || !this.currentUser) return;
+    try {
+      const myRef = rtdbRef(rtdb, `park_players/${this.currentUser.uid}`);
+      rtdbUpdate(myRef, {
+        petName: petPayload.petName || 'น้องสัตว์เลี้ยง',
+        species: petPayload.species || 'dog',
+        breedId: petPayload.breedId || 'golden',
+        breedName: petPayload.breedName || 'โกลเด้น',
+        ageWeeks: petPayload.ageWeeks ?? 0,
+        activeDiseaseId: petPayload.activeDiseaseId || 'healthy',
+        updatedAt: Date.now()
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
   leaveParkRealtime() {
     if (this.parkUnsub) {
       this.parkUnsub();

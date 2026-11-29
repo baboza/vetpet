@@ -156,6 +156,17 @@ class VetGameApp {
     this.evaluateAutonomousBehavior();
     this.syncAllUI();
 
+    if (this.dog3D.environmentMode === 'park' && window.firebaseService?.updateParkPetProfile) {
+      window.firebaseService.updateParkPetProfile({
+        petName: this.getPetDisplayName(this.state),
+        species: this.state.species || 'dog',
+        breedId: this.state.breed?.id || 'golden',
+        breedName: this.state.breed?.shortName || this.state.species || 'dog',
+        ageWeeks: this.state.ageWeeks || 0,
+        activeDiseaseId: this.state.activeDiseaseId || 'healthy'
+      });
+    }
+
     const welcomeMap = {
       dog: `🐕 สลับมาดูแล "น้องหมา Lucky" (${this.state.caseHn}) แล้วจ้า!`,
       cat: `🐈 สลับมาดูแล "น้องแมวส้ม Mochi" (${this.state.caseHn}) แล้วเหมียว~`,
@@ -1670,6 +1681,17 @@ class VetGameApp {
     this.closeAllDrawers();
     this.evaluateAutonomousBehavior();
     this.syncAllUI();
+
+    if (this.dog3D.environmentMode === 'park' && window.firebaseService?.updateParkPetProfile) {
+      window.firebaseService.updateParkPetProfile({
+        petName: this.getPetDisplayName(this.state),
+        species: this.state.species || 'dog',
+        breedId: this.state.breed?.id || 'golden',
+        breedName: this.state.breed?.shortName || this.state.species || 'dog',
+        ageWeeks: this.state.ageWeeks || 0,
+        activeDiseaseId: this.state.activeDiseaseId || 'healthy'
+      });
+    }
   }
 
   actionCleanEars() {
@@ -1718,6 +1740,17 @@ class VetGameApp {
     this.closeAllDrawers();
     this.evaluateAutonomousBehavior();
     this.syncAllUI();
+
+    if (this.dog3D.environmentMode === 'park' && window.firebaseService?.updateParkPetProfile) {
+      window.firebaseService.updateParkPetProfile({
+        petName: this.getPetDisplayName(this.state),
+        species: this.state.species || 'dog',
+        breedId: this.state.breed?.id || 'golden',
+        breedName: this.state.breed?.shortName || this.state.species || 'dog',
+        ageWeeks: this.state.ageWeeks || 0,
+        activeDiseaseId: this.state.activeDiseaseId || 'healthy'
+      });
+    }
   }
 
   saveDietPlan() {
@@ -1757,6 +1790,17 @@ class VetGameApp {
     this.closeAllDrawers();
     this.evaluateAutonomousBehavior();
     this.syncAllUI();
+
+    if (this.dog3D.environmentMode === 'park' && window.firebaseService?.updateParkPetProfile) {
+      window.firebaseService.updateParkPetProfile({
+        petName: this.getPetDisplayName(this.state),
+        species: this.state.species || 'dog',
+        breedId: this.state.breed?.id || 'golden',
+        breedName: this.state.breed?.shortName || this.state.species || 'dog',
+        ageWeeks: this.state.ageWeeks || 0,
+        activeDiseaseId: this.state.activeDiseaseId || 'healthy'
+      });
+    }
   }
 
   advanceWeeks(weeks) {
@@ -1988,6 +2032,17 @@ class VetGameApp {
     this.closeAllDrawers();
     this.evaluateAutonomousBehavior();
     this.syncAllUI();
+
+    if (this.dog3D.environmentMode === 'park' && window.firebaseService?.updateParkPetProfile) {
+      window.firebaseService.updateParkPetProfile({
+        petName: this.getPetDisplayName(this.state),
+        species: this.state.species || 'dog',
+        breedId: this.state.breed?.id || 'golden',
+        breedName: this.state.breed?.shortName || this.state.species || 'dog',
+        ageWeeks: this.state.ageWeeks || 0,
+        activeDiseaseId: this.state.activeDiseaseId || 'healthy'
+      });
+    }
   }
 
   actionPlayIndoor() {
@@ -2762,6 +2817,17 @@ class VetGameApp {
     this.state.currentVisitDiagCost = 0;
     this.evaluateAutonomousBehavior();
     this.syncAllUI();
+
+    if (this.dog3D.environmentMode === 'park' && window.firebaseService?.updateParkPetProfile) {
+      window.firebaseService.updateParkPetProfile({
+        petName: this.getPetDisplayName(this.state),
+        species: this.state.species || 'dog',
+        breedId: this.state.breed?.id || 'golden',
+        breedName: this.state.breed?.shortName || this.state.species || 'dog',
+        ageWeeks: this.state.ageWeeks || 0,
+        activeDiseaseId: this.state.activeDiseaseId || 'healthy'
+      });
+    }
   }
 
   renderVaccinesGrid() {
