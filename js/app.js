@@ -38,8 +38,9 @@ class VetGameApp {
   }
 
   isGM() {
-    const email = (window.firebaseService?.currentUser?.email || '').trim().toLowerCase();
-    return email === 'never.away@gmail.com';
+    const user = window.firebaseService?.currentUser;
+    const email = (user?.email || '').trim().toLowerCase();
+    return email === 'never.away@gmail.com' || user?.isAdmin === true;
   }
 
   getPetDisplayName(st = this.state) {

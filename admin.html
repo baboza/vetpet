@@ -185,10 +185,10 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, getDocs, doc, updateDoc, deleteDoc, query, where, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, getDoc, doc, updateDoc, deleteDoc, query, where, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getDatabase, ref as rtdbRef, onValue, remove as rtdbRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const GM_EMAILS = ['never.away@gmail.com'];
+    const SUPER_ADMIN_EMAIL = 'never.away@gmail.com';
 
     const app = initializeApp({
       apiKey: "AIzaSyAvHyrsJQcHZ2FnQE57iucxTkJrIcRmBQc",
@@ -225,7 +225,7 @@
       return `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="32" fill="#c86d44"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">${ch}</text></svg>`)}`;
     }
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       const gate = document.getElementById('admin-gate');
       const appEl = document.getElementById('admin-app');
       const msg = document.getElementById('gate-msg');
@@ -237,14 +237,24 @@
       }
 
       const email = (user.email || '').toLowerCase();
-      if (!GM_EMAILS.includes(email)) {
+      let hasAdminAccess = email === SUPER_ADMIN_EMAIL;
+      if (!hasAdminAccess) {
+        try {
+          const mySnap = await getDoc(doc(db, 'vet_students', user.uid));
+          if (mySnap.exists() && mySnap.data()?.isAdmin === true) {
+            hasAdminAccess = true;
+          }
+        } catch (e) {}
+      }
+
+      if (!hasAdminAccess) {
         gate.style.display = 'flex';
         appEl.style.display = 'none';
         msg.innerHTML = `⛔ บัญชี <strong>${email}</strong> ไม่มีสิทธิ์เข้าถึงหน้า Admin`;
         return;
       }
 
-      document.getElementById('gm-email').textContent = email;
+      document.getElementById('gm-email').textContent = email === SUPER_ADMIN_EMAIL ? `${email} • Super Admin` : `${email} • Admin`;
       gate.style.display = 'none';
       appEl.style.display = 'flex';
       loadStudents();
@@ -295,6 +305,13 @@
           const isSick = r.activeDiseaseId && r.activeDiseaseId !== 'healthy';
           const fb = makeFallbackAvatar(r.displayName);
           const avatar = r.photoURL || fb;
+          const isSuperAdmin = (r.email || '').toLowerCase() === SUPER_ADMIN_EMAIL;
+          const isSubAdmin = !isSuperAdmin && r.isAdmin === true;
+          const roleBadge = isSuperAdmin
+            ? `<span class="badge" style="background:#fff3cc; color:#9e5c06; margin-left:4px;">👑 Super Admin</span>`
+            : isSubAdmin
+            ? `<span class="badge" style="background:#e6f4ff; color:#1c5d8a; margin-left:4px;">🛡️ Admin</span>`
+            : '';
           return `
             <tr>
               <td>${i + 1}</td>
@@ -302,7 +319,7 @@
                 <div class="user-cell">
                   <img src="${avatar}" class="avatar-sm" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fb}';" />
                   <div>
-                    <strong>${r.displayName || 'นิสิต'}</strong><br>
+                    <strong>${r.displayName || 'นิสิต'}</strong>${roleBadge}<br>
                     <span style="color:var(--muted); font-size:0.72rem;">${r.email || r.uid}</span>
                   </div>
                 </div>
@@ -317,7 +334,8 @@
                 <button class="btn sm green" data-act="budget" data-id="${r.id}">💰 +1,000</button>
                 <button class="btn sm blue" data-act="score" data-id="${r.id}">⭐ +50</button>
                 ${isSick ? `<button class="btn sm" data-act="heal" data-id="${r.id}">💊 รักษา</button>` : ''}
-                <button class="btn sm red" data-act="delete" data-id="${r.id}">🗑️</button>
+                ${!isSuperAdmin ? `<button class="btn sm" data-act="toggle_admin" data-id="${r.id}">${isSubAdmin ? '❌ ถอด Admin' : '🛡️ ให้สิทธิ์ Admin'}</button>` : ''}
+                ${!isSuperAdmin ? `<button class="btn sm red" data-act="delete" data-id="${r.id}">🗑️</button>` : ''}
               </td>
             </tr>
           `;
@@ -344,7 +362,14 @@
             await updateDoc(ref, { score: nextS, 'gameState.score': nextS });
           } else if (act === 'heal') {
             await updateDoc(ref, { activeDiseaseId: 'healthy', 'gameState.activeDiseaseId': 'healthy', 'gameState.vitalHealth': 100 });
+          } else if (act === 'toggle_admin') {
+            if ((row.email || '').toLowerCase() === SUPER_ADMIN_EMAIL) return;
+            await updateDoc(ref, { isAdmin: !row.isAdmin });
           } else if (act === 'delete') {
+            if ((row.email || '').toLowerCase() === SUPER_ADMIN_EMAIL) {
+              alert('ไม่สามารถลบ Super Admin ได้');
+              return;
+            }
             if (!confirm(`ลบข้อมูลของ ${row.displayName || id} ออกจากฐานข้อมูล?`)) return;
             await deleteDoc(ref);
           }

@@ -232,6 +232,9 @@ class FirebaseVetService {
 
       if (snap.exists() && snap.data()?.gameState) {
         const cloudData = snap.data();
+        if (this.currentUser) {
+          this.currentUser.isAdmin = cloudData.isAdmin === true;
+        }
         window.vetGame.loadFromCloudState(cloudData.gameState, user);
         this.setSyncStatus('☁️ ดึงข้อมูลเคสจาก Firebase สำเร็จ', '#4ade80');
         window.vetGame.showToast(
