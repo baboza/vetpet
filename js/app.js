@@ -1526,6 +1526,9 @@ class VetGameApp {
         this.dog3D.triggerHappyJump();
         this.playSfx('pet');
         this.spawnFloatingFX(`${em} ${this.getPetDisplayName(this.state)} ${em}`);
+        if (window.firebaseService?.updateParkEmote) {
+          window.firebaseService.updateParkEmote(em);
+        }
       });
     });
 
@@ -2113,10 +2116,17 @@ class VetGameApp {
     };
 
     let receivedRealtime = false;
+    this._seenEmotes = this._seenEmotes || {};
     const joinedRtdb = window.firebaseService?.joinParkRealtime(myPayload, (livePlayers) => {
       receivedRealtime = true;
       if (livePlayers.length > 0) {
         this.dog3D.syncRealtimeParkNeighbors(livePlayers);
+        livePlayers.forEach((p) => {
+          if (p.emote && p.emoteAt && this._seenEmotes[p.uid] !== p.emoteAt) {
+            this._seenEmotes[p.uid] = p.emoteAt;
+            this.spawnFloatingFX(`${p.emote} ${p.petName || 'เพื่อน'} ${p.emote}`);
+          }
+        });
       }
     });
 

@@ -417,6 +417,17 @@ class FirebaseVetService {
     } catch (e) {}
   }
 
+  updateParkEmote(emote) {
+    if (!rtdb || !this.currentUser) return;
+    try {
+      const myRef = rtdbRef(rtdb, `park_players/${this.currentUser.uid}`);
+      rtdbUpdate(myRef, {
+        emote,
+        emoteAt: Date.now()
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
   updateParkPetProfile(petPayload) {
     if (!rtdb || !this.currentUser) return;
     try {
