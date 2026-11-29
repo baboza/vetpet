@@ -2117,6 +2117,13 @@ body.ui-overlay-busy .bowl-3d-tag {
     top: 134px !important;
   }
 
+  @media (min-width: 720px) {
+    body.in-park-mode #park-hud-panel {
+      top: max(10px, env(safe-area-inset-top)) !important;
+      right: 12px !important;
+    }
+  }
+
   .park-emote-bar {
     position: fixed;
     left: 50%;

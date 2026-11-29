@@ -1184,9 +1184,9 @@ class VetGameApp {
       const st = this.savedSpeciesStates[m.key];
       if (badgeEl) {
         if (st) {
-          badgeEl.textContent = st.activeDiseaseId !== 'healthy' ? '🤒 ป่วย!' : `${st.ageWeeks}w`;
+          badgeEl.textContent = st.activeDiseaseId !== 'healthy' ? '🤒' : `${st.ageWeeks}w`;
         } else {
-          badgeEl.textContent = 'รับเลี้ยง!';
+          badgeEl.textContent = '+';
         }
       }
     });

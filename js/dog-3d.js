@@ -2893,7 +2893,7 @@ class Dog3DScene {
         }
       }
       const parkSpeciesSize = isParkMode
-        ? ({ dog: 1.0, cat: 0.68, rabbit: 0.55, turtle: 0.58, bird: 0.48, fish: 0.42 }[this.species] || 1.0)
+        ? ({ dog: 1.0, cat: 0.72, rabbit: 0.62, turtle: 0.65, bird: 0.68, fish: 0.58 }[this.species] || 1.0)
         : 1.0;
       const baseScale = this.lifeScale * (bCfg.baseSize || 1.0) * parkSpeciesSize;
 
